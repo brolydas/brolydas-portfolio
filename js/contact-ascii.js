@@ -84,7 +84,7 @@ if(host){
   if(now-last>=1000/24){const dt=Math.min(.1,(now-last)/1000);last=now;if(!paused)time+=dt;trail=trail.map(p=>({...p,life:p.life-dt*.58})).filter(p=>p.life>0);draw();}
   raf=requestAnimationFrame(tick);
  }
- function sync(){syncRings();cancelAnimationFrame(raf);raf=0;host.dataset.playing=String(visible&&!document.hidden&&!paused&&!reduced.matches);if(host.dataset.playing==='true'){last=performance.now();raf=requestAnimationFrame(tick);}else draw();}
+ function sync(){syncRings();cancelAnimationFrame(raf);raf=0;host.dataset.playing=String(visible&&!document.hidden&&!paused&&!reduced.matches);if(host.dataset.playing==='true'||(paused&&trail.length&&visible&&!document.hidden&&!reduced.matches)){last=performance.now();raf=requestAnimationFrame(tick);}else draw();}
  function move(e){if(reduced.matches||coarse.matches||e.target.closest('button,a'))return;const box=stage.getBoundingClientRect();pointer={x:e.clientX-box.left,y:e.clientY-box.top,on:true};const now=performance.now();if(now-lastPointer<24)return;lastPointer=now;trail.push({...pointer,r:Math.min(width*.085,100),life:1,seed:time});if(trail.length>16)trail.shift();if(paused){draw();if(!raf){last=now;raf=requestAnimationFrame(tick);}}}
  stage.addEventListener('pointermove',move);
  stage.addEventListener('pointerleave',()=>{pointer.on=false;});
@@ -112,3 +112,4 @@ if(host){
  syncMode();size();document.fonts.ready.then(()=>{if(!disposed)size();});
  addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;ringsController?.dispose();rings?.remove();cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();stage.removeEventListener('pointermove',move);document.removeEventListener('portfolio:mode',syncMode);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);},{once:true});
 }
+
