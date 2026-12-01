@@ -6,7 +6,7 @@ export async function mountTypographyRings(host,onState){
  const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','Interactive typography rings');host.append(canvas);
  const nativeRAF=window.requestAnimationFrame.bind(window),nativeCancel=window.cancelAnimationFrame.bind(window);
  const media=matchMedia('(prefers-reduced-motion: reduce)');
- let paused=false,visible=true,disposed=false,scheduled=0,serial=0,frames=0,lastCallback=null,disposeSource=null;
+ let paused=false,visible=true,disposed=false,scheduled=0,serial=0,frames=0,lastCallback=null,disposeSource=null,sourceReduced=media.matches;
  const callbacks=new Map();
  const options={mode:'light',phrase:'INTELLIGENCE / SYSTEMS IN MOTION / ',speed:1,ringGrowth:1.21,opacity:1,dissolveRadius:1,particleAmount:1,suctionDuration:920};
  const allowed=()=>!disposed&&!paused&&visible&&!document.hidden&&!media.matches;
@@ -502,8 +502,13 @@ function createTypographyVortexRenderer(
 }
 
 
- function start(){disposeSource=createTypographyVortexRenderer(host,canvas,()=>options);if(!allowed())still();emit();}
- function preference(){if(scheduled)nativeCancel(scheduled);scheduled=0;disposeSource?.();callbacks.clear();start();nativeRAF(()=>nativeRAF(()=>{if(!allowed()&&visible)still();}));}
+ function start(){sourceReduced=media.matches;disposeSource=createTypographyVortexRenderer(host,canvas,()=>options);if(!allowed())still();emit();}
+ function preference(){
+  if(scheduled)nativeCancel(scheduled);scheduled=0;
+  if(media.matches){emit();return;}
+  if(sourceReduced){disposeSource?.();callbacks.clear();start();}else pump();
+  emit();
+ }
  const observer=new ResizeObserver(()=>{if(!allowed()&&visible)nativeRAF(still);});observer.observe(host);
  const visibility=()=>{if(allowed())pump();};document.addEventListener('visibilitychange',visibility);media.addEventListener('change',preference);
  start();

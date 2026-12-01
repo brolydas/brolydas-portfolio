@@ -55,9 +55,11 @@ const {chromium}=require('playwright');
    }
    await page.setViewportSize({width:1440,height:1000});
   }
+  await page.locator('#contact').scrollIntoViewIfNeeded();
   await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(100);
   assert.equal(await page.locator('[data-contact-art]').getAttribute('data-playing'),'false');
   await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsPaused==='true');
+  await page.waitForFunction(()=>{const c=document.querySelector('[data-contact-rings] canvas');if(!c)return false;const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=16)if(d[i]<150&&d[i+3]>0)n++;return n>250;});
   const ringPixels=await page.locator('[data-contact-rings] canvas').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let count=0;for(let i=0;i<d.length;i+=4)if(d[i]<150&&d[i+3]>0)count++;return count;});
   assert.ok(ringPixels>1000,'Reduced motion retains the rendered typography rings');
   const still=await page.locator('[data-contact-art]').getAttribute('data-frame');await page.waitForTimeout(300);assert.equal(await page.locator('[data-contact-art]').getAttribute('data-frame'),still,'Reduced motion is still');
