@@ -11,10 +11,25 @@ const {chromium}=require('playwright');
    await page.goto('http://127.0.0.1:8791/?mode='+mode);await page.waitForFunction(()=>!document.querySelector('.portfolio-intro'));
    await page.locator('#contact').scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.playing==='true');
-   assert.equal(await page.locator('[data-contact-art]').getAttribute('data-art'),mode==='design'?'folded-ribbon':'neural-visage');
+   assert.equal(await page.locator('[data-contact-art]').getAttribute('data-art'),mode==='design'?'folded-ribbon':'typography-vortex');
+   if(mode==='intelligence'){
+    await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsReady==='true');
+    const rings=page.frameLocator('[data-contact-rings]');
+    assert.equal(await rings.locator('canvas').count(),1,'Original ThreeUI canvas is mounted');
+    const artBox=await page.locator('[data-contact-rings]').boundingBox();
+    await page.mouse.move(artBox.x+artBox.width*.65,artBox.y+artBox.height*.45);
+    await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsDissolve==='active');
+    await page.mouse.click(artBox.x+artBox.width*.65,artBox.y+artBox.height*.45);
+    await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsSuction==='active');
+   }
    const frames=await page.locator('[data-contact-art]').getAttribute('data-frame');await page.waitForTimeout(300);assert.notEqual(await page.locator('[data-contact-art]').getAttribute('data-frame'),frames,'Artwork animates');
    await page.locator('[data-contact-pause]').click();assert.equal(await page.locator('[data-contact-pause]').getAttribute('aria-pressed'),'true');
    await page.waitForTimeout(1900);
+   if(mode==='intelligence'){
+    await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsPaused==='true');
+    const n=await page.locator('[data-contact-art]').getAttribute('data-rings-frames');await page.waitForTimeout(250);
+    assert.equal(await page.locator('[data-contact-art]').getAttribute('data-rings-frames'),n,'Pause freezes the ThreeUI ring engine');
+   }
    const idleAlpha=await page.locator('.contact-ascii-reveal').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let total=0;for(let i=3;i<d.length;i+=4)total+=d[i];return total;});
    assert.equal(idleAlpha,0,'No permanent ink spot at rest');
    const before=await page.locator('.contact-ascii-reveal').evaluate(c=>c.toDataURL());
@@ -27,6 +42,7 @@ const {chromium}=require('playwright');
    },mode);
    assert.ok(revealedLetters>100,'Hover keeps colored lettering visible on the left of the contact headline');
    await page.locator('#contact').screenshot({path:`${output}/${mode}-hover.png`});
+   if(mode==='intelligence')await page.locator('#contact').screenshot({path:`${output}/threeui-rings-desktop.png`});
    const email=mode==='design'?'brolydas853@gmail.com':'tharunr8533@gmail.com';assert.equal(await page.locator('#contact [data-email]').getAttribute('href'),'mailto:'+email);
    await page.locator('[data-contact-pause]').click();
    for(const width of [320,390,768]){
@@ -39,6 +55,7 @@ const {chromium}=require('playwright');
   }
   await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(100);
   assert.equal(await page.locator('[data-contact-art]').getAttribute('data-playing'),'false');
+  await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsPaused==='true');
   const still=await page.locator('[data-contact-art]').getAttribute('data-frame');await page.waitForTimeout(300);assert.equal(await page.locator('[data-contact-art]').getAttribute('data-frame'),still,'Reduced motion is still');
   await page.emulateMedia({reducedMotion:'no-preference'});await page.locator('#hero').scrollIntoViewIfNeeded();await page.waitForTimeout(150);assert.equal(await page.locator('[data-contact-art]').getAttribute('data-playing'),'false','Offscreen art stops');
   assert.deepEqual(errors,[]);await fs.writeFile(`${output}/report.json`,JSON.stringify({passed:true,modes:2,hover:true,pause:true,reducedMotion:true,offscreen:true,widths:[320,390,768,1440]},null,2));console.log('PASS contact ASCII art, hover, responsive layout, pause and reduced motion');

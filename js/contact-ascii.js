@@ -1,4 +1,4 @@
-import {createRibbon,createFace} from './ascii/contact-scenes.js';
+import {createRibbon} from './ascii/contact-scenes.js';
 
 const host=document.querySelector('[data-contact-art]');
 if(host){
@@ -9,11 +9,11 @@ if(host){
  const ctx=base.getContext('2d'),ink=reveal.getContext('2d');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const coarse=matchMedia('(pointer: coarse)');
- const pieces={design:createRibbon(),intelligence:createFace()};
+ const pieces={design:createRibbon(),intelligence:null};
  let mode,visible=false,paused=false,width=0,height=0,dpr=1,raf=0,last=0,time=0,disposed=false;
- let pointer={x:0,y:0,on:false},trail=[],lastPointer=0,words=[];
+ let pointer={x:0,y:0,on:false},trail=[],lastPointer=0,words=[],rings=null;
  const pause=section.querySelector('[data-contact-pause]');
- function syncMode(){mode=document.documentElement.dataset.mode==='intelligence'?'intelligence':'design';host.dataset.art=mode==='design'?'folded-ribbon':'neural-visage';host.dataset.frame='0';trail=[];draw();}
+ function syncMode(){mode=document.documentElement.dataset.mode==='intelligence'?'intelligence':'design';host.dataset.art=mode==='design'?'folded-ribbon':'typography-vortex';host.dataset.frame='0';trail=[];syncRings();draw();}
  function size(){const box=stage.getBoundingClientRect();width=box.width;height=box.height;trail=[];
   words=[...section.querySelectorAll('[data-contact-word]')].map(line=>{
    const rect=line.getBoundingClientRect(),style=getComputedStyle(line);
@@ -61,11 +61,11 @@ if(host){
  }
  function draw(){
   if(!width||!mode||disposed)return;
-  const frame=pieces[mode].draw(reduced.matches?2.6:time*.55+2.6);
+  const frame=mode==='design'?pieces.design.draw(reduced.matches?2.6:time*.55+2.6):null;
   for(const c of [ctx,ink]){c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,width,height);}
-  art(ctx,frame);
+  if(frame)art(ctx,frame);
   // The mask is empty at rest. Color follows only the visitor's actual trail.
-  ink.fillStyle=mode==='design'?'#050604':'#ffffff';
+  ink.fillStyle=mode==='design'?'#050604':'#eef1f6';
   for(const drop of trail)blot(ink,drop.x,drop.y,drop.r*drop.life,drop.seed);
   ink.globalCompositeOperation='source-in';
   // Paint an opaque pigment bed so the reveal cuts across the headline like the reference.
@@ -77,14 +77,14 @@ if(host){
   pigment.addColorStop(1,mode==='design'?'#79c923':'#4169fa');
   ink.fillStyle=pigment;ink.textBaseline='alphabetic';
   for(const word of words){ink.font=word.font;ink.letterSpacing=word.spacing;ink.fillText(word.text,word.x,word.y);}
-  art(ink,frame,true);ink.globalCompositeOperation='source-over';
+  if(frame)art(ink,frame,true);ink.globalCompositeOperation='source-over';
   host.dataset.frame=String(Number(host.dataset.frame||0)+1);
  }
  function tick(now){raf=0;if(disposed||!visible||document.hidden||(paused&&!trail.length)||reduced.matches)return;
   if(now-last>=1000/24){const dt=Math.min(.1,(now-last)/1000);last=now;if(!paused)time+=dt;trail=trail.map(p=>({...p,life:p.life-dt*.58})).filter(p=>p.life>0);draw();}
   raf=requestAnimationFrame(tick);
  }
- function sync(){cancelAnimationFrame(raf);raf=0;host.dataset.playing=String(visible&&!document.hidden&&!paused&&!reduced.matches);if(host.dataset.playing==='true'){last=performance.now();raf=requestAnimationFrame(tick);}else draw();}
+ function sync(){syncRings();cancelAnimationFrame(raf);raf=0;host.dataset.playing=String(visible&&!document.hidden&&!paused&&!reduced.matches);if(host.dataset.playing==='true'){last=performance.now();raf=requestAnimationFrame(tick);}else draw();}
  function move(e){if(reduced.matches||coarse.matches||e.target.closest('button,a'))return;const box=stage.getBoundingClientRect();pointer={x:e.clientX-box.left,y:e.clientY-box.top,on:true};const now=performance.now();if(now-lastPointer<24)return;lastPointer=now;trail.push({...pointer,r:Math.min(width*.085,100),life:1,seed:time});if(trail.length>16)trail.shift();if(paused){draw();if(!raf){last=now;raf=requestAnimationFrame(tick);}}}
  stage.addEventListener('pointermove',move);
  stage.addEventListener('pointerleave',()=>{pointer.on=false;});
@@ -93,6 +93,16 @@ if(host){
  const resize=new ResizeObserver(size);resize.observe(stage);
  document.addEventListener('portfolio:mode',syncMode);
  document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
+ function syncRings(){
+  if(mode!=='intelligence'){rings?.remove();rings=null;ringsSent=false;delete host.dataset.ringsReady;return;}
+  if(!rings&&visible){rings=document.createElement('iframe');rings.className='contact-typography-rings';rings.dataset.contactRings='';rings.title='Interactive typography rings';rings.tabIndex=-1;rings.setAttribute('sandbox','allow-scripts');rings.src='/js/threeui/typography-rings.html';stage.append(rings);rings.addEventListener('load',sendRingsState);}
+  sendRingsState();
+ }
+ function sendRingsState(){rings?.contentWindow?.postMessage({type:'portfolio:rings-control',paused:paused||reduced.matches,visible:visible&&!document.hidden},'*');}
+ function ringStatus(event){if(!rings||event.source!==rings.contentWindow||event.data?.type!=='threeui:rings-state')return;host.dataset.ringsReady=String(event.data.ready);host.dataset.ringsFrames=String(event.data.frames);host.dataset.ringsDissolve=event.data.dissolve||'ambient';host.dataset.ringsSuction=event.data.suction||'idle';host.dataset.ringsPaused=String(event.data.paused);if(event.data.paused!==(paused||reduced.matches))sendRingsState();else sendRingsStateOnce();}
+ let ringsSent=false;
+ function sendRingsStateOnce(){if(!ringsSent){ringsSent=true;sendRingsState();}}
+ addEventListener('message',ringStatus);
  syncMode();size();document.fonts.ready.then(()=>{if(!disposed)size();});
- addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();stage.removeEventListener('pointermove',move);document.removeEventListener('portfolio:mode',syncMode);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);},{once:true});
+ addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;rings?.remove();removeEventListener('message',ringStatus);cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();stage.removeEventListener('pointermove',move);document.removeEventListener('portfolio:mode',syncMode);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);},{once:true});
 }
