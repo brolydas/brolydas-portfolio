@@ -17,16 +17,12 @@ const {chromium}=require('playwright');
     const rings=page.frameLocator('[data-contact-rings]');
     assert.equal(await rings.locator('canvas').count(),1,'Original ThreeUI canvas is mounted');
     const artBox=await page.locator('[data-contact-rings]').boundingBox();
-    await page.mouse.move(artBox.x+artBox.width*.65,artBox.y+artBox.height*.45);
-    await page.waitForTimeout(700);
-    console.log('RINGS_INPUT',await page.evaluate(({x,y})=>({hit:document.elementFromPoint(x,y)?.outerHTML.slice(0,220),state:{...document.querySelector('[data-contact-art]').dataset}}),{x:artBox.x+artBox.width*.65,y:artBox.y+artBox.height*.45}));
-    console.log('RINGS_CHILD',await rings.locator('#vortex').evaluate(el=>({state:{...el.dataset},hidden:document.hidden,bounds:el.getBoundingClientRect().toJSON(),font:document.fonts.status})));
-    await page.locator('#contact').screenshot({path:`${output}/rings-input.png`});
+    await rings.locator('canvas').hover({position:{x:artBox.width*.65,y:artBox.height*.45}});
     await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsDissolve==='active');
+    const suction=page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsSuction==='active');
     await rings.locator('canvas').click({position:{x:artBox.width*.65,y:artBox.height*.45}});
-    await page.waitForTimeout(180);
-    console.log('RINGS_CLICK',await rings.locator('#vortex').evaluate(el=>({...el.dataset})),await page.locator('[data-contact-art]').evaluate(el=>({...el.dataset}))); 
-    await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsSuction==='active');
+    await suction;
+    await page.locator('#contact').screenshot({path:`${output}/threeui-click-suction.png`});
    }
    const frames=await page.locator('[data-contact-art]').getAttribute('data-frame');await page.waitForTimeout(300);assert.notEqual(await page.locator('[data-contact-art]').getAttribute('data-frame'),frames,'Artwork animates');
    await page.locator('[data-contact-pause]').click();assert.equal(await page.locator('[data-contact-pause]').getAttribute('aria-pressed'),'true');
@@ -67,4 +63,3 @@ const {chromium}=require('playwright');
   assert.deepEqual(errors,[]);await fs.writeFile(`${output}/report.json`,JSON.stringify({passed:true,modes:2,hover:true,pause:true,reducedMotion:true,offscreen:true,widths:[320,390,768,1440]},null,2));console.log('PASS contact ASCII art, hover, responsive layout, pause and reduced motion');
  }finally{await browser?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
-

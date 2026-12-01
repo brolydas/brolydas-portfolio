@@ -489,7 +489,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function allowed(){return !paused&&parentVisible&&!document.hidden&&!reduced.matches;}
 function pump(){if(!scheduled&&callbacks.size&&allowed())scheduled=nativeRAF(flush);}
 function status(){parent.postMessage({type:'threeui:rings-state',ready:true,frames,paused,reduced:reduced.matches,dissolve:host.dataset.dissolveState,suction:host.dataset.suctionState,particles:host.dataset.particles},'*');}
-function flush(time){scheduled=0;if(!allowed())return;run(time);pump();}
+function flush(time){scheduled=0;if(!allowed())return;run(performance.now());pump();}
 function run(time){const batch=[...callbacks.values()];callbacks.clear();for(const callback of batch)callback(reduced.matches?2600:time);frames++;if(time-lastStatus>160||frames===1){lastStatus=time;status();}}
 window.requestAnimationFrame=callback=>{const id=++serial;callbacks.set(id,callback);pump();return id;};
 window.cancelAnimationFrame=id=>callbacks.delete(id);
