@@ -23,7 +23,9 @@ const {chromium}=require('playwright');
     console.log('RINGS_CHILD',await rings.locator('#vortex').evaluate(el=>({state:{...el.dataset},hidden:document.hidden,bounds:el.getBoundingClientRect().toJSON(),font:document.fonts.status})));
     await page.locator('#contact').screenshot({path:`${output}/rings-input.png`});
     await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsDissolve==='active');
-    await page.mouse.click(artBox.x+artBox.width*.65,artBox.y+artBox.height*.45);
+    await rings.locator('canvas').click({position:{x:artBox.width*.65,y:artBox.height*.45}});
+    await page.waitForTimeout(180);
+    console.log('RINGS_CLICK',await rings.locator('#vortex').evaluate(el=>({...el.dataset})),await page.locator('[data-contact-art]').evaluate(el=>({...el.dataset}))); 
     await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsSuction==='active');
    }
    const frames=await page.locator('[data-contact-art]').getAttribute('data-frame');await page.waitForTimeout(300);assert.notEqual(await page.locator('[data-contact-art]').getAttribute('data-frame'),frames,'Artwork animates');
@@ -65,3 +67,4 @@ const {chromium}=require('playwright');
   assert.deepEqual(errors,[]);await fs.writeFile(`${output}/report.json`,JSON.stringify({passed:true,modes:2,hover:true,pause:true,reducedMotion:true,offscreen:true,widths:[320,390,768,1440]},null,2));console.log('PASS contact ASCII art, hover, responsive layout, pause and reduced motion');
  }finally{await browser?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
