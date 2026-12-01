@@ -29,7 +29,8 @@ function inkShape(progress, width, height, center, seed) {
     const branches = .09*Math.sin(warp*17+seed*2+progress*.9)
       + .055*Math.sin(warp*37-seed+progress*.4)
       + .025*Math.sin(warp*79+seed*3);
-    const tendril = .15*Math.max(0,Math.sin(warp*23+seed))**10;
+    const tendril = .30*Math.max(0,Math.sin(warp*23+seed))**14
+      + .12*Math.max(0,Math.sin(warp*41-seed*1.4))**18;
     const r = radius*(1+lobe+branches+tendril) + reach*cleanup;
     points.push(`${i?'L':'M'}${(center.x+Math.cos(angle)*r).toFixed(1)} ${(center.y+Math.sin(angle)*r).toFixed(1)}`);
   }
@@ -38,7 +39,7 @@ function inkShape(progress, width, height, center, seed) {
 
 function maskSVG(path, width, height, seed, inverse=false) {
   // Paper-grain displacement and a subpixel soft edge, rather than a smooth iris.
-  return `<svg xmlns="${NS}" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs><filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045 .065" numOctaves="3" seed="${Math.floor(seed*100)}" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="12" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".65"/></filter></defs>${inverse?`<rect width="100%" height="100%" fill="white"/>`:''}<path d="${path}" fill="${inverse?'black':'white'}" filter="url(#f)"/></svg>`;
+  return `<svg xmlns="${NS}" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs><filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045 .065" numOctaves="3" seed="${Math.floor(seed*100)}" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="20" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".65"/></filter></defs>${inverse?`<rect width="100%" height="100%" fill="white"/>`:''}<path d="${path}" fill="${inverse?'black':'white'}" filter="url(#f)"/></svg>`;
 }
 
 export function transitionMode(update, point) {

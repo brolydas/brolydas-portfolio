@@ -49,7 +49,7 @@ try{
  assert.equal(await page.locator('html').getAttribute('data-mode'),'design');
  assert.equal(await page.locator('.liquid-transition').count(),0);
  assert.equal(await page.evaluate(()=>document.documentElement.matches('.mode-flow,.liquid-running')),false);
- assert.ok(await page.locator('[data-contact-art] svg').count(),'Village remains mounted');
+ assert.ok(await page.locator('[data-contact-art] canvas').count(),'ASCII contact artwork remains mounted');
  assert.deepEqual(errors,[]);
  await fs.writeFile(`${output}/report.json`,JSON.stringify({passed:true,native:true,fallback:true,bothDirections:true,keyboard:true,resize:true,mobile:true,interruption:true,reducedMotion:true},null,2));
  console.log('PASS ink transition browser checks');

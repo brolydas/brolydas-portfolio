@@ -17,6 +17,7 @@ on:
       - 'tests/sakuga-slider.cjs'
       - 'tests/premium.cjs'
       - 'tests/ink-transition.cjs'
+      - 'tests/contact-ascii.cjs'
       - 'ui-zoo.html'
       - 'ui-ux-experiments.html'
       - '*pepper*'
@@ -51,6 +52,8 @@ jobs:
           else
             /tmp/lab-check/node_modules/.bin/playwright install --with-deps chromium
           fi
+      - name: Verify contact ASCII art and pointer reveal
+        run: NODE_PATH=/tmp/lab-check/node_modules node tests/contact-ascii.cjs
       - name: Verify ink transition in both directions
         run: NODE_PATH=/tmp/lab-check/node_modules node tests/ink-transition.cjs
       - name: Verify Sakuga slider integration
