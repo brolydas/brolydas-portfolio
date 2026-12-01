@@ -1,6 +1,6 @@
 import '/assets/vendor/motion-12.23.24.js';
 import {projects,escapeHTML as esc} from './projects.js';
-import {createSculpture} from './sculpture.js';
+import {createHeroGallery} from './hero-gallery.js';
 import {transitionMode} from './membrane.js';
 const root=document.documentElement,reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const state={mode:new URLSearchParams(location.search).get('mode')==='intelligence'?'intelligence':'design',paused:reduced.matches,busy:false};
@@ -24,7 +24,7 @@ $('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventL
 stage.addEventListener('click',e=>{const detail=e.target.closest('[data-detail]');if(detail)showProject(detail.dataset.detail);const next=e.target.closest('[data-next]');if(next){const i=Number(next.dataset.next),list=selected();if(i>=list.length){$('#about').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});return;}if(mobile()||reduced.matches){stage.children[i].scrollIntoView({behavior:reduced.matches?'instant':'smooth'});}else{const y=scrollY+story.getBoundingClientRect().top+i/(list.length-1)*(story.offsetHeight-innerHeight);scrollTo({top:y,behavior:'smooth'});}}});
 document.querySelectorAll('[data-mode-button]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.modeButton)));$('#other-mode').addEventListener('click',()=>{scrollTo({top:0,behavior:'instant'});setMode(state.mode==='design'?'intelligence':'design');});addEventListener('popstate',()=>applyMode(new URLSearchParams(location.search).get('mode')==='intelligence'?'intelligence':'design',false));
 $('#copy-email').addEventListener('click',async()=>{const button=$('#copy-email');try{await navigator.clipboard.writeText(copy[state.mode].email);button.textContent='Email copied';$('#announcement').textContent='Email address copied';setTimeout(()=>button.textContent='Copy email',2200);}catch{button.textContent='Select the email to copy';}});
-applyMode(state.mode,false);createSculpture($('#sculpture'),state);syncMotion();
+applyMode(state.mode,false);createHeroGallery(state);syncMotion();
 const intro=$('#intro');let introClosed=false;function endIntro(){if(introClosed)return;introClosed=true;try{sessionStorage.setItem('atelier-entered','1');}catch{}if(!intro.hidden&&!reduced.matches&&!state.paused){const animation=intro.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:650,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'});animation.finished.then(()=>intro.hidden=true).catch(()=>intro.hidden=true);}else intro.hidden=true;if(!reduced.matches&&!state.paused&&window.Motion){window.Motion.animate('.hero-line > span',{y:['110%','0%']},{duration:.95,delay:window.Motion.stagger(.1),ease:[.22,1,.36,1]});}}
 let entered=false;try{entered=!!sessionStorage.getItem('atelier-entered');}catch{}if(!entered&&!reduced.matches){intro.hidden=false;requestAnimationFrame(()=>$('.intro-track i').style.transform='scaleX(1)');$('#skip-intro').addEventListener('click',endIntro);Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1300))]).then(()=>setTimeout(endIntro,400));setTimeout(endIntro,2200);}else endIntro();
 addEventListener('pagehide',()=>{cancelAnimationFrame(scrollFrame);});

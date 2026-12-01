@@ -1,0 +1,6 @@
+The Three.js r149 runtime in assets/vendor/three-149.min.js is MIT licensed.
+Upstream: https://github.com/mrdoob/three.js/tree/r149
+Source distribution: https://github.com/MengTo/threeui/blob/main/public/landing-pages/inner-green-assets/three.min.js
+The distribution filename does not indicate the runtime version; its THREE.REVISION is 149.
+Full license: assets/vendor/THREE-LICENSE.txt. The original runtime license header is retained.
+The portfolio gallery scene and scroll choreography are original implementation code.

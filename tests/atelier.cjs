@@ -14,6 +14,11 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   await page.goto(base);await page.locator('#intro').waitFor({state:'hidden',timeout:4000});
   assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.project-sheet').count(),3);
   assert.match(await page.locator('h1').innerText(),/FORM/);assert.equal(await page.locator('.glass-header nav a').count(),3);
+  // The hero must respond to native scroll, reveal the project, then reverse cleanly.
+  async function heroPosition(p){await page.evaluate(p=>{const s=document.querySelector('#hero-journey');scrollTo({top:s.getBoundingClientRect().top+scrollY+(s.offsetHeight-innerHeight)*p,behavior:'instant'});},p);await page.waitForFunction(p=>Math.abs(+document.querySelector('#hero').dataset.heroProgress-p)<.02,p);}
+  await heroPosition(.3);assert.ok(await page.locator('.hero-line').first().evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).m41 < -100),'headline moves with scroll');
+  await heroPosition(.97);await page.waitForFunction(()=>!document.querySelector('.hero-feature').inert);assert.equal(await page.locator('#hero-feature-link').getAttribute('href'),'/pepper-club.html');await page.screenshot({path:path.join(out,'hero-project-handoff.png')});
+  await heroPosition(0);assert.equal(await page.locator('.hero-feature').evaluate(e=>e.inert),true);assert.ok(await page.locator('.hero-line').first().evaluate(e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).m41)<2),'hero reverses');
   for(const width of [320,390,768,1024,1440]){
    await page.setViewportSize({width,height:900});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow at '+width);
@@ -41,7 +46,7 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   await page.keyboard.press('Escape');assert.equal(await page.locator('#project-dialog').evaluate(e=>e.open),false);
   await projectPosition(0);await page.waitForFunction(()=>!document.querySelector('[data-project=pepper]').inert);
   await page.getByRole('button',{name:'Pause motion',exact:true}).click();
-  assert.equal(await page.locator('.work-stage').evaluate(e=>getComputedStyle(e).position),'relative');assert.equal(await page.locator('.project-sheet[inert]').count(),0);
+  assert.equal(await page.locator('#hero').evaluate(e=>getComputedStyle(e).position),'relative');assert.equal(await page.locator('.work-stage').evaluate(e=>getComputedStyle(e).position),'relative');assert.equal(await page.locator('.project-sheet[inert]').count(),0);
   await page.locator('[data-mode-button=intelligence]').click();await page.waitForFunction(()=>document.documentElement.dataset.mode==='intelligence');
   assert.equal(await page.locator('#membrane').isVisible(),false);assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('organic-switch')),false);
   await page.setViewportSize({width:390,height:844});
@@ -55,7 +60,7 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   for(const route of ['work.html','projects.html','work/index.html']){
    await page.goto(base+route+'?mode=design&project=pepper');await page.locator('#project-detail[open]').waitFor();assert.equal(await page.locator('#detail-title').innerText(),'Pepper Club');await page.keyboard.press('Escape');assert.equal(await page.locator('.project-tile').count(),4);
   }
-  assert.deepEqual(errors,[]);await fs.writeFile(path.join(out,'report.json'),JSON.stringify({passed:true,widths:[320,390,768,1024,1440],checks:['bounded intro','both modes','headline fit','reversible project handoff','project dialog and Escape','pause/static mode','phone menu','copy email','reduced motion','archive routes and deep links','no page errors']},null,2));
+  assert.deepEqual(errors,[]);await fs.writeFile(path.join(out,'report.json'),JSON.stringify({passed:true,widths:[320,390,768,1024,1440],checks:['bounded intro','native-scroll 3D hero and project handoff','both modes','headline fit','reversible project handoff','project dialog and Escape','pause/static mode','phone menu','copy email','reduced motion','archive routes and deep links','no page errors']},null,2));
   console.log('PASS portfolio modes, responsive layouts, interactions, reduced motion and archive compatibility');
  }finally{await browser?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
