@@ -21,7 +21,7 @@ if(host){
    ctx.font=style.font;const metrics=ctx.measureText(line.textContent);
    const ascent=metrics.fontBoundingBoxAscent||parseFloat(style.fontSize)*.8;
    const descent=metrics.fontBoundingBoxDescent||parseFloat(style.fontSize)*.2;
-   return {text:line.textContent,font:style.font,x:rect.left-box.left,y:rect.top-box.top+(rect.height-ascent-descent)/2+ascent};
+   return {text:line.textContent,font:style.font,spacing:style.letterSpacing,x:rect.left-box.left,y:rect.top-box.top+(rect.height-ascent-descent)/2+ascent};
   });dpr=Math.min(devicePixelRatio||1,2);for(const canvas of [base,reveal]){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);}draw();}
  function art(context,frame,color=false){
   const {meta}=pieces[mode],lines=frame.text.split('\n'),colors=frame.color.split('\n');
@@ -30,7 +30,7 @@ if(host){
   const left=width*(width<700?.5:.65)-meta.cols*cell/2;
   const top=height*.55-meta.rows*cell*1.85/2;
   context.font=`${cell*1.6}px ui-monospace, SFMono-Regular, Consolas, monospace`;
-  context.textBaseline='top';
+  context.textBaseline='top';context.letterSpacing='0px';
   for(let y=0;y<meta.rows;y++)for(let x=0;x<meta.cols;x++){
    const char=lines[y]?.[x];if(!char||char===' ')continue;
    const source=meta.palette[colors[y]?.[x]]||'#808080';
@@ -79,7 +79,7 @@ if(host){
   pigment.addColorStop(.52,mode==='design'?'#efffc2':'#b7e7ff');
   pigment.addColorStop(1,mode==='design'?'#79c923':'#4169fa');
   ink.fillStyle=pigment;ink.textBaseline='alphabetic';
-  for(const word of words){ink.font=word.font;ink.fillText(word.text,word.x,word.y);}
+  for(const word of words){ink.font=word.font;ink.letterSpacing=word.spacing;ink.fillText(word.text,word.x,word.y);}
   art(ink,frame,true);ink.globalCompositeOperation='source-over';
   host.dataset.frame=String(Number(host.dataset.frame||0)+1);
  }
@@ -99,3 +99,4 @@ if(host){
  syncMode();size();document.fonts.ready.then(()=>{if(!disposed)size();});
  addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();stage.removeEventListener('pointermove',move);document.removeEventListener('portfolio:mode',syncMode);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);},{once:true});
 }
+
