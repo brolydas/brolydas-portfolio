@@ -47,7 +47,7 @@ html[data-mode=intelligence] .home-page .mode-dock button[aria-pressed=false]{co
 /* Native snapshots keep the animated street intact. Layer the labels over the moving metal. */
 html.mode-flow::view-transition-group(root){animation:none}
 html.mode-flow::view-transition-old(root){animation:none;mix-blend-mode:normal}
-html.mode-flow::view-transition-new(root){animation:material-reveal .82s cubic-bezier(.25,.75,.2,1) both;mix-blend-mode:normal}
+html.mode-flow::view-transition-new(root){animation:ink-hold 1.8s linear both;mix-blend-mode:normal;mask-image:var(--mode-ink-mask);mask-size:100% 100%;mask-repeat:no-repeat}
 html.mode-flow::view-transition-group(portfolio-dock){animation-duration:.65s;z-index:2}
 html.mode-flow::view-transition-group(portfolio-metal){animation-duration:.7s;animation-timing-function:cubic-bezier(.2,.86,.24,1.04);z-index:3}
 html.mode-flow::view-transition-image-pair(portfolio-metal){animation:metal-stretch .7s ease-in-out both;transform-origin:center}
@@ -55,5 +55,8 @@ html.mode-flow::view-transition-old(portfolio-metal),html.mode-flow::view-transi
 html.mode-flow::view-transition-group(portfolio-label-design),html.mode-flow::view-transition-group(portfolio-label-intelligence){animation-duration:.7s;z-index:4}
 html.mode-flow::view-transition-old(portfolio-label-design),html.mode-flow::view-transition-old(portfolio-label-intelligence),html.mode-flow::view-transition-new(portfolio-label-design),html.mode-flow::view-transition-new(portfolio-label-intelligence){animation-duration:.55s;mix-blend-mode:normal}
 @keyframes metal-stretch{0%,100%{transform:scaleX(1) scaleY(1)}35%{transform:scaleX(1.09) scaleY(.96)}72%{transform:scaleX(.985) scaleY(1.01)}}
-@keyframes material-reveal{from{clip-path:circle(0px at var(--mode-reveal-x) var(--mode-reveal-y))}to{clip-path:circle(var(--mode-reveal-r) at var(--mode-reveal-x) var(--mode-reveal-y))}}
+@keyframes ink-hold{from,to{opacity:1}}
+.liquid-running .mode-dock{z-index:100;transition:none}
+.liquid-transition{mask-mode:luminance;mask-size:100% 100%;mask-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.home-page .mode-dock,.home-page .mode-dock *,html.mode-flow::view-transition-group(*),html.mode-flow::view-transition-image-pair(*),html.mode-flow::view-transition-old(*),html.mode-flow::view-transition-new(*){animation:none!important;transition:none!important}}
+
