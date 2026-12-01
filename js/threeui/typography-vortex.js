@@ -503,7 +503,7 @@ function createTypographyVortexRenderer(
 
 
  function start(){disposeSource=createTypographyVortexRenderer(host,canvas,()=>options);if(!allowed())still();emit();}
- function preference(){if(scheduled)nativeCancel(scheduled);scheduled=0;disposeSource?.();callbacks.clear();start();}
+ function preference(){if(scheduled)nativeCancel(scheduled);scheduled=0;disposeSource?.();callbacks.clear();start();nativeRAF(()=>nativeRAF(()=>{if(!allowed()&&visible)still();}));}
  const observer=new ResizeObserver(()=>{if(!allowed()&&visible)nativeRAF(still);});observer.observe(host);
  const visibility=()=>{if(allowed())pump();};document.addEventListener('visibilitychange',visibility);media.addEventListener('change',preference);
  start();

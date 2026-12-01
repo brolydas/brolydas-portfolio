@@ -58,6 +58,8 @@ const {chromium}=require('playwright');
   await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(100);
   assert.equal(await page.locator('[data-contact-art]').getAttribute('data-playing'),'false');
   await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsPaused==='true');
+  const ringPixels=await page.locator('[data-contact-rings] canvas').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let count=0;for(let i=0;i<d.length;i+=4)if(d[i]<150&&d[i+3]>0)count++;return count;});
+  assert.ok(ringPixels>1000,'Reduced motion retains the rendered typography rings');
   const still=await page.locator('[data-contact-art]').getAttribute('data-frame');await page.waitForTimeout(300);assert.equal(await page.locator('[data-contact-art]').getAttribute('data-frame'),still,'Reduced motion is still');
   await page.emulateMedia({reducedMotion:'no-preference'});await page.locator('#hero').scrollIntoViewIfNeeded();await page.waitForTimeout(150);assert.equal(await page.locator('[data-contact-art]').getAttribute('data-playing'),'false','Offscreen art stops');
   assert.deepEqual(errors,[]);await fs.writeFile(`${output}/report.json`,JSON.stringify({passed:true,modes:2,hover:true,pause:true,reducedMotion:true,offscreen:true,widths:[320,390,768,1440]},null,2));console.log('PASS contact ASCII art, hover, responsive layout, pause and reduced motion');
