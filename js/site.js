@@ -54,7 +54,7 @@ function syncSound(){document.querySelectorAll('[data-sound]').forEach(b=>b.setA
 async function setSound(on){if(on){await audio.enable();audio.prepareCues();if(document.body.classList.contains('work-page'))audio.startAmbient();}else audio.disable();syncSound();}
 document.querySelectorAll('[data-sound]').forEach(b=>b.addEventListener('click',async()=>{await setSound(!audio.enabled);if(audio.enabled)audio.cue('switch');}));
 document.querySelectorAll('[data-mode-button]').forEach(b=>b.addEventListener('click',e=>setMode(b.dataset.modeButton,{point:e.detail?{x:e.clientX,y:e.clientY}:undefined})));
-document.querySelector('[data-other-mode]')?.addEventListener('click',()=>{setMode(mode==='design'?'intelligence':'design',{animate:false});document.getElementById('main').scrollIntoView({behavior:simpleMotion?'instant':'smooth'});});
+document.querySelector('[data-other-mode]')?.addEventListener('click',()=>{document.getElementById('main').scrollIntoView({behavior:'instant'});setMode(mode==='design'?'intelligence':'design');});
 addEventListener('popstate',()=>setMode(modeFromURL(),{updateURL:false}));
 const gate=document.getElementById('sound-gate');
 if(gate){if(!safeSession.get('portfolio-well-entered'))gate.showModal();gate.addEventListener('cancel',()=>safeSession.set('portfolio-well-entered','focused'));gate.querySelectorAll('[data-enter]').forEach(b=>b.addEventListener('click',async()=>{await setSound(b.dataset.enter==='sound');safeSession.set('portfolio-well-entered',b.dataset.enter);gate.close();audio.cue('open');document.dispatchEvent(new Event('portfolio:enter'));}));}

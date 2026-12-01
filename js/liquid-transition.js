@@ -38,7 +38,7 @@ function inkShape(progress, width, height, center, seed) {
 
 function maskSVG(path, width, height, seed, inverse=false) {
   // Paper-grain displacement and a subpixel soft edge, rather than a smooth iris.
-  return `<svg xmlns="${NS}" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs><filter id="f" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045 .065" numOctaves="3" seed="${Math.floor(seed*100)}" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="12" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".65"/></filter></defs>${inverse?`<rect width="100%" height="100%" fill="white"/>`:''}<path d="${path}" fill="${inverse?'black':'white'}" filter="url(#f)"/></svg>`;
+  return `<svg xmlns="${NS}" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs><filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".045 .065" numOctaves="3" seed="${Math.floor(seed*100)}" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="12" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".65"/></filter></defs>${inverse?`<rect width="100%" height="100%" fill="white"/>`:''}<path d="${path}" fill="${inverse?'black':'white'}" filter="url(#f)"/></svg>`;
 }
 
 export function transitionMode(update, point) {
@@ -96,6 +96,14 @@ export function transitionMode(update, point) {
   }
 }
 
+const FROZEN_STYLES = ['color','background','background-color','border-color','outline-color',
+ 'font-family','font-size','font-weight','line-height','letter-spacing','text-transform',
+ 'transform','transform-origin','opacity','box-shadow','text-shadow',
+ 'padding-top','padding-right','padding-bottom','padding-left',
+ 'margin-top','margin-right','margin-bottom','margin-left','width','height',
+ 'max-width','min-width','min-height','max-height','position','top','left','right','bottom',
+ 'display','visibility','flex','grid-template-columns','gap','align-items','justify-content',
+ 'fill','stroke','stroke-width','filter','clip-path'];
 function snapshot(w,h) {
   const scroll=scrollY;
   const layer=document.createElement('div');
@@ -110,9 +118,19 @@ function snapshot(w,h) {
     const copy = original.cloneNode(true);
     const sources = [original,...original.querySelectorAll('*')];
     const copies = [copy,...copy.querySelectorAll('*')];
+    // Keep offscreen sections as empty layout spacers; do not style thousands of
+    // village nodes when the visitor is at the top of the page.
+    const offscreen=new Set([...original.querySelectorAll('section')].filter(section=>{
+      const box=section.getBoundingClientRect();return box.bottom<0||box.top>h;
+    }));
     sources.forEach((source,i) => {
       const target = copies[i], style = getComputedStyle(source);
-      for (const property of style) target.style.setProperty(property, style.getPropertyValue(property));
+      const section=source.closest('section');
+      if(offscreen.has(section)){
+        if(source===section){target.replaceChildren();target.style.visibility='hidden';}
+        else return;
+      }
+      for (const property of FROZEN_STYLES) target.style.setProperty(property, style.getPropertyValue(property));
       target.style.animation = 'none'; target.style.transition = 'none';
       target.removeAttribute('id');
       // These are a visual snapshot, never live controls or query targets.

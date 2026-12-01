@@ -9,11 +9,13 @@ try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  for(const fallback of [false,true]){
+  console.log('INK start',fallback?'fallback':'native');
   await page.goto('http://127.0.0.1:8789/');
   await page.waitForFunction(()=>document.querySelector('.feature'));
-  await page.waitForTimeout(1600);
+  await page.waitForFunction(()=>!document.querySelector('.portfolio-intro'));
   if(fallback)await page.evaluate(()=>document.startViewTransition=undefined);
   for(const next of ['intelligence','design']){
+   console.log('INK toggle',fallback,next);
    await page.locator(`[data-mode-button=${next}]`).click();
    await page.waitForFunction(()=>document.documentElement.classList.contains('mode-flow')||document.documentElement.classList.contains('liquid-running'));
    await page.waitForTimeout(220);
@@ -28,7 +30,7 @@ try{
    assert.equal(new URL(page.url()).searchParams.get('mode'),next);
   }
  }
- await page.goto('http://127.0.0.1:8789/');await page.waitForTimeout(1600);
+ await page.goto('http://127.0.0.1:8789/');await page.waitForFunction(()=>!document.querySelector('.portfolio-intro'));
  // Keyboard activation starts at the dock, independent of zero pointer coordinates.
  await page.locator('[data-mode-button=intelligence]').focus();await page.keyboard.press('Enter');
  await page.waitForFunction(()=>document.documentElement.dataset.mode==='intelligence');
