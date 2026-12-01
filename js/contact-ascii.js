@@ -1,5 +1,4 @@
-import createKnot, {meta as knotMeta} from './ascii/pieces/torus-knot.js';
-import createSphere, {meta as sphereMeta} from './ascii/pieces/holo-grid-sphere.js';
+import {createRibbon,createFace} from './ascii/contact-scenes.js';
 
 const host=document.querySelector('[data-contact-art]');
 if(host){
@@ -10,11 +9,11 @@ if(host){
  const ctx=base.getContext('2d'),ink=reveal.getContext('2d');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const coarse=matchMedia('(pointer: coarse)');
- const pieces={design:{draw:createKnot(),meta:knotMeta},intelligence:{draw:createSphere(),meta:sphereMeta}};
+ const pieces={design:createRibbon(),intelligence:createFace()};
  let mode,visible=false,paused=false,width=0,height=0,dpr=1,raf=0,last=0,time=0,disposed=false;
  let pointer={x:0,y:0,on:false},trail=[],lastPointer=0,words=[];
  const pause=section.querySelector('[data-contact-pause]');
- function syncMode(){mode=document.documentElement.dataset.mode==='intelligence'?'intelligence':'design';host.dataset.art=mode==='design'?'torus-knot':'holo-grid-sphere';host.dataset.frame='0';trail=[];draw();}
+ function syncMode(){mode=document.documentElement.dataset.mode==='intelligence'?'intelligence':'design';host.dataset.art=mode==='design'?'folded-ribbon':'neural-visage';host.dataset.frame='0';trail=[];draw();}
  function size(){const box=stage.getBoundingClientRect();width=box.width;height=box.height;trail=[];
   words=[...section.querySelectorAll('[data-contact-word]')].map(line=>{
    const rect=line.getBoundingClientRect(),style=getComputedStyle(line);
@@ -26,9 +25,9 @@ if(host){
  function art(context,frame,color=false){
   const {meta}=pieces[mode],lines=frame.text.split('\n'),colors=frame.color.split('\n');
   // Tall monospace cells preserve the source pieces' original 3D proportions.
-  const cell=Math.min(width*(width<700?.95:.66)/meta.cols,height*.8/(meta.rows*1.85));
-  const left=width*(width<700?.5:.65)-meta.cols*cell/2;
-  const top=height*.55-meta.rows*cell*1.85/2;
+  const cell=Math.min(width*(width<700?.92:.55)/meta.cols,height*(width<700?.48:.86)/(meta.rows*1.85));
+  const left=width*(width<700?.5:.74)-meta.cols*cell/2;
+  const top=height*(width<700?.70:.51)-meta.rows*cell*1.85/2;
   context.font=`${cell*1.6}px ui-monospace, SFMono-Regular, Consolas, monospace`;
   context.textBaseline='top';context.letterSpacing='0px';
   for(let y=0;y<meta.rows;y++)for(let x=0;x<meta.cols;x++){
@@ -41,9 +40,9 @@ if(host){
     context.fillStyle=mode==='design'?`hsl(${76+brightness*9} 92% ${14+brightness*64}%)`:`hsl(${196+brightness*22} 96% ${12+brightness*72}%)`;
     context.globalAlpha=.55+brightness*.45;
    }else{
-    context.fillStyle=mode==='design'?'#bec2b7':'#23303a';
+    context.fillStyle=mode==='design'?'#d8dfcc':'#25394a';
     const brightness=Math.max(...[1,3,5].map(i=>parseInt(source.slice(i,i+2),16)))/255;
-    context.globalAlpha=.12+brightness*.36;
+    context.globalAlpha=.24+brightness*.65;
    }
    context.fillText(char,left+x*cell,top+y*cell*1.85);
   }
@@ -65,10 +64,8 @@ if(host){
   const frame=pieces[mode].draw(reduced.matches?2.6:time*.55+2.6);
   for(const c of [ctx,ink]){c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,width,height);}
   art(ctx,frame);
-  // A permanent small opening gives touch users the colored sculpture too.
-  const radius=Math.min(width*.11,height*.18);
-  ink.fillStyle=mode==='design'?'#0d1308':'#07131d';
-  blot(ink,width*(width<700?.65:.73),height*.57,radius,2.4);
+  // The mask is empty at rest. Color follows only the visitor's actual trail.
+  ink.fillStyle=mode==='design'?'#050604':'#ffffff';
   for(const drop of trail)blot(ink,drop.x,drop.y,drop.r*drop.life,drop.seed);
   ink.globalCompositeOperation='source-in';
   // Paint an opaque pigment bed so the reveal cuts across the headline like the reference.
@@ -99,4 +96,3 @@ if(host){
  syncMode();size();document.fonts.ready.then(()=>{if(!disposed)size();});
  addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();stage.removeEventListener('pointermove',move);document.removeEventListener('portfolio:mode',syncMode);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);},{once:true});
 }
-

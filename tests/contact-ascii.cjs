@@ -11,12 +11,15 @@ const {chromium}=require('playwright');
    await page.goto('http://127.0.0.1:8791/?mode='+mode);await page.waitForFunction(()=>!document.querySelector('.portfolio-intro'));
    await page.locator('#contact').scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.playing==='true');
-   assert.equal(await page.locator('[data-contact-art]').getAttribute('data-art'),mode==='design'?'torus-knot':'holo-grid-sphere');
+   assert.equal(await page.locator('[data-contact-art]').getAttribute('data-art'),mode==='design'?'folded-ribbon':'neural-visage');
    const frames=await page.locator('[data-contact-art]').getAttribute('data-frame');await page.waitForTimeout(300);assert.notEqual(await page.locator('[data-contact-art]').getAttribute('data-frame'),frames,'Artwork animates');
    await page.locator('[data-contact-pause]').click();assert.equal(await page.locator('[data-contact-pause]').getAttribute('aria-pressed'),'true');
+   await page.waitForTimeout(1900);
+   const idleAlpha=await page.locator('.contact-ascii-reveal').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let total=0;for(let i=3;i<d.length;i+=4)total+=d[i];return total;});
+   assert.equal(idleAlpha,0,'No permanent ink spot at rest');
    const before=await page.locator('.contact-ascii-reveal').evaluate(c=>c.toDataURL());
    const box=await page.locator('.contact-village-stage').boundingBox();
-   for(let i=0;i<7;i++){await page.mouse.move(box.x+box.width*(.15+i*.08),box.y+box.height*.43);await page.waitForTimeout(30);}
+   for(let i=0;i<7;i++){await page.mouse.move(box.x+box.width*(.15+i*.08),box.y+box.height*.40);await page.waitForTimeout(30);}
    const after=await page.locator('.contact-ascii-reveal').evaluate(c=>c.toDataURL());assert.notEqual(after,before,'Pointer exposes a different area of colored artwork');
    const revealedLetters=await page.locator('.contact-ascii-reveal').evaluate((canvas,mode)=>{
     const c=canvas.getContext('2d'),w=Math.floor(canvas.width*.4),pixels=c.getImageData(0,0,w,canvas.height).data;let color=0;
@@ -40,4 +43,3 @@ const {chromium}=require('playwright');
   assert.deepEqual(errors,[]);await fs.writeFile(`${output}/report.json`,JSON.stringify({passed:true,modes:2,hover:true,pause:true,reducedMotion:true,offscreen:true,widths:[320,390,768,1440]},null,2));console.log('PASS contact ASCII art, hover, responsive layout, pause and reduced motion');
  }finally{await browser?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
-
