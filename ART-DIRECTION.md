@@ -7,7 +7,7 @@ Hero: single-screen typography with a lit procedural folded loop above the text.
 Work: a sticky project stage has a stacked-paper handoff controlled by native scroll. Each project carries its existing problem and approach; links open the working project.
 Bright moment: Pepper Club's red project field is the only saturated full-screen surface.
 About: open editorial text and expandable capability rows, without card grids or invented claims.
-Contact: existing ink village art, email and GitHub, then a typographic closing.
+Contact: a clean typographic closing with email and GitHub. The village animation is removed from both portfolio modes.
 Motion: bounded loader tied to font readiness (skip available), clip reveals on entry, project stage transforms, and a tendril/membrane theme wipe. No section fades, spring bounce, scroll hijacking or fabricated counters.
 Fallbacks: static hero drawing and stacked projects with reduced motion or on small screens; immediate theme update with reduced motion. Keep the native scroll position and keyboard focus.
 Original project pages remain intact. Existing image assets are used; missing binary assets in recovered source are served by the original portfolio origin in the local preview server.
