@@ -14,7 +14,7 @@ const {chromium}=require('playwright');
    assert.equal(await page.locator('[data-contact-art]').getAttribute('data-art'),mode==='design'?'folded-ribbon':'typography-vortex');
    if(mode==='intelligence'){
     await page.waitForFunction(()=>document.querySelector('[data-contact-art]').dataset.ringsReady==='true');
-    const rings=page.frameLocator('[data-contact-rings]');
+    const rings=page.locator('[data-contact-rings]');
     assert.equal(await rings.locator('canvas').count(),1,'Original ThreeUI canvas is mounted');
     const artBox=await page.locator('[data-contact-rings]').boundingBox();
     await rings.locator('canvas').hover({position:{x:artBox.width*.65,y:artBox.height*.45}});

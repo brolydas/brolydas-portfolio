@@ -11,7 +11,7 @@ if(host){
  const coarse=matchMedia('(pointer: coarse)');
  const pieces={design:createRibbon(),intelligence:null};
  let mode,visible=false,paused=false,width=0,height=0,dpr=1,raf=0,last=0,time=0,disposed=false;
- let pointer={x:0,y:0,on:false},trail=[],lastPointer=0,words=[],rings=null;
+ let pointer={x:0,y:0,on:false},trail=[],lastPointer=0,words=[],rings=null,ringsController=null;
  const pause=section.querySelector('[data-contact-pause]');
  function syncMode(){mode=document.documentElement.dataset.mode==='intelligence'?'intelligence':'design';host.dataset.art=mode==='design'?'folded-ribbon':'typography-vortex';host.dataset.frame='0';trail=[];syncRings();draw();}
  function size(){const box=stage.getBoundingClientRect();width=box.width;height=box.height;trail=[];
@@ -94,15 +94,21 @@ if(host){
  document.addEventListener('portfolio:mode',syncMode);
  document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
  function syncRings(){
-  if(mode!=='intelligence'){rings?.remove();rings=null;ringsSent=false;delete host.dataset.ringsReady;return;}
-  if(!rings&&visible){rings=document.createElement('iframe');rings.className='contact-typography-rings';rings.dataset.contactRings='';rings.title='Interactive typography rings';rings.tabIndex=-1;rings.setAttribute('sandbox','allow-scripts');rings.src='/js/threeui/typography-rings.html';stage.append(rings);rings.addEventListener('load',sendRingsState);}
+  if(mode!=='intelligence'){ringsController?.dispose();ringsController=null;rings?.remove();rings=null;delete host.dataset.ringsReady;return;}
+  if(!rings&&visible){
+   const node=document.createElement('div');rings=node;node.className='contact-typography-rings';node.dataset.contactRings='';stage.append(node);
+   import('./threeui/typography-vortex.js').then(async module=>{
+    if(rings!==node||disposed)return;
+    const controller=await module.mountTypographyRings(node,state=>{
+     if(rings!==node)return;host.dataset.ringsReady=String(state.ready);host.dataset.ringsFrames=String(state.frames);host.dataset.ringsDissolve=state.dissolve;host.dataset.ringsSuction=state.suction;host.dataset.ringsPaused=String(state.paused);
+    });
+    if(rings!==node||disposed){controller?.dispose();return;}
+    ringsController=controller;sendRingsState();
+   }).catch(error=>{host.dataset.ringsError=String(error);console.error('ThreeUI rings:',error);});
+  }
   sendRingsState();
  }
- function sendRingsState(){rings?.contentWindow?.postMessage({type:'portfolio:rings-control',paused:paused||reduced.matches,visible:visible&&!document.hidden},'*');}
- function ringStatus(event){if(!rings||event.source!==rings.contentWindow||event.data?.type!=='threeui:rings-state')return;host.dataset.ringsReady=String(event.data.ready);host.dataset.ringsFrames=String(event.data.frames);host.dataset.ringsDissolve=event.data.dissolve||'ambient';host.dataset.ringsSuction=event.data.suction||'idle';host.dataset.ringsPaused=String(event.data.paused);if(event.data.paused!==(paused||reduced.matches))sendRingsState();else sendRingsStateOnce();}
- let ringsSent=false;
- function sendRingsStateOnce(){if(!ringsSent){ringsSent=true;sendRingsState();}}
- addEventListener('message',ringStatus);
+ function sendRingsState(){ringsController?.setPaused(paused||reduced.matches);ringsController?.setVisible(visible&&!document.hidden);}
  syncMode();size();document.fonts.ready.then(()=>{if(!disposed)size();});
- addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;rings?.remove();removeEventListener('message',ringStatus);cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();stage.removeEventListener('pointermove',move);document.removeEventListener('portfolio:mode',syncMode);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);},{once:true});
+ addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;ringsController?.dispose();rings?.remove();cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();stage.removeEventListener('pointermove',move);document.removeEventListener('portfolio:mode',syncMode);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',sync);},{once:true});
 }

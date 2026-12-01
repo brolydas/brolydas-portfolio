@@ -26,3 +26,5 @@ html[data-mode=intelligence] .home-page #contact{--contact-paper:#eef1f6;--conta
 
 .contact-typography-rings{position:absolute;right:0;top:5%;width:55%;height:88%;border:0;z-index:1;pointer-events:auto;display:block}
 @media(max-width:760px){.contact-typography-rings{top:43%;left:0;right:0;width:100%;height:52%}}
+
+.contact-typography-rings{overflow:hidden}.contact-typography-rings canvas{display:block;width:100%;height:100%;touch-action:pan-y}
