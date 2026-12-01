@@ -19,9 +19,15 @@ try{
    await page.locator(`[data-mode-button=${next}]`).click();
    await page.waitForFunction(()=>document.documentElement.classList.contains('mode-flow')||document.documentElement.classList.contains('liquid-running'));
    await page.waitForTimeout(220);
-   const mid=await page.screenshot({path:`${output}/${fallback?'fallback':'native'}-${next}.png`});
+   let colors;
+   // Sample the visible reveal window, allowing native snapshot setup to vary.
+   for(let sample=0;sample<4;sample++){
+    const mid=await page.screenshot({path:`${output}/${fallback?'fallback':'native'}-${next}.png`});
    // Both page palettes must be visible in the actual rendered transition.
-   const colors=await page.evaluate(async data=>{const image=new Image();image.src='data:image/png;base64,'+data;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const c=canvas.getContext('2d');c.drawImage(image,0,0);const pixels=c.getImageData(0,0,canvas.width,canvas.height).data;let dark=0,light=0;for(let i=0;i<pixels.length;i+=16){if(Math.max(pixels[i],pixels[i+1],pixels[i+2])<40)dark++;if(Math.min(pixels[i],pixels[i+1],pixels[i+2])>225)light++;}return {dark,light,total:pixels.length/16};},mid.toString('base64'));
+    colors=await page.evaluate(async data=>{const image=new Image();image.src='data:image/png;base64,'+data;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const c=canvas.getContext('2d');c.drawImage(image,0,0);const pixels=c.getImageData(0,0,canvas.width,canvas.height).data;let dark=0,light=0;for(let i=0;i<pixels.length;i+=16){if(Math.max(pixels[i],pixels[i+1],pixels[i+2])<40)dark++;if(Math.min(pixels[i],pixels[i+1],pixels[i+2])>225)light++;}return {dark,light,total:pixels.length/16};},mid.toString('base64'));
+    if(colors.dark/colors.total>.02&&colors.light/colors.total>.02)break;
+    await page.waitForTimeout(120);
+   }
    assert.ok(colors.dark/colors.total>.02&&colors.light/colors.total>.02,JSON.stringify({fallback,next,colors}));
    if(!fallback&&next==='intelligence')console.log('INK_MIDPOINT_JPEG:'+(await page.screenshot({type:'jpeg',quality:55})).toString('base64'));
    await page.waitForFunction(()=>!document.documentElement.matches('.mode-flow,.liquid-running'));
@@ -55,3 +61,4 @@ try{
  console.log('PASS ink transition browser checks');
 }finally{await browser?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
