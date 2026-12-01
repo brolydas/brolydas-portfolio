@@ -20,3 +20,6 @@ html[data-mode=intelligence] .home-page #contact{--contact-paper:#fff;--contact-
 .home-page #contact .contact-endbar span{opacity:.76}.home-page #contact .contact-endbar a{color:var(--contact-ink)}
 @media(max-width:760px){.contact-village-stage{height:680px;min-height:0}.contact-billboard{padding:0 22px;justify-content:flex-start;padding-top:160px}.home-page #contact .contact-billboard h2{font-size:17vw;line-height:.9;margin:0 0 30px}.contact-art-controls{top:30px;left:22px;right:22px;font-size:12px}.home-page #contact .contact-email{font-size:16px}.home-page #contact .contact-endbar{min-height:112px;align-items:flex-start;padding:12px var(--space) 80px;font-size:.72rem;gap:8px}.contact-end-left,.contact-end-right{gap:3px}}
 @media(prefers-reduced-motion:reduce){.home-page #contact .contact-email{transition:none}.contact-art-controls button{display:none}}
+
+.contact-billboard h2 [data-contact-word]{display:block}
+.contact-art-controls p,.contact-art-controls button{background:var(--contact-paper)}
