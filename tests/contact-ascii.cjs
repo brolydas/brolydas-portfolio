@@ -32,6 +32,7 @@ const {chromium}=require('playwright');
    for(const width of [320,390,768]){
     await page.setViewportSize({width,height:900});await page.locator('#contact').scrollIntoViewIfNeeded();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'No overflow at '+width);
     assert.ok(await page.locator('#contact [data-email]').isVisible());
+    assert.ok((await page.locator('#contact [data-email]').boundingBox()).height<80,'Email stays one line rather than covering the sculpture');
     if(width===390)await page.locator('#contact').screenshot({path:`${output}/${mode}-mobile.png`});
    }
    await page.setViewportSize({width:1440,height:1000});

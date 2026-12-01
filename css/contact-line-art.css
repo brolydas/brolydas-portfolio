@@ -9,7 +9,7 @@ html[data-mode=intelligence] .home-page #contact{--contact-paper:#fff;--contact-
 .contact-line-art{display:contents}
 .contact-billboard{position:absolute;inset:0;z-index:auto;padding:0 clamp(20px,4.3vw,80px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none}
 .home-page #contact .contact-billboard h2{position:relative;z-index:1;width:48%;font:600 clamp(76px,8.9vw,148px)/.88 var(--studio-font,var(--display));letter-spacing:-.075em;margin:0 0 45px;text-align:left;pointer-events:none}
-.home-page #contact .contact-email{position:relative;z-index:3;pointer-events:auto;display:inline-block;font:400 clamp(16px,1.6vw,25px)/1.4 var(--body);color:var(--contact-ink);text-decoration:none;border-bottom:1px solid currentColor;padding:0 0 5px;background:var(--contact-paper);overflow-wrap:anywhere;max-width:100%;transition:color .2s}
+.home-page #contact .contact-email{position:relative;z-index:3;pointer-events:auto;display:inline-block;flex:none;font:400 clamp(16px,1.6vw,25px)/1.4 var(--body);color:var(--contact-ink);text-decoration:none;border-bottom:1px solid currentColor;padding:0 0 5px;background:var(--contact-paper);overflow-wrap:anywhere;max-width:100%;transition:color .2s}
 .home-page #contact .contact-email:hover{color:var(--contact-accent)}
 .contact-art-controls{position:absolute;z-index:3;left:4.3vw;right:4.3vw;top:34px;display:flex;justify-content:space-between;gap:20px;font:400 13px/1.4 var(--body);color:var(--contact-ink)}
 .contact-art-controls p{margin:0;max-width:28ch}
