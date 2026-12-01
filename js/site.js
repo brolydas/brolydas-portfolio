@@ -1,5 +1,5 @@
 import {renderProjectRail} from './project-rail.js';
-import {prepareLiquidTransition,cancelLiquidTransition} from './liquid-transition.js';
+import {transitionMode,cancelLiquidTransition} from './liquid-transition.js';
 import {projects,modeFromURL,escapeHTML as esc} from './projects.js';
 import {PortfolioAudio} from './audio.js';
 
@@ -25,33 +25,16 @@ function renderHeroVisual(){
 function diagramMarkup(p){return `<div class="diagram-preview" aria-label="${esc(p.title)} architecture">${p.diagram.map((n,i)=>`<div class="diagram-node">${esc(n)}<span aria-hidden="true">${i===p.diagram.length-1?'●':'↓'}</span></div>`).join('')}</div>`;}
 function renderFeatured(){const el=document.querySelector('#featured-projects');if(el)renderProjectRail(el,projects[mode],mode);}
 function kineticTitle(){if(simpleMotion)return;document.querySelectorAll('[data-hero-line]').forEach(el=>{let i=0;const walk=node=>{for(const child of Array.from(node.childNodes)){if(child.nodeType===Node.TEXT_NODE){const fragment=document.createDocumentFragment();for(const char of child.textContent){if(char===' '){fragment.append(' ');continue;}const span=document.createElement('span');span.className='letter';span.style.setProperty('--i',i++);span.textContent=char;fragment.append(span);}child.replaceWith(fragment);}else walk(child);}};el.setAttribute('aria-label',el.textContent);walk(el);el.querySelectorAll('.letter').forEach(x=>x.setAttribute('aria-hidden','true'));});}
-let modeFlow=null;
 export function setMode(next,options={}){
- const animate=options.animate!==false;
  if(!projects[next])return;
- // Keep the orb and page reveal on one compositor-driven transition.
- if(next!==mode && animate && !simpleMotion && document.body.classList.contains('home-page') && typeof document.startViewTransition==='function'){
-  modeFlow?.skipTransition();
-  const dock=document.querySelector('.mode-dock');
-  const rect=dock?.getBoundingClientRect();
-  const x=rect?rect.left+rect.width/2:innerWidth/2;
-  const y=rect?rect.top+rect.height/2:innerHeight;
-  const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
-  root.style.setProperty('--mode-reveal-x',x+'px');
-  root.style.setProperty('--mode-reveal-y',y+'px');
-  root.style.setProperty('--mode-reveal-r',radius+'px');
-  root.classList.add('mode-flow');
-  const transition=document.startViewTransition(()=>applyMode(next,{...options,animate:false}));
-  modeFlow=transition;
-  const finish=()=>{if(modeFlow===transition){modeFlow=null;root.classList.remove('mode-flow');}};
-  transition.finished.then(finish,finish);
-  return;
+ if(next!==mode && options.animate!==false && !simpleMotion){
+  return transitionMode(()=>applyMode(next,{...options,animate:false}),options.point);
  }
- return applyMode(next,{...options,animate:document.body.classList.contains('home-page')?false:animate});
+ cancelLiquidTransition();
+ return applyMode(next,{...options,animate:false});
 }
 function applyMode(next,{updateURL=true,animate=true}={}){
   if(!projects[next])return;const changed=next!==mode;
-  const reveal=changed&&animate&&!simpleMotion?prepareLiquidTransition(next):null;
   mode=next;root.dataset.mode=mode;document.querySelectorAll('[data-mode-button]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modeButton===mode)));
   if(updateURL){const url=new URL(location.href);url.searchParams.set('mode',mode);url.searchParams.delete('project');history.replaceState({},'',url);}
   document.querySelectorAll('[data-work-link]').forEach(a=>{const url=new URL(a.href,location.origin);url.searchParams.set('mode',mode);a.href=url.pathname+url.search+url.hash;});
@@ -63,7 +46,6 @@ function applyMode(next,{updateURL=true,animate=true}={}){
   const wordmark=document.querySelector('.wordmark');if(wordmark)wordmark.innerHTML=mode==='design'?'Broly<span>Das</span><small>Design & Intelligence</small>':'Tharun<span>Rongala</span><small>Design & Intelligence</small>';
   const heroNote=document.querySelector('.hero-note');if(heroNote)heroNote.innerHTML=mode==='design'?'Design':'Intelligence';
   renderHeroVisual();renderFeatured();
-  reveal?.();
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content',mode==='design'?'#050404':'#faf9f6');
   const announcement=document.querySelector('#mode-announcement');if(announcement&&changed)announcement.textContent=(mode==='design'?'Design':'Intelligence')+' portfolio selected';
   if(changed)audio.cue('switch');document.dispatchEvent(new CustomEvent('portfolio:mode',{detail:{mode,changed}}));
@@ -71,12 +53,13 @@ function applyMode(next,{updateURL=true,animate=true}={}){
 function syncSound(){document.querySelectorAll('[data-sound]').forEach(b=>b.setAttribute('aria-pressed',String(audio.enabled)));document.querySelectorAll('[data-sound-label]').forEach(e=>e.textContent=audio.enabled?'Sound on':'Sound off');}
 async function setSound(on){if(on){await audio.enable();audio.prepareCues();if(document.body.classList.contains('work-page'))audio.startAmbient();}else audio.disable();syncSound();}
 document.querySelectorAll('[data-sound]').forEach(b=>b.addEventListener('click',async()=>{await setSound(!audio.enabled);if(audio.enabled)audio.cue('switch');}));
-document.querySelectorAll('[data-mode-button]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.modeButton)));
-document.querySelector('[data-other-mode]')?.addEventListener('click',()=>{setMode(mode==='design'?'intelligence':'design');document.getElementById('main').scrollIntoView({behavior:simpleMotion?'instant':'smooth'});});
+document.querySelectorAll('[data-mode-button]').forEach(b=>b.addEventListener('click',e=>setMode(b.dataset.modeButton,{point:e.detail?{x:e.clientX,y:e.clientY}:undefined})));
+document.querySelector('[data-other-mode]')?.addEventListener('click',()=>{setMode(mode==='design'?'intelligence':'design',{animate:false});document.getElementById('main').scrollIntoView({behavior:simpleMotion?'instant':'smooth'});});
 addEventListener('popstate',()=>setMode(modeFromURL(),{updateURL:false}));
 const gate=document.getElementById('sound-gate');
 if(gate){if(!safeSession.get('portfolio-well-entered'))gate.showModal();gate.addEventListener('cancel',()=>safeSession.set('portfolio-well-entered','focused'));gate.querySelectorAll('[data-enter]').forEach(b=>b.addEventListener('click',async()=>{await setSound(b.dataset.enter==='sound');safeSession.set('portfolio-well-entered',b.dataset.enter);gate.close();audio.cue('open');document.dispatchEvent(new Event('portfolio:enter'));}));}
-reduced.addEventListener('change',e=>{simpleMotion=e.matches;if(simpleMotion){cancelLiquidTransition();modeFlow?.skipTransition();}root.classList.toggle('no-motion',simpleMotion);document.dispatchEvent(new CustomEvent('portfolio:motion',{detail:{reduced:simpleMotion}}));});
+reduced.addEventListener('change',e=>{simpleMotion=e.matches;if(simpleMotion){cancelLiquidTransition();}root.classList.toggle('no-motion',simpleMotion);document.dispatchEvent(new CustomEvent('portfolio:motion',{detail:{reduced:simpleMotion}}));});
 root.classList.toggle('no-motion',simpleMotion);
 setMode(mode,{updateURL:false,animate:false});
 addEventListener('pagehide',()=>audio.dispose(),{once:true});
+
