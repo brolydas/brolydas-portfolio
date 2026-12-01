@@ -6,7 +6,7 @@ const {chromium}=require('playwright');
  await new Promise(r=>server.listen(8791,'127.0.0.1',r));let browser;
  try{
   browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||undefined});
-  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('BROWSER_ERROR',e.message);});
   for(const mode of ['design','intelligence']){
    await page.goto('http://127.0.0.1:8791/?mode='+mode);await page.waitForFunction(()=>!document.querySelector('.portfolio-intro'));
    await page.locator('#contact').scrollIntoViewIfNeeded();
@@ -18,7 +18,7 @@ const {chromium}=require('playwright');
     assert.equal(await rings.locator('canvas').count(),1,'Original ThreeUI canvas is mounted');
     const artBox=await page.locator('[data-contact-rings]').boundingBox();
     await page.mouse.move(artBox.x+artBox.width*.65,artBox.y+artBox.height*.45);
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(700);
     console.log('RINGS_INPUT',await page.evaluate(({x,y})=>({hit:document.elementFromPoint(x,y)?.outerHTML.slice(0,220),state:{...document.querySelector('[data-contact-art]').dataset}}),{x:artBox.x+artBox.width*.65,y:artBox.y+artBox.height*.45}));
     console.log('RINGS_CHILD',await rings.locator('#vortex').evaluate(el=>({state:{...el.dataset},hidden:document.hidden,bounds:el.getBoundingClientRect().toJSON(),font:document.fonts.status})));
     await page.locator('#contact').screenshot({path:`${output}/rings-input.png`});
