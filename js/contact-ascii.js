@@ -18,7 +18,7 @@ if(host){
  function size(){const box=stage.getBoundingClientRect();width=box.width;height=box.height;trail=[];
   words=[...section.querySelectorAll('[data-contact-word]')].map(line=>{
    const rect=line.getBoundingClientRect(),style=getComputedStyle(line);
-   ctx.font=style.font;const metrics=ctx.measureText(line.textContent);
+   ctx.font=style.font;ctx.textBaseline='alphabetic';const metrics=ctx.measureText(line.textContent);
    const ascent=metrics.fontBoundingBoxAscent||parseFloat(style.fontSize)*.8;
    const descent=metrics.fontBoundingBoxDescent||parseFloat(style.fontSize)*.2;
    return {text:line.textContent,font:style.font,spacing:style.letterSpacing,x:rect.left-box.left,y:rect.top-box.top+(rect.height-ascent-descent)/2+ascent};
