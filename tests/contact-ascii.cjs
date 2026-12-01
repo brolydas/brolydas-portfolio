@@ -18,6 +18,11 @@ const {chromium}=require('playwright');
    const box=await page.locator('.contact-village-stage').boundingBox();
    for(let i=0;i<7;i++){await page.mouse.move(box.x+box.width*(.15+i*.08),box.y+box.height*.43);await page.waitForTimeout(30);}
    const after=await page.locator('.contact-ascii-reveal').evaluate(c=>c.toDataURL());assert.notEqual(after,before,'Pointer exposes a different area of colored artwork');
+   const revealedLetters=await page.locator('.contact-ascii-reveal').evaluate((canvas,mode)=>{
+    const c=canvas.getContext('2d'),w=Math.floor(canvas.width*.4),pixels=c.getImageData(0,0,w,canvas.height).data;let color=0;
+    for(let i=0;i<pixels.length;i+=4){const [r,g,b,a]=pixels.slice(i,i+4);if(a>200&&(mode==='design'?g>r*1.1&&g>100:b>r*1.3&&b>100))color++;}return color;
+   },mode);
+   assert.ok(revealedLetters>100,'Hover keeps colored lettering visible on the left of the contact headline');
    await page.locator('#contact').screenshot({path:`${output}/${mode}-hover.png`});
    const email=mode==='design'?'brolydas853@gmail.com':'tharunr8533@gmail.com';assert.equal(await page.locator('#contact [data-email]').getAttribute('href'),'mailto:'+email);
    await page.locator('[data-contact-pause]').click();
@@ -35,3 +40,4 @@ const {chromium}=require('playwright');
   assert.deepEqual(errors,[]);await fs.writeFile(`${output}/report.json`,JSON.stringify({passed:true,modes:2,hover:true,pause:true,reducedMotion:true,offscreen:true,widths:[320,390,768,1440]},null,2));console.log('PASS contact ASCII art, hover, responsive layout, pause and reduced motion');
  }finally{await browser?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
