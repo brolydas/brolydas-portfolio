@@ -17,6 +17,7 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   await page.waitForFunction(()=>document.querySelector('#hero').dataset.worldReady==='true');
   const worldEngine=await page.locator('#hero').getAttribute('data-engine');
   console.log('WORLD_ENGINE:'+worldEngine);
+  assert.equal(worldEngine,'webgl','World renderer: '+await page.locator('#hero').getAttribute('data-world-error'));
   await page.evaluate(()=>document.fonts.ready);
   await page.waitForTimeout(1100);
   console.log('WORLD_OPEN:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));

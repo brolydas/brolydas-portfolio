@@ -167,7 +167,8 @@ export function createHeroGallery(state) {
    // Light slots and floor seams establish scale without a particle or glow field.
    [-7.4,7.4].forEach(x=>box(x,.015,-21,.035,.015,63,metal));
    hero.dataset.engine='webgl';hero.dataset.worldReady='true';hero.classList.add('gallery-ready');resize();sync();
-  }catch{
+  }catch(error){
+   hero.dataset.worldError=String(error?.message||error);
    renderer?.dispose();renderer=null;hero.dataset.engine='fallback';hero.dataset.worldReady='true';hero.classList.remove('gallery-ready');
   }finally{loading=false;}
  }
