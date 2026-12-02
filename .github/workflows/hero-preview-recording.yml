@@ -19,12 +19,8 @@ jobs:
           run-id: 46909726652
           github-token: ${{ github.token }}
           path: recording-input
-      - name: Ensure video exporter
-        run: |
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y ffmpeg
-          fi
+      - name: Prepare portable video exporter
+        run: npm install --prefix /tmp/hero-video --no-package-lock --no-audit --no-fund ffmpeg-static@5.2.0
       - name: Export a compact MP4 preview
         run: |
           python3 - <<'PY'
@@ -32,7 +28,7 @@ jobs:
           inputs=list(pathlib.Path('recording-input').rglob('*.webm'))
           assert len(inputs)==1, f'Expected one hero recording, found {len(inputs)}'
           target=pathlib.Path('crew-colour-build.mp4')
-          subprocess.run(['ffmpeg','-y','-i',str(inputs[0]),'-vf','fps=20,scale=960:600','-c:v','libx264','-preset','veryfast','-crf','29','-pix_fmt','yuv420p','-movflags','+faststart','-an',str(target)],check=True)
+          subprocess.run(['/tmp/hero-video/node_modules/ffmpeg-static/ffmpeg','-y','-i',str(inputs[0]),'-vf','fps=20,scale=960:600','-c:v','libx264','-preset','veryfast','-crf','29','-pix_fmt','yuv420p','-movflags','+faststart','-an',str(target)],check=True)
           data=target.read_bytes()
           print('CREW_MP4_BYTES:'+str(len(data)))
           print('CREW_VIDEO_MP4:'+base64.b64encode(data).decode())
