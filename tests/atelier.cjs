@@ -7,18 +7,30 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
  const server=http.createServer(async(req,res)=>{try{let p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(p==='/')p='/index.html';if(!path.extname(p))p+='.html';const full=path.resolve(root,'.'+p);if(!full.startsWith(root+path.sep))throw Error('path');res.setHeader('Content-Type',types[path.extname(full)]||'application/octet-stream');res.end(await fs.readFile(full));}catch{res.writeHead(404).end();}});
  await new Promise(r=>server.listen(8791,'127.0.0.1',r));let browser;
  try{
-  browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||undefined});
+  browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||undefined,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const context=await browser.newContext({viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const base='http://127.0.0.1:8791/';
   await page.goto(base);await page.locator('#intro').waitFor({state:'hidden',timeout:4000});
   assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.project-sheet').count(),3);
   assert.match(await page.locator('h1').innerText(),/FORM/);assert.equal(await page.locator('.glass-header nav a').count(),3);
+  await page.waitForFunction(()=>document.querySelector('#hero').dataset.worldReady==='true');
+  const worldEngine=await page.locator('#hero').getAttribute('data-engine');
+  console.log('WORLD_ENGINE:'+worldEngine);
+  await page.evaluate(()=>document.fonts.ready);
+  await page.waitForTimeout(1100);
+  console.log('WORLD_OPEN:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
+  const openingCameraZ=Number(await page.locator('#hero').getAttribute('data-camera-z'));
   // The hero must respond to native scroll, reveal the project, then reverse cleanly.
   async function heroPosition(p){await page.evaluate(p=>{const s=document.querySelector('#hero-journey');scrollTo({top:s.getBoundingClientRect().top+scrollY+(s.offsetHeight-innerHeight)*p,behavior:'instant'});},p);await page.waitForFunction(p=>Math.abs(+document.querySelector('#hero').dataset.heroProgress-p)<.02,p);}
   await heroPosition(.3);assert.ok(await page.locator('.hero-line').first().evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).m41 < -100),'headline moves with scroll');
+  await heroPosition(.5);
+  if(worldEngine==='webgl'){assert.ok(Number(await page.locator('#hero').getAttribute('data-camera-z'))<openingCameraZ-10,'camera travels through the world');}
+  console.log('WORLD_MIDDLE:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
   await heroPosition(.97);await page.waitForFunction(()=>!document.querySelector('.hero-feature').inert);assert.equal(await page.locator('#hero-feature-link').getAttribute('href'),'/pepper-club.html');await page.screenshot({path:path.join(out,'hero-project-handoff.png')});
-  await heroPosition(0);assert.equal(await page.locator('.hero-feature').evaluate(e=>e.inert),true);assert.ok(await page.locator('.hero-line').first().evaluate(e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).m41)<2),'hero reverses');
+  await heroPosition(0);
+  if(worldEngine==='webgl'){assert.ok(Math.abs(Number(await page.locator('#hero').getAttribute('data-camera-z'))-openingCameraZ)<.15,'camera route reverses');}
+  assert.equal(await page.locator('.hero-feature').evaluate(e=>e.inert),true);assert.ok(await page.locator('.hero-line').first().evaluate(e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).m41)<2),'hero reverses');
   for(const width of [320,390,768,1024,1440]){
    await page.setViewportSize({width,height:900});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'overflow at '+width);
@@ -60,7 +72,7 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   for(const route of ['work.html','projects.html','work/index.html']){
    await page.goto(base+route+'?mode=design&project=pepper');await page.locator('#project-detail[open]').waitFor();assert.equal(await page.locator('#detail-title').innerText(),'Pepper Club');await page.keyboard.press('Escape');assert.equal(await page.locator('.project-tile').count(),4);
   }
-  assert.deepEqual(errors,[]);await fs.writeFile(path.join(out,'report.json'),JSON.stringify({passed:true,widths:[320,390,768,1024,1440],checks:['bounded intro','native-scroll 3D hero and project handoff','both modes','headline fit','reversible project handoff','project dialog and Escape','pause/static mode','phone menu','copy email','reduced motion','archive routes and deep links','no page errors']},null,2));
+  assert.deepEqual(errors,[]);await fs.writeFile(path.join(out,'report.json'),JSON.stringify({passed:true,widths:[320,390,768,1024,1440],checks:['bounded intro','architectural world, camera travel, native scroll and project handoff','both modes','headline fit','reversible project handoff','project dialog and Escape','pause/static mode','phone menu','copy email','reduced motion','archive routes and deep links','no page errors']},null,2));
   console.log('PASS portfolio modes, responsive layouts, interactions, reduced motion and archive compatibility');
  }finally{await browser?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
