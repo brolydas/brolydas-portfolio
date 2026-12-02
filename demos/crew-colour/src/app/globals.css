@@ -513,3 +513,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 .brand-short{display:none}
 @media(max-width:600px){.brand-full{display:none}.brand-short{display:inline}.pill-nav .brand-short{display:none}}
+
+.mobile-motion-settings{display:flex;gap:20px;border-top:1px solid var(--line);padding-top:18px}
+.mobile-motion-settings button{min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 14px var(--sans)}
+@media(max-width:900px),(max-aspect-ratio:4/5){
+ .hero.is-done .hero-playback{display:none}
+ .hero:not(.is-done) .hero-playback{top:178px;bottom:auto;justify-content:flex-end}
+ .hero-playback .replay,.hero-playback .motion-control{display:none}
+ .skip-build{color:var(--ink);font-size:14px}
+}
