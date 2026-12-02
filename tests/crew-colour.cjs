@@ -7,7 +7,8 @@ const {chromium}=require('playwright');
  await new Promise(r=>server.listen(8799,'127.0.0.1',r));let browser;
  try{
   browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||undefined});
-  const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[],failed=[];
+  const desktop=await browser.newContext({viewport:{width:1440,height:900},recordVideo:{dir:out,size:{width:960,height:600}}});
+  const page=await desktop.newPage(),errors=[],failed=[];const video=page.video();
   page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push(r.status()+' '+r.url());});page.on('requestfailed',r=>{if(/\.(webp|png|woff2)(\?|$)/.test(r.url()))failed.push(r.failure()?.errorText+' '+r.url());});
   const url='http://127.0.0.1:8799/crew-colour';
   await page.goto(url);await page.evaluate(()=>document.fonts.ready);
@@ -28,6 +29,8 @@ const {chromium}=require('playwright');
   await page.locator('.nav .menu a').nth(1).hover();assert.equal(await page.locator('.nav .menu-hl').evaluate(e=>e.classList.contains('on')),true);
   await page.locator('.ctas .btn').first().hover();await page.locator('.you.on').waitFor();assert.match(await page.locator('.you').getAttribute('data-label'),/Buttons/);
   await page.locator('.replay').click();await page.waitForFunction(()=>!document.querySelector('.hero').classList.contains('is-done')&&document.querySelector('.bp-made'));await page.locator('.hero.is-done').waitFor({timeout:25000});
+  await desktop.close();
+  if(video){const file=await video.path(),bytes=await fs.readFile(file);if(bytes.length<800000)console.log('CREW_VIDEO:'+bytes.toString('base64'));else console.log('Crew video saved in artifact: '+bytes.length+' bytes');}
   const phoneContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1}),phone=await phoneContext.newPage();
   phone.on('pageerror',e=>errors.push(e.message));await phone.goto(url);await phone.locator('.hero.is-done').waitFor({timeout:25000});await phone.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
   assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'phone fit');
