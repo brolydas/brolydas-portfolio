@@ -1,0 +1,44 @@
+name: Export hero preview recording
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/hero-preview-recording.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recording:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read the verified browser recording
+        uses: actions/download-artifact@v4
+        with:
+          name: design-labs-browser-report
+          run-id: 46900423490
+          github-token: ${{ github.token }}
+          path: recording-input
+      - name: Ensure video exporter
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Export a compact MP4 preview
+        run: |
+          python3 - <<'PY'
+          import base64, pathlib, subprocess
+          inputs=list(pathlib.Path('recording-input').rglob('*.webm'))
+          assert len(inputs)==1, f'Expected one hero recording, found {len(inputs)}'
+          target=pathlib.Path('crew-colour-build.mp4')
+          subprocess.run(['ffmpeg','-y','-i',str(inputs[0]),'-vf','fps=20,scale=960:600','-c:v','libx264','-preset','veryfast','-crf','29','-pix_fmt','yuv420p','-movflags','+faststart','-an',str(target)],check=True)
+          data=target.read_bytes()
+          print('CREW_MP4_BYTES:'+str(len(data)))
+          print('CREW_VIDEO_MP4:'+base64.b64encode(data).decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crew-colour-preview-recording
+          path: crew-colour-build.mp4
+          retention-days: 14
