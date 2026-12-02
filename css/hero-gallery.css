@@ -5,7 +5,7 @@
 .world-hero .hero-scene canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;pointer-events:auto}
 .world-hero .hero-scene canvas:active{cursor:grabbing}
 .world-hero .hero-meta{position:relative;z-index:4;color:var(--fg);transform:translateY(calc(var(--hero-exit) * -220px));will-change:transform}
-.world-hero h1{position:absolute;top:auto;bottom:190px;left:var(--gutter);right:var(--gutter);margin:0;font-size:9.2vw;line-height:.94;z-index:3;max-width:none;width:auto;display:flex;gap:.1em;letter-spacing:-.045em;pointer-events:none}
+.world-hero h1{position:absolute;top:auto;bottom:190px;left:var(--gutter);right:var(--gutter);margin:0;font-size:9.2vw;line-height:.94;z-index:3;max-width:none;width:auto;display:flex;gap:.27em;letter-spacing:-.035em;pointer-events:none}
 :root[data-mode=intelligence] .world-hero h1{font-size:8.3vw}
 .world-hero .hero-line{display:block;flex:0 0 auto;max-width:100%;padding:.01em 0 .04em;overflow:visible}
 .world-hero .hero-line:first-child{transform:translateX(calc(var(--hero-exit) * -110vw)) rotate(calc(var(--hero-exit) * -9deg));transform-origin:left center}
