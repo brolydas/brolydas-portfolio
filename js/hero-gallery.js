@@ -90,6 +90,17 @@ export function createHeroGallery(state) {
  async function load(){
   if(loading||disposed||still()||!visible)return;loading=true;
   try{
+   // Let the intro paint and finish before GPU shader compilation can occupy the main thread.
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   const intro=document.querySelector('#intro');
+   if(intro&&!intro.hidden){
+    await new Promise(resolve=>{
+     let timer;const watch=new MutationObserver(()=>{if(intro.hidden){watch.disconnect();clearTimeout(timer);resolve();}});
+     watch.observe(intro,{attributes:true,attributeFilter:['hidden']});
+     timer=setTimeout(()=>{watch.disconnect();resolve();},3500);
+    });
+   }
+   if(disposed||still()||!visible)return;
    await import('/assets/vendor/three-149.min.js');if(disposed||still()||!visible)return;
    const T=window.THREE;
    renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance'});
