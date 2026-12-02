@@ -1,8 +1,8 @@
 service / creative technology portfolio
-Concept: One practice, two states of mind. A spatial gallery of project screens unfolds from a metal frame structure; a black membrane becomes white as the practice moves from design to intelligence.
+Concept: One practice, two states of mind. A virtual gallery turns the portfolio into a place, with a reversible scroll-driven visit through project installations.
 Creative authority: self-authored under the user's explicit creative delegation. Existing names, emails and projects are retained from the repository.
 Audience: prospective clients and collaborators assessing interface design, creative development and AI work.
-System: near-black #101010, white #f7f7f7, signal red #f0442d. Neue Power from the existing repository, Arial fallback. Square project frames, 12-column desktop grid, 44px touch controls. Glass is limited to the navigation/control dock.
+System: near-black #101010, white #f7f7f7, signal red #f0442d. Nohemi from the existing repository, Arial fallback. Square project frames, 12-column desktop grid, 44px touch controls. Glass is limited to the navigation/control dock.
 Hero: an architectural gallery world with a continuous, reversible camera route through an entrance court, a workshop and a projection room. Project screens are mounted in the architecture. The workshop contains a physical product installation in Design and a connected-volume sculpture in Intelligence. Pointer steering and dragging adjust the view; scrolling moves the camera. The route ends at a large project screen and its working link. Mobile uses a wider lens and a shorter scroll journey. Pause, reduced motion and WebGL failure retain static artwork.
 Work: a sticky project stage has a stacked-paper handoff controlled by native scroll. Each project carries its existing problem and approach; links open the working project.
 Bright moment: Pepper Club's red project field is the only saturated full-screen surface.
