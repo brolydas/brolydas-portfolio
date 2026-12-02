@@ -1,10 +1,11 @@
-# Crew Colour hero preview
+# Personalised portfolio homepage
 
-This isolated visual trial reproduces the opening-section source supplied in Pasted text(3).txt. All 12 UI/data files are unchanged. The only change to the 13 supplied files is Next.js static-export/base-path configuration so the trial can live at /crew-colour on the existing preview deployment.
+This Next.js application is now the main portfolio homepage. The directory name is retained from the original Crew Colour trial.
 
-The supplied Mira Sen identity, portrait, statistics and cursor names are template demonstration content, not claims about Broly Das or Tharun Rongala. Image URLs remain hosted at SmartDuke as requested. The prompt only supplies the opening section, so its Work/About/Services/Contact anchors have no target sections in this isolated trial. The existing portfolio remains available at /.
+Gloock, Onest and Spline Sans Mono, the portrait/name composition and the cursor assembly engine are retained from the user-supplied reference. The identities, copy, notes, palette, navigation and project/contact flow are personalised. The original generated cyberpunk illustration is temporary, as requested by the user.
 
-Run npm install, then npm run dev. The development preview is at http://localhost:3000/crew-colour. Production export is included in the root npm run build.
+The homepage exports to the root of _site through the repository's npm run build. /crew-colour is a compatibility alias for the same personal portfolio. Existing project application and archive routes are preserved.
 
-Source reference: https://smartduke.studio/templates/crew-colour
-Demo: https://smartduke.studio/demo/crew-colour
+The illustration source is in ../../assets/hero/cyberpunk-character.png. The root build optimises it to public/hero-character.webp before Next.js exports the page. Identity and copy are in src/data/site.ts; homepage project data is in src/data/projects.ts.
+
+The supplied animation source is credited to the user-provided Crew Colour opening-section prompt: https://smartduke.studio/templates/crew-colour . The main portfolio no longer uses its demo portrait, fictional awards or sample identity.
