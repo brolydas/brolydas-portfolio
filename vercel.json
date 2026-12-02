@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/crew-colour",
-      "destination": "/crew-colour/index.html"
+      "destination": "/crew-colour.html"
     },
     {
       "source": "/work",

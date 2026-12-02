@@ -23,7 +23,7 @@ type Box = Pt & { w: number; h: number };
 const rnd = (i: number, k = 1) => (((Math.sin(i * 91.7 + k * 13.1) * 43758.5453) % 1) + 1) % 1;
 
 /** the cursor colours, in turn (see --c1…--c6 in globals.css) */
-export const COLORS = ["#ff4d2e", "#2f4bff", "#9ad600", "#ff5fc8", "#ffb800", "#00b884"];
+export const COLORS = ["var(--c1)", "var(--c2)", "var(--c6)", "var(--c4)", "var(--c5)", "var(--c3)"];
 /** the names on the cursors' tags: the first names in TEAM (site.ts) */
 export const NAMES = TEAM.map((t) => t.name.split(" ")[0]);
 
@@ -115,7 +115,7 @@ export function buildScene(root: HTMLElement, o: Opts = {}) {
 
   // 1 · gather (hero only)
   let T2 = 0.15;
-  if (st) { tl.call(() => { st.classList.remove("ok"); say(o.cluster ? "Everyone's joining…" : `Building ${o.label ?? ""} · 0/${layers} layers`); }, undefined, 0); tl.fromTo(st, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0); }
+  if (st) { tl.call(() => { st.classList.remove("ok"); say(o.cluster ? "Preparing the canvas…" : `Building ${o.label ?? ""} · 0/${layers} layers`); }, undefined, 0); tl.fromTo(st, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0); }
   if (o.cluster) {
     agents.forEach((_, i) => move(i, { x: W / 2 + (rnd(i, 2) - 0.5) * 170, y: H * 0.46 + (rnd(i, 3) - 0.5) * 120 }, rnd(i, 4) * 0.25, 0.75, "power3.out"));
     T2 = 0.95;
@@ -125,7 +125,7 @@ export function buildScene(root: HTMLElement, o: Opts = {}) {
 
   // 2 · guides and skeletons
   const counter = { v: 0 };
-  if (st) tl.to(counter, { v: layers, duration: T3 - T2 + parts.length * fillEvery + 0.5, ease: "power1.inOut", onUpdate: () => { say(`${o.cluster ? `${N} people` : `Building ${o.label ?? ""}`} · ${Math.round(counter.v)}/${layers} layers`); if (stBar) stBar.style.transform = `scaleX(${counter.v / layers})`; } }, T2);
+  if (st) tl.to(counter, { v: layers, duration: T3 - T2 + parts.length * fillEvery + 0.5, ease: "power1.inOut", onUpdate: () => { say(`${o.cluster ? "Assembling" : `Building ${o.label ?? ""}`} · ${Math.round(counter.v)}/${layers} layers`); if (stBar) stBar.style.transform = `scaleX(${counter.v / layers})`; } }, T2);
   tl.to(hLines, { scaleX: 1, duration: 0.7, stagger: 0.04, ease: "power3.inOut" }, T2);
   tl.to(vLines, { scaleY: 1, duration: 0.7, stagger: 0.04, ease: "power3.inOut" }, T2 + 0.08);
   tl.to(crosses, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.025, ease: "back.out(3)" }, T2 + 0.4);
@@ -186,7 +186,7 @@ export function buildScene(root: HTMLElement, o: Opts = {}) {
   agents.forEach((_, i) => move(i, edge(i + 7), T4 + 0.05 + rnd(i, 5) * 0.25, 0.7, "power2.in"));
   tl.to(agents, { opacity: 0, duration: 0.3 }, T4 + 0.65); // gone, even where the page is taller than the screen
   if (st) {
-    tl.call(() => { say(o.cluster ? `Built together in ${(T4 + 0.3).toFixed(1)}s · ${layers} layers` : `Built ${o.label ?? ""} · ${layers} layers`); if (stBar) stBar.style.transform = "scaleX(1)"; st.classList.add("ok"); }, undefined, T4 + 0.15);
+    tl.call(() => { say(o.cluster ? "Ready to explore" : `Built ${o.label ?? ""} · ${layers} layers`); if (stBar) stBar.style.transform = "scaleX(1)"; st.classList.add("ok"); }, undefined, T4 + 0.15);
     tl.to(st, { opacity: 0, y: 12, duration: 0.45 }, T4 + 1.3);
   }
   tl.to({}, { duration: 0.1 }, T4 + 1.4);

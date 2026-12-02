@@ -1,112 +1,43 @@
 "use client";
-
-import { useEffect, useRef, useState } from "react";
+import {useEffect,useRef,useState} from "react";
 import gsap from "gsap";
-import { SITE } from "@/data/site";
-import { asset } from "@/lib/asset";
-import { AGENT_HTML, NAMES, buildScene, prepare } from "@/lib/build";
-import { T } from "@/components/T";
-import { Words } from "@/components/Heading";
-import { Brand, Menu } from "@/components/Menu";
+import {AGENT_HTML,NAMES,buildScene,prepare,partsOf} from "@/lib/build";
+import {T} from "./T";
+import {Words} from "./Heading";
+import {Brand,Menu,MobileMenu} from "./Menu";
+import {usePortfolio} from "./PortfolioContext";
 
-/**
- * The hero: her first name set huge behind her, her portrait in front, and a few comments pinned round her like
- * notes in a shared design file. When the page opens a crowd of coloured cursors builds it live:
- *   1. the cursors gather while everyone joins
- *   2. guides draw, and every element gets a dashed skeleton in the colour of the cursor that drew it
- *   3. they type her name and the line, scan her portrait in, pin the comments and count the numbers
- *   4. the scaffolding falls away and the cursors leave; the status pill says how long it took
- * Replay runs the build again.
- */
-export function Hero() {
-  const root = useRef<HTMLElement>(null);
-  const [run, setRun] = useState(0);
-  const [done, setDone] = useState(false);
-  const [ready, setReady] = useState(false); // the parts stay hidden until the build has hidden them itself
-
-  useEffect(() => {
-    const el = root.current!;
-    let ctx: gsap.Context | null = null, killed = false, layer: HTMLElement | null = null;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { queueMicrotask(() => { setReady(true); setDone(true); }); return; }
-    document.fonts.ready.then(() => {
-      if (killed) return;
-      ctx = gsap.context(() => {
-        prepare(el);
-        setReady(true);
-        const b = buildScene(el, { agents: [...el.querySelectorAll<HTMLElement>(".agent")], cluster: true, status: el.querySelector<HTMLElement>(".status"), layers: SITE.layers, every: 0.05, fillEvery: 0.13, onDone: () => setDone(true) });
-        layer = b.layer;
-      }, el);
-    });
-    return () => { killed = true; ctx?.revert(); layer?.remove(); };
-  }, [run]);
-
-  return (
-    <section className={`hero${ready ? "" : " pre"}${done ? " is-done" : ""}`} ref={root} data-scene="" aria-label={`${SITE.name}, designer`}>
-      {/* her first name, huge, behind her */}
-      <p className="bigname" aria-hidden="true"><span data-o="1" data-b="type" data-label="Display"><T s={SITE.first} /></span></p>
-
-      {/* her portrait */}
-      <div className="portrait" data-o="12" data-b="scan" data-label="Image · cut-out">
-        {/* eslint-disable-next-line @next/next/no-img-element -- a cut-out PNG, shown as is */}
-        {SITE.portrait ? <img src={asset(SITE.portrait)} alt={SITE.name} /> : <Silhouette />}
-      </div>
-
-      {/* the comments pinned round her, each by its own coloured cursor */}
-      {SITE.notes.map((n, k) => (
-        <span className={`note n${k + 1}`} key={n} data-o={14 + k} data-b="pop" data-label="Comment" style={{ "--c": `var(--c${[2, 1, 6][k % 3]})` } as React.CSSProperties}>
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 2.5l15 8.2-6.6 1.6-3.1 6.9z" /></svg>
-          <b>{NAMES[[1, 0, 5][k % 3]]}</b>{n}
-        </span>
-      ))}
-
-      {/* the bar along the top */}
-      <header className="nav">
-        <span className="nav-brand" data-o="30" data-b="fade" data-label="Logo"><Brand /></span>
-        <nav className="links" data-o="31" data-b="fade" data-label="Menu · 4 links" aria-label="Sections"><Menu /></nav>
-        <a className="talk" href="#contact" data-o="32" data-b="fade" data-label="Button">{SITE.talk} <span aria-hidden="true">↗</span></a>
-      </header>
-
-      {/* the words, bottom left */}
-      <div className="copy">
-        <p className="hello"><span data-o="2" data-b="type" data-label="Text"><T s={SITE.hello} /></span><i aria-hidden="true" data-o="11" data-b="pop" data-label="Emoji">👋</i></p>
-        <h1 className="line"><Words lines={SITE.line} o={3} /></h1>
-        <p className="intro" data-o="20" data-b="fade" data-label="Paragraph">{SITE.intro}</p>
-        <div className="ctas" data-o="21" data-b="fade" data-label="Buttons">
-          <a className="btn" href={SITE.primary.href}>{SITE.primary.label} <span aria-hidden="true">→</span></a>
-          <a className="btn ghost" href={SITE.secondary.href}>{SITE.secondary.label}</a>
-        </div>
-      </div>
-
-      {/* the numbers and availability, bottom right */}
-      <div className="side">
-        <p className="avail" data-o="22" data-b="fade" data-label="Status"><i />{SITE.available}</p>
-        <ul className="stats">
-          {SITE.stats.map((s, i) => (
-            <li key={s.label} data-o={23 + i} data-b="count" data-label="Number">
-              <b data-n={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</b><span>{s.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* the cursors and their status */}
-      <div className="agents" aria-hidden="true">
-        {Array.from({ length: SITE.agents }, (_, i) => <div className="agent" key={i} dangerouslySetInnerHTML={{ __html: AGENT_HTML(i) }} />)}
-      </div>
-      <div className="status" aria-live="polite"><i /><span className="st-text">Everyone&apos;s joining…</span><span className="st-bar"><b /></span></div>
-
-      <button type="button" className={`replay${done ? " on" : ""}`} onClick={() => { setDone(false); setRun((r) => r + 1); }}>
-        <span aria-hidden="true">↺</span> Replay the build
-      </button>
-    </section>
-  );
+export function Hero(){
+ const{mode}=usePortfolio();return <HeroScene key={mode}/>;
 }
-
-/** a drawn stand-in for her portrait until SITE.portrait points at the real cut-out */
-function Silhouette() {
-  return (
-    <svg className="silhouette" viewBox="0 0 300 450" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Portrait placeholder">
-      <path d="M150 60c34 0 58 27 58 66 0 22-7 41-18 54 10 3 20 9 26 18l-6 4c42 12 70 34 80 70 8 30 10 90 10 178H0c0-88 2-148 10-178 10-36 38-58 80-70l-6-4c6-9 16-15 26-18-11-13-18-32-18-54 0-39 24-66 58-66z" fill="#3346ff" opacity=".9" />
-    </svg>
-  );
+function HeroScene(){
+ const{profile,mode,ready:identityReady,paused,reduced,toggleMotion}=usePortfolio();
+ const root=useRef<HTMLElement>(null),timeline=useRef<gsap.core.Timeline|null>(null),finishRef=useRef<()=>void>(()=>{});
+ const[run,setRun]=useState(0),[done,setDone]=useState(false),[ready,setReady]=useState(false);
+ useEffect(()=>{
+  if(!identityReady)return;
+  const el=root.current!;let killed=false,ctx:gsap.Context|null=null,layer:HTMLElement|null=null,timer:ReturnType<typeof setTimeout>;
+  const finish=()=>{if(killed)return;timeline.current?.progress(1);setReady(true);setDone(true);};finishRef.current=finish;
+  if(paused||reduced){setReady(true);setDone(true);return;}
+  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1800))]).then(()=>{
+   if(killed)return;
+   ctx=gsap.context(()=>{prepare(el);setReady(true);const result=buildScene(el,{agents:[...el.querySelectorAll<HTMLElement>(".agent")],cluster:true,status:el.querySelector(".status"),layers:partsOf(el).length,every:.05,fillEvery:.13,onDone:()=>setDone(true)});layer=result.layer;timeline.current=result.tl;},el);
+   timer=setTimeout(finish,14000);
+  });
+  return()=>{killed=true;clearTimeout(timer);ctx?.revert();layer?.remove();timeline.current=null;};
+  // Replay and identity remount start a fresh measured scene. Pause finishes the current one below.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[run,identityReady]);
+ useEffect(()=>{if(paused||reduced)finishRef.current();},[paused,reduced]);
+ return <section id="hero" className={"hero"+(ready?"":" pre")+(done?" is-done":"")} ref={root} data-scene="" data-profile={mode} aria-label={profile.name+" portfolio"}>
+  <p className="bigname" aria-hidden="true"><span data-o="1" data-b="type" data-label="Name"><T s={profile.first}/></span></p>
+  <div className="portrait" data-o="12" data-b="scan" data-label="Character"><img src="/hero-character.webp" alt="Original cyberpunk character illustration" width="1024" height="1536" fetchPriority="high"/></div>
+  {profile.notes.map((n,k)=><span className={"note n"+(k+1)} key={n} data-o={14+k} data-b="pop" data-label="Discipline" style={{"--c":"var(--c"+[2,1,6][k%3]+")"} as React.CSSProperties}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 2.5l15 8.2-6.6 1.6-3.1 6.9z"/></svg><b>{NAMES[[1,0,5][k%3]]}</b>{n}</span>)}
+  <header className="nav"><span className="nav-brand" data-o="30" data-b="fade" data-label="Identity"><Brand/></span><nav className="links" aria-label="Sections" data-o="31" data-b="fade" data-label="Navigation"><Menu/></nav><div className="nav-right" data-o="32" data-b="fade" data-label="Contact"><MobileMenu/><a className="talk" href="#contact">Say hello</a></div></header>
+  <div className="copy"><p className="hello"><span data-o="2" data-b="type" data-label="Introduction"><T s={profile.hello}/></span></p><h1 className="line"><Words lines={profile.line} o={3}/></h1><p className="intro" data-o="20" data-b="fade" data-label="Practice">{profile.intro}</p><div className="ctas" data-o="21" data-b="fade" data-label="Explore"><a className="btn" href="#work">See my work</a><a className="btn ghost" href="#about">About me</a></div></div>
+  <div className="side"><p className="avail" data-o="22" data-b="fade" data-label="Practice">Explore the {mode==="design"?"design":"intelligence"} practice</p><ul className="stats disciplines">{profile.disciplines.map(([label,description],i)=><li key={label} data-o={23+i} data-b="fade" data-label="Discipline"><b>{label}</b><span>{description}</span></li>)}</ul></div>
+  <div className="agents" aria-hidden="true">{Array.from({length:20},(_,i)=><div className="agent" key={i} dangerouslySetInnerHTML={{__html:AGENT_HTML(i)}}/>)}</div>
+  <div className="status" aria-live="off"><i/><span className="st-text">Assembling the page</span><span className="st-bar"><b/></span></div>
+  <div className="hero-playback"><button type="button" className={"replay"+(done?" on":"")} onClick={()=>{setDone(false);setRun(r=>r+1);}} disabled={paused||reduced}>Replay the build</button><button type="button" className="motion-control" aria-pressed={paused||reduced} onClick={toggleMotion} disabled={reduced}>{reduced?"Reduced motion":paused?"Resume motion":"Pause motion"}</button>{!done&&<button type="button" className="skip-build" onClick={()=>finishRef.current()}>Skip build</button>}</div>
+ </section>;
 }

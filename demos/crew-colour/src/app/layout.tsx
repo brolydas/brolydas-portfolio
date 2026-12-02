@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Gloock, Onest, Spline_Sans_Mono } from "next/font/google";
-import { SITE } from "@/data/site";
+import { META } from "@/data/site";
 import "./globals.css";
 
 /** Gloock (a high-contrast serif) for her name and the headings, Onest for text, Spline Sans Mono for the build's labels */
@@ -8,8 +8,8 @@ const display = Gloock({ subsets: ["latin"], weight: "400", variable: "--font-di
 const sans = Onest({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = Spline_Sans_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-export const metadata: Metadata = { title: SITE.title, description: SITE.description };
-export const viewport: Viewport = { themeColor: "#eef0f3" };
+export const metadata: Metadata = { title: META.title, description: META.description };
+export const viewport: Viewport = { themeColor: "#eef2ee" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
