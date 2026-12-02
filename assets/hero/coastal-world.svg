@@ -27,8 +27,8 @@
 </g>
 <g id="distant-coast" filter="url(#paper-shadow)">
  <path d="M-80 570Q75 448 227 500Q364 412 549 538Q705 505 824 586H-80Z" fill="var(--scene-far,#8aa6a7)"/>
- <path d="M1050 572Q1159 486 1264 502Q1400 423 1670 501V655H1050Z" fill="var(--scene-far,#8aa6a7)"/>
- <path d="M1150 558Q1375 485 1640 551V668H1114Z" fill="var(--scene-land,#729080)"/>
+ <path d="M1050 572Q1159 486 1264 502Q1400 423 2050 501V655H1050Z" fill="var(--scene-far,#8aa6a7)"/>
+ <path d="M1150 558Q1375 485 2050 551V668H1114Z" fill="var(--scene-land,#729080)"/>
  <path d="M1288 498Q1415 443 1530 479L1514 490Q1390 460 1288 513Z" fill="var(--scene-snow,#e4edef)" opacity="var(--snow-opacity,0)"/>
 </g>
 <g id="harbour-world" filter="url(#paper-shadow)">
@@ -136,7 +136,7 @@
 <g id="foreground-shore" filter="url(#paper-shadow)">
  <path d="M-70 818Q47 826 192 944L255 1020H-70Z" fill="var(--scene-shore,#425f61)"/>
  <path d="M22 925 12 815 42 866 55 799 74 886 100 850 96 961M98 952 121 894 123 963 148 935 150 984" fill="var(--scene-grass,#294f58)"/>
- <path d="M-28 827Q51 840 131 896L111 896Q42 856-28 844Z" fill="var(--scene-snow,#e4edef)" opacity="var(--snow-opacity,0)"/>
+ 
 </g>
 <g id="season-weather" fill="#e4edef" opacity="0"><circle cx="128" cy="352" r="2.5"/><circle cx="360" cy="221" r="2"/><circle cx="594" cy="419" r="3"/><circle cx="811" cy="152" r="2.3"/><circle cx="1103" cy="300" r="2"/><circle cx="1328" cy="428" r="2.6"/><circle cx="1504" cy="274" r="3"/><circle cx="975" cy="502" r="2"/><circle cx="212" cy="535" r="2"/><circle cx="1412" cy="121" r="2"/><circle cx="459" cy="106" r="2"/><circle cx="712" cy="603" r="2.6"/></g>
 </svg>

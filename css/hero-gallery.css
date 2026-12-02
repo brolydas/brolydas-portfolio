@@ -13,7 +13,7 @@
 .world-hero .hero-note{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 #hero-season{font-size:18px;color:#173e4e}
 #hero-season-copy{font-size:13px}
-.world-hero h1{position:absolute;left:var(--gutter);right:var(--gutter);top:22%;bottom:auto;margin:0;width:auto;max-width:none;font-size:clamp(72px,9.25vw,160px);line-height:.9;letter-spacing:-.04em;z-index:3;pointer-events:none}
+.world-hero h1{position:absolute;left:var(--gutter);right:var(--gutter);top:22%;bottom:auto;margin:0;width:auto;max-width:none;font-size:clamp(72px,9.25vw,160px);line-height:.9;letter-spacing:-.015em;z-index:3;pointer-events:none}
 .world-hero .hero-line{max-width:100%;width:fit-content;overflow:visible;padding:.025em 0 .05em}
 .world-hero .hero-line>span{display:block;max-width:100%;white-space:nowrap;transition:opacity .16s ease,translate .4s var(--ease)}
 .world-hero .hero-line:first-child,.world-hero .hero-line:last-child{transform:translateX(calc(var(--hero-exit) * -110vw))}
@@ -30,7 +30,7 @@
 .gallery-caption{position:absolute;right:var(--gutter);bottom:320px;top:auto;z-index:3;display:flex;align-items:flex-end;flex-direction:column;gap:4px;color:#173e4e;font-size:14px;transform:translateX(calc(var(--hero-open) * 110vw))}
 .gallery-caption button{min-height:44px;border-bottom:1px solid #173e4e44;font-size:14px;padding:0}
 .voyage-note{position:absolute;z-index:3;left:var(--gutter);top:22%;width:min(580px,46vw);pointer-events:none}
-.voyage-note h2{font-size:clamp(46px,5.2vw,84px);line-height:.99;letter-spacing:-.035em;max-width:560px;text-wrap:balance}
+.voyage-note h2{font-size:clamp(46px,5.2vw,84px);line-height:.99;letter-spacing:-.015em;max-width:560px;text-wrap:balance}
 .voyage-note p{font-size:18px;line-height:1.5;max-width:370px;margin-top:24px}
 .hero-feature{position:absolute;inset:112px var(--gutter) 112px;z-index:7;background:#f0442d;color:#101010;display:grid;grid-template-columns:4fr 6fr;gap:40px;padding:40px;overflow:hidden;transform:translateY(calc((1 - var(--hero-open)) * 110svh));box-shadow:0 24px 60px -30px #102b3760;will-change:transform}
 .hero-feature-info{display:flex;flex-direction:column;justify-content:center;align-items:start;gap:24px;min-width:0}
@@ -72,7 +72,7 @@ body,.glass-header,.mode-dock,.mobile-menu,.work-stage{transition:background-col
  #hero-season{font-size:14px}
  #hero-season-copy{display:none}
  #hero-role{display:block;max-width:230px;padding-right:50px;line-height:1.35}
- .world-hero h1{top:23%;left:24px;right:24px;font-size:14.6vw;line-height:.94;letter-spacing:-.035em}
+ .world-hero h1{top:23%;left:24px;right:24px;font-size:14.6vw;line-height:.94;letter-spacing:-.015em}
  :root[data-mode=intelligence] .world-hero h1{font-size:12.8vw}
  .world-hero .hero-bottom{left:24px;right:24px;bottom:108px;display:block}
  .world-hero .hero-bottom p{font-size:15px;max-width:290px}

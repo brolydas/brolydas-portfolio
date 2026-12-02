@@ -29,25 +29,7 @@ let modeFlow=null;
 export function setMode(next,options={}){
  const animate=options.animate!==false;
  if(!projects[next])return;
- // Keep the orb and page reveal on one compositor-driven transition.
- if(next!==mode && animate && !simpleMotion && document.body.classList.contains('home-page') && typeof document.startViewTransition==='function'){
-  modeFlow?.skipTransition();
-  const dock=document.querySelector('.mode-dock');
-  const rect=dock?.getBoundingClientRect();
-  const x=rect?rect.left+rect.width/2:innerWidth/2;
-  const y=rect?rect.top+rect.height/2:innerHeight;
-  const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
-  root.style.setProperty('--mode-reveal-x',x+'px');
-  root.style.setProperty('--mode-reveal-y',y+'px');
-  root.style.setProperty('--mode-reveal-r',radius+'px');
-  root.classList.add('mode-flow');
-  const transition=document.startViewTransition(()=>applyMode(next,{...options,animate:false}));
-  modeFlow=transition;
-  const finish=()=>{if(modeFlow===transition){modeFlow=null;root.classList.remove('mode-flow');}};
-  transition.finished.then(finish,finish);
-  return;
- }
- return applyMode(next,{...options,animate:document.body.classList.contains('home-page')?false:animate});
+ return applyMode(next,{...options,animate});
 }
 function applyMode(next,{updateURL=true,animate=true}={}){
   if(!projects[next])return;const changed=next!==mode;
