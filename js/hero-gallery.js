@@ -95,6 +95,7 @@ export function createHeroGallery(state){
   }catch(e){hero.dataset.engine='fallback';hero.dataset.worldError=e.message;hero.dataset.worldReady='true';}
   finally{loading=false;}
  }
+ const initial=hero.getBoundingClientRect();root.classList.toggle('at-voyage',initial.bottom>0&&initial.top<innerHeight);
  const observer=new IntersectionObserver(es=>{visible=es[0].isIntersecting;root.classList.toggle('at-voyage',visible);sync();});observer.observe(hero);
  const ro=new ResizeObserver(resize);ro.observe(hero);
  addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',resize);document.addEventListener('visibilitychange',sync);

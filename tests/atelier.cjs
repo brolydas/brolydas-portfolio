@@ -19,7 +19,7 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   console.log('WORLD_ENGINE:'+worldEngine);
   assert.equal(worldEngine,'svg','Coastal scenery: '+await page.locator('#hero').getAttribute('data-world-error'));
   await page.evaluate(()=>document.fonts.ready);
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(1100);assert.ok(await page.locator('.hero-line>span').first().evaluate(e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).m42)<2),'headline settled after intro');
   console.log('WORLD_OPEN:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
   const openingCoast=Number(await page.locator('#hero').getAttribute('data-coast-x'));assert.equal(await page.locator('#hero').getAttribute('data-season'),'spring');assert.equal(await page.locator('#hero').getAttribute('data-vessel'),'sailboat');assert.equal(await page.locator('#membrane').count(),0);
   // The hero must respond to native scroll, reveal the project, then reverse cleanly.
