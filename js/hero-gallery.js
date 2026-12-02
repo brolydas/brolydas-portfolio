@@ -12,7 +12,7 @@ export function createHeroGallery(state){
   {name:'Winter',sky:'#b7c9d6',halo:'#c6d5df','halo-inner':'#d5e0e6',sun:'#e5ebed',cloud:'#e6ecee',far:'#9aaebc',land:'#c0ced0',shore:'#6b8592',leaf:'#839caa',flower:'#bccbd1',house:'#dae3e5',roof:'#597889',sail:'#dc664c','water-back':'#a0bec9','water-mid':'#7199ad','water-front':'#46718b','water-near':'#2d5069',grass:'#526f81',foam:'#d0e0e6',snow:1}
  ];
  let svg,layers={},width=1,progress=0,time=0,frame=0,last=0,visible=true,disposed=false,loading=false;
- let palette={...palettes[state.season||0]},from={...palette},target={...palette},blendStart=-2000,modeMix=state.mode==='intelligence'?1:0,modeFrom=modeMix,targetMode=modeMix;
+ let palette={...palettes[state.season||0]},from={...palette},target={...palette},blendStart=-2000,modeMix=state.mode==='intelligence'?1:0,modeFrom=modeMix,targetMode=modeMix,paletteDirty=true;
  let pointer={x:0},look=0,viewOffset=0,drag=null;
  const still=()=>reduced.matches||state.paused,stop=()=>{cancelAnimationFrame(frame);frame=0;last=0;};
  const color=(a,b,t)=>{const A=a.match(/[a-f\d]{2}/gi).map(v=>parseInt(v,16)),B=b.match(/[a-f\d]{2}/gi).map(v=>parseInt(v,16));return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');};
@@ -48,11 +48,12 @@ export function createHeroGallery(state){
  function render(now=performance.now()){
   if(!svg||disposed)return;
   const t=still()?1:smooth((now-blendStart)/1250);
-  for(const k of Object.keys(target)){
+  if(paletteDirty||t<1)for(const k of Object.keys(target)){
    if(k==='name')continue;
    palette[k]=k==='snow'?from[k]+(target[k]-from[k])*t:color(from[k],target[k],t);
-   art.style.setProperty(k==='snow'?'--snow-opacity':'--scene-'+k,palette[k]);
+   const property=k==='snow'?'--snow-opacity':'--scene-'+k;if(art.style.getPropertyValue(property)!==String(palette[k]))art.style.setProperty(property,palette[k]);
   }
+  if(t===1)paletteDirty=false;
   modeMix=modeFrom+(targetMode-modeFrom)*t;
   layers['design-vessel'].style.opacity=(1-modeMix).toFixed(4);layers['intelligence-vessel'].style.opacity=modeMix.toFixed(4);
   layers['design-harbour'].style.opacity=(1-modeMix).toFixed(4);layers['intelligence-harbour'].style.opacity=modeMix.toFixed(4);
@@ -85,6 +86,9 @@ export function createHeroGallery(state){
   try{
    const response=await fetch('/assets/hero/coastal-world.svg');if(!response.ok)throw Error('Scenery unavailable');
    const source=await response.text();if(disposed)return;
+   const intro=document.querySelector('#intro');
+   if(intro&&!intro.hidden)await new Promise(resolve=>{let timer;const watch=new MutationObserver(()=>{if(intro.hidden){watch.disconnect();clearTimeout(timer);resolve();}});watch.observe(intro,{attributes:true,attributeFilter:['hidden']});timer=setTimeout(()=>{watch.disconnect();resolve();},3500);});
+   if(disposed)return;
    art.innerHTML=source;svg=art.querySelector('svg');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
    for(const el of svg.querySelectorAll('[id]'))layers[el.id]=el;
    hero.dataset.engine='svg';hero.dataset.worldReady='true';hero.classList.add('gallery-ready');resize();sync();
@@ -95,7 +99,7 @@ export function createHeroGallery(state){
  const ro=new ResizeObserver(resize);ro.observe(hero);
  addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',resize);document.addEventListener('visibilitychange',sync);
  document.addEventListener('portfolio:motion',sync);reduced.addEventListener('change',sync);
- document.addEventListener('portfolio:mode',()=>{from={...palette};target={...palettes[state.season||0]};modeFrom=modeMix;targetMode=state.mode==='intelligence'?1:0;blendStart=performance.now();featureContent();sync();});
+ document.addEventListener('portfolio:mode',()=>{from={...palette};target={...palettes[state.season||0]};modeFrom=modeMix;targetMode=state.mode==='intelligence'?1:0;blendStart=performance.now();paletteDirty=true;featureContent();sync();});
  art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width-.5;if(drag)viewOffset=clamp(drag.offset+(e.clientX-drag.x)*.08,-32,32);});
  art.addEventListener('pointerdown',e=>{drag={x:e.clientX,offset:viewOffset};art.setPointerCapture(e.pointerId);});art.addEventListener('pointerup',()=>drag=null);art.addEventListener('pointercancel',()=>drag=null);art.addEventListener('pointerleave',()=>pointer.x=0);
  document.querySelector('#turn-gallery').addEventListener('click',()=>{viewOffset=viewOffset>0?-28:28;render();});
