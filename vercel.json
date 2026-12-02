@@ -4,6 +4,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/crew-colour",
+      "destination": "/crew-colour.html"
+    },
+    {
       "source": "/work",
       "destination": "/work.html"
     },

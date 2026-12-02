@@ -1,70 +1,38 @@
 <!doctype html>
-<html lang="en" data-mode="design">
+<html lang="en" data-mode="design" data-type="service">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050404">
-<title>Broly Das / Tharun Rongala — Design & Intelligence</title>
-<meta name="description" content="Selected interface design and machine learning projects by Broly Das / Tharun Rongala.">
-<meta property="og:title" content="Design & Intelligence — Broly Das / Tharun Rongala">
-<meta property="og:description" content="Interface design and machine learning by Tharun Rongala.">
+<meta name="theme-color" content="#101010"><meta name="page-type" content="service"><meta name="site-kind" content="other">
+<title>Broly Das — Form & Feeling</title>
+<meta name="description" content="Design, interaction and creative development by Broly Das. Explore the work, or switch to Tharun Rongala's intelligence projects.">
+<meta property="og:title" content="Broly Das — Form & Feeling"><meta property="og:description" content="One practice. Two states of mind. Interface design, creative development and intelligence.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/portfolio.css?v=5">
-<link rel="stylesheet" href="/css/contact-line-art.css?v=3">
-<link rel="stylesheet" href="/css/mode-flow.css?v=2">
-<link rel="stylesheet" href="/css/premium.css?v=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="/css/scroll-flow.css?v=1"><link rel="stylesheet" href="/css/hero-studio.css?v=1"><link rel="stylesheet" href="/css/reference-motion.css?v=1"><link rel="stylesheet" href="/css/project-flow.css?v=1"><link rel="stylesheet" href="/css/side-stack.css?v=2"></head>
-<body class="home-page">
+<link rel="stylesheet" href="/css/atelier.css">
+<link rel="stylesheet" href="/css/hero-gallery.css">
+</head>
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><a class="wordmark" href="/" aria-label="Portfolio home">Broly<span>Das</span><small>Design & Intelligence</small></a><nav aria-label="Main navigation"><a data-work-link href="/projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="sound-control" aria-pressed="false" data-sound><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-sound-label>Sound off</span></button></header>
+<div class="intro" id="intro" hidden aria-label="Portfolio introduction"><div class="intro-name">Broly Das</div><div class="intro-lines" aria-hidden="true"><span>Form.</span><span>Feeling.</span></div><div class="intro-bottom"><span>Opening the portfolio</span><button id="skip-intro">Skip intro</button></div><div class="intro-track" aria-hidden="true"><i></i></div></div>
+<header class="glass-header"><a class="brand" href="#hero" aria-label="Broly Das home"><span class="brand-mark" aria-hidden="true">b/d</span><span id="brand-name">Broly Das</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav><div class="header-controls"><button id="motion-control" aria-pressed="false" aria-label="Pause motion"><span class="pause-symbol" aria-hidden="true"></span><span class="control-label">Pause</span></button><button id="menu-control" aria-expanded="false" aria-controls="mobile-menu">Menu</button></div></header>
+<div class="mobile-menu" id="mobile-menu" hidden><nav aria-label="Mobile navigation"><a href="#work">The work</a><a href="#about">The practice</a><a href="#contact">Get in touch</a></nav></div>
 <main id="main">
-<section id="hero" class="hero" aria-labelledby="hero-title"><div class="hero-film-stage">
-  <div class="hero-copy">
-    
-    <h1 id="hero-title"><span class="title-line" data-hero-line>Design</span><span class="title-line second" data-hero-line>for people.</span></h1>
-    <div class="hero-bottom"><p id="hero-description">Interfaces, identities and interactions shaped around the people who use them.</p><a class="text-link" data-work-link href="/work.html">Enter the work <span aria-hidden="true"></span></a></div>
-  </div>
-  <div class="hero-visual" id="hero-visual" aria-label="Featured project imagery">
-    <a class="hero-art-main" href="/work.html?mode=design&project=pepper#project-index" aria-label="View Pepper Club project"><img src="/project_assets/pepper_club_hero.png" alt="Pepper Club hot sauce storefront"></a>
-    <div class="hero-art-index"><span>In focus</span><strong>Pepper Club</strong><span>Commerce / interaction</span></div>
-  </div>
-  <div class="hero-rail" aria-hidden="true"><span>Scroll to explore</span><span></span></div>
-</div></section>
-<section id="selected-work" class="selected section-wrap" aria-labelledby="selected-title">
-  <div class="section-heading"><div><h2 id="selected-title">Selected projects</h2></div><p id="selected-caption">Five explorations in commerce, motion and interactive play.</p></div>
-  <div id="featured-projects" class="featured-projects"></div>
-  <a class="index-link" data-work-link href="/work.html#project-index">Explore the complete collection <span aria-hidden="true"></span></a>
-  <noscript><p><a href="/work.html#project-index">Read the complete project index</a></p></noscript>
-</section>
-
-<div class="side-stack-story" id="side-stack-story"><div class="side-stack-stage"><section data-side-sheet="inquiry" class="project-inquiry section-wrap" id="project-inquiry" aria-labelledby="inquiry-title">
-<div class="inquiry-copy"><h2 id="inquiry-title">Have an interface<br>worth building?</h2><p data-flow-copy="inquiry">Bring a product, a difficult user journey or an interaction you want to get right. We can start with what people need to do.</p><a class="flow-primary" href="#contact">Tell me about your project</a></div>
-<div class="composition"><div id="flow-composition" class="composition-stage" role="img" aria-label="An interface moving from structure to a finished composition">
-<svg class="composition-fallback" viewBox="0 0 960 640" aria-hidden="true"><path fill="#e8ebef" d="M0 0h960v640H0z"/><path fill="#000" opacity=".12" d="M220 132h540v390H220z"/><path fill="#fff" stroke="#17191e" stroke-width="2" d="M200 110h540v390H200z"/><path stroke="#17191e" stroke-width="3" d="M235 160h470M235 205h220M235 225h180"/><path fill="#17191e" d="M235 264h200v150H235z"/><path fill="#cbd0d8" d="M462 264h243v22H462zM462 306h185v10H462zM462 332h220v10H462zM462 358h160v10H462z"/><path fill="#17191e" d="M462 390h125v38H462z"/></svg></div>
-<div class="composition-controls" hidden><button type="button" id="flow-pause" aria-pressed="false">Pause motion</button><label for="flow-position">Composition</label><input id="flow-position" type="range" min="0" max="100" value="0" aria-label="Scrub the interface composition"><output id="flow-position-value" for="flow-position">0%</output></div></div>
-</section>
-<section class="about section-wrap" id="about"><div data-side-sheet="about" class="stack-about-panel"><div class="sheet-title"><h2>I design and<br>build interfaces.</h2></div><div class="sheet-text"><div class="sheet-tags"><span>Interface design</span><span>Creative development</span></div><p id="about-copy">I’m Broly Das. I work across UI/UX, visual identity and creative development. My practice moves between shaping an interface and building the interactions that make it feel right.</p><p class="about-secondary">On the other side of this portfolio, you’ll find my AI and machine learning work as Tharun Rongala. Use the switch below to explore it.</p><button class="text-link" data-other-mode>Explore Intelligence <span aria-hidden="true"></span></button></div></div><div class="capability-list" aria-label="Skills supported by projects">
-<article data-side-sheet="skill-0"><div class="side-sheet-content"><div class="sheet-title"><h3 data-flow-skill="0">Interface &amp; product design</h3></div><div class="sheet-text"><div class="sheet-tags"><span>Product browsing</span><span>Interaction feedback</span></div><p data-flow-skill-copy="0">Information hierarchy, product browsing and purchase feedback.</p><a data-flow-skill-link="0" href="/pepper-club">Try Pepper Club</a></div></div></article>
-<article data-side-sheet="skill-1"><div class="side-sheet-content"><div class="sheet-title"><h3 data-flow-skill="1">Motion &amp; creative development</h3></div><div class="sheet-text"><div class="sheet-tags"><span>Scroll studies</span><span>Animation exports</span></div><p data-flow-skill-copy="1">Scroll studies, editable timelines and standalone animation exports.</p><a data-flow-skill-link="1" href="/motion-lab">Try Motion Lab</a></div></div></article>
-<article data-side-sheet="skill-2"><div class="side-sheet-content"><div class="sheet-title"><h3 data-flow-skill="2">Interactive systems</h3></div><div class="sheet-text"><div class="sheet-tags"><span>Canvas interaction</span><span>Input & sound</span></div><p data-flow-skill-copy="2">Canvas game loops, input handling and responsive feedback.</p><a data-flow-skill-link="2" href="/tiny-games">Play Tiny Games</a></div></div></article>
-</div></section>
-</div></div>
-<section class="project-proof section-wrap" id="proof" aria-labelledby="proof-title"><div class="section-heading"><h2 id="proof-title">Try the work<br>for yourself.</h2><p data-flow-copy="proof">Working interfaces and inspectable source make the decisions easier to judge.</p></div><div class="proof-links">
-<a href="/ui-ux-lab" data-proof-link="0"><strong data-proof-title="0">Use the design workspace</strong><span data-proof-description="0">Search references, compare typography and export a motion study.</span><span class="proof-action">Open project</span></a>
-<a href="/tiny-games" data-proof-link="1"><strong data-proof-title="1">Test an interaction</strong><span data-proof-description="1">Play a round and see how the controls, feedback and sound work together.</span><span class="proof-action">Open project</span></a>
-<a href="https://github.com/brolydas/brolydas-portfolio" target="_blank" rel="noopener" data-proof-link="2"><strong data-proof-title="2">Inspect the source</strong><span data-proof-description="2">Browse the implementation and the project's checks on GitHub.</span><span class="proof-action">Read source</span></a>
-</div></section>
-<section class="contact section-wrap" id="contact" aria-labelledby="contact-title">
-  <div class="contact-village-stage">
-    <div class="contact-billboard"><h2 id="contact-title">Let’s discuss<br>your project.</h2><a data-email class="contact-email" href="mailto:brolydas853@gmail.com">brolydas853@gmail.com</a></div>
-    <div class="contact-line-art" data-contact-art aria-hidden="true"></div>
-  </div>
-  <div class="contact-bottom contact-endbar"><div class="contact-end-left"><span>Broly Das / Tharun Rongala</span><a href="https://github.com/brolydas" target="_blank" rel="noopener">GitHub </a></div><div class="contact-end-right"><span>© 2026</span><a href="#main">Back to top </a></div></div>
-</section>
+<div class="hero-journey" id="hero-journey"><section class="hero gallery-hero world-hero" id="hero" aria-labelledby="hero-title">
+<div class="hero-meta"><span id="hero-role">Independent design & creative development</span><span class="hero-note"><span id="hero-season">Spring</span><span id="hero-season-copy">Switch sides to change the season</span></span></div>
+<h1 id="hero-title"><span class="hero-line"><span data-title="first">FORM &</span></span> <span class="hero-line"><span data-title="second">FEELING.</span></span></h1>
+<div class="hero-scene"><img class="scene-static" src="/assets/hero/coastal-world.svg" alt="" aria-hidden="true"><div class="hero-scene-art" id="hero-art" role="img" aria-label="A sailing boat crosses layered coastal water. Scroll to follow its journey."></div></div>
+<div class="gallery-caption"><span id="hero-scene-label">Leaving the harbour</span><button id="turn-gallery" aria-label="Change the coastal viewpoint">Change viewpoint</button></div>
+<div class="voyage-note" hidden><h2 id="voyage-heading">A sense of direction.</h2><p id="voyage-copy">I turn an idea into an interface, then give every interaction a purpose.</p></div>
+<article class="hero-feature" aria-hidden="true" inert><div class="hero-feature-info"><span id="hero-feature-kind">UI/UX / Commerce</span><h2 id="hero-feature-title">Pepper Club</h2><p id="hero-feature-copy">Help people choose a sauce without being able to taste it.</p><a id="hero-feature-link" href="/pepper-club.html">Enter Pepper Club</a></div><div class="hero-feature-visual"><img class="hero-feature-image" src="/project_assets/pepper_club_hero.png" alt="Pepper Club hot sauce storefront" width="1000" height="850"><div class="hero-feature-system" role="img" aria-label="A question flows through planning, retrieval, reranking and synthesis" hidden><span>Question</span><span>Plan</span><span>Retrieve</span><span>Rerank</span><span>Synthesize</span></div></div></article>
+<div class="hero-bottom"><p id="hero-copy">I shape interfaces, identities and the interactions that bring them together.</p><div class="hero-actions"><a class="solid-link" href="#work">Explore the work</a><a class="line-link" href="#contact">Start a conversation</a></div><span class="hero-scroll">Scroll to set a course<span class="scroll-track" aria-hidden="true"><i></i></span></span></div>
+<div class="hero-rule" aria-hidden="true"></div>
+</section></div>
+<section class="work-intro content-edge" id="work" aria-labelledby="work-title"><h2 id="work-title">A few things<br>I've put into the world.</h2><p id="work-intro-copy">Commerce, creative tools and small moments of play. Open a project and try it for yourself.</p><a class="line-link" href="/work.html" id="archive-link">View the project archive</a></section>
+<div class="work-story" id="work-story"><div class="work-stage" id="work-stage" aria-label="Selected project collection"></div></div>
+<section class="practice content-edge" id="about" aria-labelledby="about-title"><div class="practice-heading"><h2 id="about-title">The thinking<br>behind the feeling.</h2><span class="practice-aside">Design & intelligence</span></div><div class="practice-content"><p class="practice-lead" id="about-copy">I'm Broly Das. I work across interface design, visual identity and creative development, moving between how something looks and how it behaves.</p><p id="practice-copy">The work includes a hot sauce storefront, a design workspace and a collection of browser games. Each starts with something people need to do, then gives that action a character of its own.</p><div class="capabilities" id="capabilities"></div><button class="line-link" id="other-mode">Explore the intelligence side</button></div></section>
+<section class="contact content-edge" id="contact" aria-labelledby="contact-title"><div class="contact-top"><h2 id="contact-title">What's on<br>your mind?</h2><div class="contact-links"><a class="email-link" data-email href="mailto:brolydas853@gmail.com">brolydas853@gmail.com</a><button class="line-link" id="copy-email">Copy email</button><p>Bring the idea you keep coming back to.<br>We can work out where it goes.</p></div></div><div class="contact-bottom"><span id="footer-name">Broly Das / Tharun Rongala</span><a href="https://github.com/brolydas" target="_blank" rel="noopener">GitHub</a><a href="#hero">Back to the start</a><span>© 2026</span></div></section>
 </main>
-
-<div class="mode-dock" role="group" aria-label="Choose portfolio"><span class="dock-slider" aria-hidden="true"></span><button data-mode-button="design" aria-pressed="true"><span class="mode-symbol design-symbol" aria-hidden="true"></span><span>Design<small>UI/UX & visual work</small></span></button><button data-mode-button="intelligence" aria-pressed="false"><span class="mode-symbol intelligence-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>Intelligence<small>AI & machine learning</small></span></button></div>
-<p class="sr-only" id="mode-announcement" aria-live="polite"></p>
-<script type="module" src="/js/site.js?v=6"></script>
-<script type="module" src="/js/line-art/village/main.js?v=6"></script>
-<script defer src="/js/premium.js"></script><script type="module" src="/js/scroll-flow.js?v=1"></script><script src="/slider.js"></script></body></html>
+<div class="mode-dock" role="group" aria-label="Choose portfolio"><span class="dock-title">Two states of mind</span><div class="mode-options"><button data-mode-button="design" aria-pressed="true">Design</button><button data-mode-button="intelligence" aria-pressed="false">Intelligence</button></div></div>
+<dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title"><button class="dialog-close" autofocus>Close project</button><div id="dialog-content"></div></dialog>
+<p class="sr-only" id="announcement" aria-live="polite"></p>
+<script type="module" src="/js/atelier.js"></script>
+</body></html>

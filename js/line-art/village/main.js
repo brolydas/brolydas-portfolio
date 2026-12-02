@@ -19,11 +19,11 @@ function palette(tau){
 }
 function run(draw){
  let id=0,last=0,t=0,visible=false;
- function frame(now){id=0;if(!visible||document.hidden||reduced.matches)return;const dt=last?Math.min((now-last)/1000,.033):1/60;last=now;t+=dt;draw(t,dt);id=requestAnimationFrame(frame);}
- function sync(){if(id)cancelAnimationFrame(id);id=0;last=0;if(visible&&!document.hidden&&!reduced.matches)id=requestAnimationFrame(frame);}
+ function frame(now){id=0;if(!visible||document.hidden||reduced.matches||document.documentElement.classList.contains("paused"))return;const dt=last?Math.min((now-last)/1000,.033):1/60;last=now;t+=dt;draw(t,dt);id=requestAnimationFrame(frame);}
+ function sync(){if(id)cancelAnimationFrame(id);id=0;last=0;if(visible&&!document.hidden&&!reduced.matches&&!document.documentElement.classList.contains("paused"))id=requestAnimationFrame(frame);}
  const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync();});observer.observe(section);
  const refresh=()=>{draw(t,0);sync();};
- document.addEventListener('portfolio:mode',refresh);document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',refresh);
+ document.addEventListener('portfolio:motion',refresh);document.addEventListener('portfolio:mode',refresh);document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',refresh);
  draw(0,0);
  addEventListener('pagehide',e=>{if(!e.persisted){observer.disconnect();if(id)cancelAnimationFrame(id);document.removeEventListener('portfolio:mode',refresh);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',refresh);}});
 }
@@ -172,4 +172,5 @@ run((t, dt) => {
   [...people,...future.robots].sort((a,b)=>a.y-b.y).forEach(p=>walkers.appendChild(p.g));
 
 });
+
 

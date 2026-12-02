@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "npm install --prefix motion/portfolio --no-audit --no-fund && npm run build --prefix motion/portfolio && node scripts/build-static.mjs"
+    "build": "npm install --prefix motion/portfolio --no-audit --no-fund && npm run build --prefix motion/portfolio && node scripts/build-crew-preview.mjs && node scripts/build-static.mjs"
   }
 }
