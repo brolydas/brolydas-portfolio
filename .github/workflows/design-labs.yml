@@ -6,6 +6,8 @@ on:
       - '**.html'
       - 'css/**'
       - 'motion/**'
+      - 'demos/crew-colour/**'
+      - 'tests/crew-colour.cjs'
       - 'scripts/**'
       - 'package.json'
       - 'vercel.json'
@@ -50,6 +52,8 @@ jobs:
           else
             /tmp/lab-check/node_modules/.bin/playwright install --with-deps chromium
           fi
+      - name: Verify supplied Crew Colour hero preview
+        run: NODE_PATH=/tmp/lab-check/node_modules node tests/crew-colour.cjs
       - name: Verify Sakuga slider integration
         run: NODE_PATH=/tmp/lab-check/node_modules node tests/sakuga-slider.cjs
       - name: Verify portfolio composition, modes and archive compatibility
