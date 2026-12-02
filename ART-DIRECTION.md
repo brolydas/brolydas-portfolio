@@ -8,10 +8,12 @@ Work: a sticky project stage has a stacked-paper handoff controlled by native sc
 Bright moment: a vermilion sail draws the eye to the vessel, followed by Pepper Club's red project field.
 About: open editorial text and expandable capability rows, without card grids or invented claims.
 Contact: a clean typographic closing with email and GitHub. The village animation is removed from both portfolio modes.
-Motion: a bounded, skippable introduction; native scroll parallax; reversible project handoff; continuous 1.25-second vessel, scenery and season blends. The organic ink mask and its overlay canvas are removed. No scroll hijacking, spring bounce, decorative counters or section fades.
+Motion: a bounded, skippable introduction; native scroll parallax; reversible project handoff; continuous 1.25-second vessel, scenery and season blends. The organic ink mask and its overlay canvas are removed; the separate archive also uses a smooth palette change. No scroll hijacking, spring bounce, decorative counters or section fades.
 Fallbacks: static project artwork and stacked projects with reduced motion; immediate theme update with reduced motion. Keep the native scroll position and keyboard focus.
 Original project pages remain intact. Existing image assets are used; missing binary assets in recovered source are served by the original portfolio origin in the local preview server.
 
-References reviewed: MengTo/threeui Community source and renderer patterns, motionsites.ai, and Dribbble hero-section compositions. Scene and scroll choreography are original. The vendored Three.js r149 runtime comes from ThreeUI's MIT-licensed distribution, with the upstream Three.js license retained.
+References reviewed: MengTo/threeui Community source and renderer patterns, motionsites.ai, and Dribbble hero-section compositions. Scene and scroll choreography are original. The earlier prototype's vendored Three.js runtime is retained with its upstream MIT license; the final coastal homepage does not load it.
 
 Iteration: Petrel was reviewed at three scroll positions in a real browser. Its defining effect is layered cut-paper scenery, not a WebGL camera tour. The portfolio adopts that motion language with original illustration, asymmetrical bold typography, a working two-person portfolio switch and four seasonal palettes. None of Petrel's source, copy or artwork is copied. Bottom contact animation remains removed.
+
+Validation: final implementation commit ab0d25ce28900f2bf988477c2ad3e0795cc461ea passed the complete Design labs checks workflow, run 46897127602. Real browser captures of Design, Intelligence, Autumn, Winter and the phone layout are saved in docs/previews/coastal-voyage-*.jpg. The source is unchanged by this documentation/capture commit.
