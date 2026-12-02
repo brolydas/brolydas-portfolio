@@ -21,7 +21,7 @@ function HeroScene(){
   if(paused||reduced){setReady(true);setDone(true);return;}
   Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1800))]).then(()=>{
    if(killed)return;
-   ctx=gsap.context(()=>{prepare(el);setReady(true);const result=buildScene(el,{agents:[...el.querySelectorAll<HTMLElement>(".agent")],cluster:true,status:el.querySelector(".status"),layers:partsOf(el).length,every:.05,fillEvery:.13,onDone:()=>setDone(true)});layer=result.layer;timeline.current=result.tl;},el);
+   ctx=gsap.context(()=>{prepare(el);setReady(true);const result=buildScene(el,{agents:[...el.querySelectorAll<HTMLElement>(".agent")],cluster:true,status:el.querySelector<HTMLElement>(".status"),layers:partsOf(el).length,every:.05,fillEvery:.13,onDone:()=>setDone(true)});layer=result.layer;timeline.current=result.tl;},el);
    timer=setTimeout(finish,14000);
   });
   return()=>{killed=true;clearTimeout(timer);ctx?.revert();layer?.remove();timeline.current=null;};
