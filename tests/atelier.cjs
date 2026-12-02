@@ -17,20 +17,20 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   await page.waitForFunction(()=>document.querySelector('#hero').dataset.worldReady==='true');
   const worldEngine=await page.locator('#hero').getAttribute('data-engine');
   console.log('WORLD_ENGINE:'+worldEngine);
-  assert.equal(worldEngine,'webgl','World renderer: '+await page.locator('#hero').getAttribute('data-world-error'));
+  assert.equal(worldEngine,'svg','Coastal scenery: '+await page.locator('#hero').getAttribute('data-world-error'));
   await page.evaluate(()=>document.fonts.ready);
   await page.waitForTimeout(1100);
   console.log('WORLD_OPEN:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
-  const openingCameraZ=Number(await page.locator('#hero').getAttribute('data-camera-z'));
+  const openingCoast=Number(await page.locator('#hero').getAttribute('data-coast-x'));assert.equal(await page.locator('#hero').getAttribute('data-season'),'spring');assert.equal(await page.locator('#hero').getAttribute('data-vessel'),'sailboat');assert.equal(await page.locator('#membrane').count(),0);
   // The hero must respond to native scroll, reveal the project, then reverse cleanly.
   async function heroPosition(p){await page.evaluate(p=>{const s=document.querySelector('#hero-journey');scrollTo({top:s.getBoundingClientRect().top+scrollY+(s.offsetHeight-innerHeight)*p,behavior:'instant'});},p);await page.waitForFunction(p=>Math.abs(+document.querySelector('#hero').dataset.heroProgress-p)<.02,p);}
   await heroPosition(.3);assert.ok(await page.locator('.hero-line').first().evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).m41 < -100),'headline moves with scroll');
   await heroPosition(.5);
-  if(worldEngine==='webgl'){assert.ok(Number(await page.locator('#hero').getAttribute('data-camera-z'))<openingCameraZ-10,'camera travels through the world');}
+  assert.ok(Number(await page.locator('#hero').getAttribute('data-coast-x'))<openingCoast-500,'coast travels out with native scroll');assert.equal(await page.locator('#hero').getAttribute('data-world-phase'),'open-water');
   console.log('WORLD_MIDDLE:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
   await heroPosition(.97);await page.waitForFunction(()=>!document.querySelector('.hero-feature').inert);assert.equal(await page.locator('#hero-feature-link').getAttribute('href'),'/pepper-club.html');await page.screenshot({path:path.join(out,'hero-project-handoff.png')});
   await heroPosition(0);
-  if(worldEngine==='webgl'){assert.ok(Math.abs(Number(await page.locator('#hero').getAttribute('data-camera-z'))-openingCameraZ)<.15,'camera route reverses');}
+  assert.ok(Math.abs(Number(await page.locator('#hero').getAttribute('data-coast-x'))-openingCoast)<.15,'coastal route reverses');
   assert.equal(await page.locator('.hero-feature').evaluate(e=>e.inert),true);assert.ok(await page.locator('.hero-line').first().evaluate(e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).m41)<2),'hero reverses');
   for(const width of [320,390,768,1024,1440]){
    await page.setViewportSize({width,height:900});
@@ -41,8 +41,12 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   }
   await page.setViewportSize({width:1440,height:900});
   await page.locator('[data-mode-button=intelligence]').click();
+  await page.waitForFunction(()=>document.documentElement.dataset.mode==='intelligence');
+  await page.waitForTimeout(300);
+  assert.ok(await page.locator('#hero').evaluate(e=>+e.dataset.modeBlend>0&&+e.dataset.modeBlend<1),'vessels blend continuously');
+  assert.equal(await page.locator('#membrane').count(),0,'no ink mask');
   await page.waitForFunction(()=>document.documentElement.dataset.mode==='intelligence'&&!document.querySelector('[data-mode-button=intelligence]').disabled);
-  console.log('WORLD_LIGHT:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
+  assert.equal(await page.locator('#hero').getAttribute('data-season'),'summer');assert.equal(await page.locator('#hero').getAttribute('data-vessel'),'hydrofoil');assert.equal(await page.locator('#intelligence-vessel').evaluate(e=>+getComputedStyle(e).opacity),1);console.log('WORLD_LIGHT:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
   assert.equal(await page.locator('.project-sheet').count(),7);assert.match(await page.locator('[data-email]').getAttribute('href'),/tharunr8533/);
   for(const width of [320,390,768,1440]){
    await page.setViewportSize({width,height:900});
@@ -51,6 +55,18 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   }
   await page.setViewportSize({width:1440,height:900});
   await page.locator('[data-mode-button=design]').click();await page.waitForFunction(()=>document.documentElement.dataset.mode==='design'&&!document.querySelector('[data-mode-button=design]').disabled);
+  assert.equal(await page.locator('#hero').getAttribute('data-season'),'autumn');
+  console.log('WORLD_AUTUMN:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
+  await page.locator('[data-mode-button=intelligence]').click();await page.waitForFunction(()=>document.documentElement.dataset.mode==='intelligence'&&!document.querySelector('[data-mode-button=intelligence]').disabled);
+  assert.equal(await page.locator('#hero').getAttribute('data-season'),'winter');
+  assert.equal(await page.locator('#hero-art').evaluate(e=>+e.style.getPropertyValue('--snow-opacity')),1);
+  console.log('WORLD_WINTER:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
+  await page.locator('[data-mode-button=design]').click();await page.waitForFunction(()=>document.documentElement.dataset.mode==='design'&&!document.querySelector('[data-mode-button=design]').disabled);
+  assert.equal(await page.locator('#hero').getAttribute('data-season'),'spring');
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(100);
+  console.log('WORLD_PHONE:'+(await page.screenshot({type:'jpeg',quality:70})).toString('base64'));
+  await page.setViewportSize({width:1440,height:900});
+
   await page.locator('#work-story').scrollIntoViewIfNeeded();
   // Native scroll must reveal a different project and reverse without hiding its controls.
   async function projectPosition(p){await page.evaluate(p=>{const s=document.querySelector('#work-story');scrollTo({top:s.getBoundingClientRect().top+scrollY+(s.offsetHeight-innerHeight)*p,behavior:'instant'});},p);}
@@ -62,7 +78,7 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   await page.getByRole('button',{name:'Pause motion',exact:true}).click();
   assert.equal(await page.locator('#hero').evaluate(e=>getComputedStyle(e).position),'relative');assert.equal(await page.locator('.work-stage').evaluate(e=>getComputedStyle(e).position),'relative');assert.equal(await page.locator('.project-sheet[inert]').count(),0);
   await page.locator('[data-mode-button=intelligence]').click();await page.waitForFunction(()=>document.documentElement.dataset.mode==='intelligence');
-  assert.equal(await page.locator('#membrane').isVisible(),false);assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('organic-switch')),false);
+  assert.equal(await page.locator('#membrane').count(),0);assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('organic-switch')),false);
   await page.setViewportSize({width:390,height:844});
   await page.locator('#menu-control').click();assert.equal(await page.locator('#main').evaluate(e=>e.inert),true);
   await page.getByRole('link',{name:'Get in touch',exact:true}).click();assert.equal(await page.locator('#main').evaluate(e=>e.inert),false);assert.equal(await page.locator('#mobile-menu').isVisible(),false);
@@ -74,7 +90,7 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   for(const route of ['work.html','projects.html','work/index.html']){
    await page.goto(base+route+'?mode=design&project=pepper');await page.locator('#project-detail[open]').waitFor();assert.equal(await page.locator('#detail-title').innerText(),'Pepper Club');await page.keyboard.press('Escape');assert.equal(await page.locator('.project-tile').count(),4);
   }
-  assert.deepEqual(errors,[]);await fs.writeFile(path.join(out,'report.json'),JSON.stringify({passed:true,widths:[320,390,768,1024,1440],checks:['bounded intro','architectural world, camera travel, native scroll and project handoff','both modes','headline fit','reversible project handoff','project dialog and Escape','pause/static mode','phone menu','copy email','reduced motion','archive routes and deep links','no page errors']},null,2));
+  assert.deepEqual(errors,[]);await fs.writeFile(path.join(out,'report.json'),JSON.stringify({passed:true,widths:[320,390,768,1024,1440],checks:['bounded intro','layered coastal voyage, native scroll, reverse and project handoff','four-season cycle with distinct vessels and snow','both modes','headline fit','reversible project handoff','project dialog and Escape','pause/static mode','phone menu','copy email','reduced motion','archive routes and deep links','no page errors']},null,2));
   console.log('PASS portfolio modes, responsive layouts, interactions, reduced motion and archive compatibility');
  }finally{await browser?.close();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -50,9 +50,6 @@ jobs:
           else
             /tmp/lab-check/node_modules/.bin/playwright install --with-deps chromium
           fi
-      - name: Inspect supplied Petrel reference
-        continue-on-error: true
-        run: NODE_PATH=/tmp/lab-check/node_modules node scripts/review-petrel.cjs
       - name: Verify Sakuga slider integration
         run: NODE_PATH=/tmp/lab-check/node_modules node tests/sakuga-slider.cjs
       - name: Verify portfolio composition, modes and archive compatibility

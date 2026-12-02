@@ -17,12 +17,13 @@
 <div class="mobile-menu" id="mobile-menu" hidden><nav aria-label="Mobile navigation"><a href="#work">The work</a><a href="#about">The practice</a><a href="#contact">Get in touch</a></nav></div>
 <main id="main">
 <div class="hero-journey" id="hero-journey"><section class="hero gallery-hero world-hero" id="hero" aria-labelledby="hero-title">
-<div class="hero-meta"><span id="hero-role">Independent design & creative development</span><span class="hero-note">An ongoing practice, 2026</span></div>
+<div class="hero-meta"><span id="hero-role">Independent design & creative development</span><span class="hero-note"><span id="hero-season">Spring</span><span id="hero-season-copy">Switch sides to change the season</span></span></div>
 <h1 id="hero-title"><span class="hero-line"><span data-title="first">FORM &</span></span> <span class="hero-line"><span data-title="second">FEELING.</span></span></h1>
-<div class="hero-scene" aria-label="Interactive gallery world"><div class="hero-shadow" aria-hidden="true"></div><div class="hero-fallback" aria-hidden="true"><img src="/project_assets/pepper_club_hero.png" alt="" width="1000" height="850"><div class="hero-fallback-system" hidden><strong>Knowledge,<br>retrieved.</strong><span>Question / Plan / Retrieve / Rerank / Synthesize</span></div></div><canvas id="hero-scene" role="img" aria-label="An architectural gallery world. Scroll to travel through the entrance, workshop and projection room. Drag to look around."></canvas></div>
-<div class="gallery-caption"><span id="hero-scene-label">The entrance</span><button id="turn-gallery" aria-label="Look around the gallery">Look around</button></div>
+<div class="hero-scene"><img class="scene-static" src="/assets/hero/coastal-world.svg" alt="" aria-hidden="true"><div class="hero-scene-art" id="hero-art" role="img" aria-label="A sailing boat crosses layered coastal water. Scroll to follow its journey."></div></div>
+<div class="gallery-caption"><span id="hero-scene-label">Leaving the harbour</span><button id="turn-gallery" aria-label="Change the coastal viewpoint">Change viewpoint</button></div>
+<div class="voyage-note" hidden><h2 id="voyage-heading">A sense of direction.</h2><p id="voyage-copy">I turn an idea into an interface, then give every interaction a purpose.</p></div>
 <article class="hero-feature" aria-hidden="true" inert><div class="hero-feature-info"><span id="hero-feature-kind">UI/UX / Commerce</span><h2 id="hero-feature-title">Pepper Club</h2><p id="hero-feature-copy">Help people choose a sauce without being able to taste it.</p><a id="hero-feature-link" href="/pepper-club.html">Enter Pepper Club</a></div><div class="hero-feature-visual"><img class="hero-feature-image" src="/project_assets/pepper_club_hero.png" alt="Pepper Club hot sauce storefront" width="1000" height="850"><div class="hero-feature-system" role="img" aria-label="A question flows through planning, retrieval, reranking and synthesis" hidden><span>Question</span><span>Plan</span><span>Retrieve</span><span>Rerank</span><span>Synthesize</span></div></div></article>
-<div class="hero-bottom"><p id="hero-copy">I shape interfaces, identities and the interactions that bring them together.</p><div class="hero-actions"><a class="solid-link" href="#work">Explore the work</a><a class="line-link" href="#contact">Start a conversation</a></div><span class="hero-scroll">Scroll to enter the gallery<span class="scroll-track" aria-hidden="true"><i></i></span></span></div>
+<div class="hero-bottom"><p id="hero-copy">I shape interfaces, identities and the interactions that bring them together.</p><div class="hero-actions"><a class="solid-link" href="#work">Explore the work</a><a class="line-link" href="#contact">Start a conversation</a></div><span class="hero-scroll">Scroll to set a course<span class="scroll-track" aria-hidden="true"><i></i></span></span></div>
 <div class="hero-rule" aria-hidden="true"></div>
 </section></div>
 <section class="work-intro content-edge" id="work" aria-labelledby="work-title"><h2 id="work-title">A few things<br>I've put into the world.</h2><p id="work-intro-copy">Commerce, creative tools and small moments of play. Open a project and try it for yourself.</p><a class="line-link" href="/work.html" id="archive-link">View the project archive</a></section>
@@ -32,6 +33,6 @@
 </main>
 <div class="mode-dock" role="group" aria-label="Choose portfolio"><span class="dock-title">Two states of mind</span><div class="mode-options"><button data-mode-button="design" aria-pressed="true">Design</button><button data-mode-button="intelligence" aria-pressed="false">Intelligence</button></div></div>
 <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title"><button class="dialog-close" autofocus>Close project</button><div id="dialog-content"></div></dialog>
-<canvas id="membrane" aria-hidden="true" hidden></canvas><p class="sr-only" id="announcement" aria-live="polite"></p>
+<p class="sr-only" id="announcement" aria-live="polite"></p>
 <script type="module" src="/js/atelier.js"></script>
 </body></html>
