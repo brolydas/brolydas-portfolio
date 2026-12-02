@@ -31,6 +31,7 @@ export function createHeroGallery(state) {
   hero.style.setProperty('--hero-open',open.toFixed(4));
   hero.style.setProperty('--hero-exit',exit.toFixed(4));
   hero.style.setProperty('--hero-progress',progress.toFixed(4));
+  document.querySelector('.gallery-caption').inert=open>.1;
   feature.inert=open<.95;feature.setAttribute('aria-hidden',String(open<.95));
   document.querySelectorAll('.hero-meta,.hero-bottom,#hero-title').forEach(el=>el.inert=exit>.75);
   document.querySelector('#hero-scene-label').textContent=progress<.24?'The entrance':progress<.62?'The workshop':'The projection room';
@@ -61,7 +62,7 @@ export function createHeroGallery(state) {
   });
   finalScreen.material.uniforms.uMap.value=textures[light?3:0];
   finalScreen.material.uniforms.uColor.value=light?0:smooth((p-.58)/.2);
-  keyLight.intensity=light?2.3:3.2;
+  keyLight.intensity=light?1.6:2.0;
   renderer.render(scene,camera);
  }
  function tick(now){
@@ -102,9 +103,9 @@ export function createHeroGallery(state) {
    }
    if(disposed||still()||!visible)return;
    await import('/assets/vendor/three-149.min.js');if(disposed||still()||!visible)return;
-   const T=window.THREE;
+   const T=window.THREE;T.ColorManagement.legacyMode=false;
    renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance'});
-   renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+   renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
    renderer.shadowMap.enabled=width>=701;renderer.shadowMap.type=T.PCFSoftShadowMap;
    scene=new T.Scene();scene.background=new T.Color('#101010');scene.fog=new T.Fog('#101010',24,86);
    camera=new T.PerspectiveCamera(52,1,.1,140);
@@ -113,8 +114,8 @@ export function createHeroGallery(state) {
    cameraPath=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)),false,'catmullrom',.35);
    targetPath=new T.CatmullRomCurve3(aims.map(p=>new T.Vector3(...p)),false,'catmullrom',.35);
    const cubeGeometry=new T.BoxGeometry(1,1,1);resources.push(cubeGeometry);
-   ground=new T.MeshStandardMaterial({color:0x191b1e,roughness:.78,metalness:.13});
-   wallMaterial=new T.MeshStandardMaterial({color:0x353a40,roughness:.68,metalness:.12});
+   ground=new T.MeshStandardMaterial({color:0x191b1e,roughness:.9,metalness:.02});
+   wallMaterial=new T.MeshStandardMaterial({color:0x353a40,roughness:.8,metalness:.06});
    metal=new T.MeshStandardMaterial({color:0x9ca2a8,roughness:.27,metalness:.8});
    lightPanels=new T.MeshBasicMaterial({color:0xdddddd});resources.push(ground,wallMaterial,metal,lightPanels);
    const environmentScene=new T.Scene();environmentScene.background=new T.Color('#545454');
@@ -137,10 +138,10 @@ export function createHeroGallery(state) {
    architecture=new T.InstancedMesh(cubeGeometry,wallMaterial,columnData.length);
    const dummy=new T.Object3D();columnData.forEach((v,i)=>{dummy.position.set(...v.slice(0,3));dummy.scale.set(...v.slice(3));dummy.updateMatrix();architecture.setMatrixAt(i,dummy.matrix);});
    architecture.castShadow=true;architecture.receiveShadow=true;architecture.frustumCulled=false;scene.add(architecture);
-   scene.add(new T.HemisphereLight(0xffffff,0x333842,1.15));
-   keyLight=new T.DirectionalLight(0xffffff,3.2);keyLight.position.set(-9,17,12);keyLight.target.position.set(0,0,-20);scene.add(keyLight,keyLight.target);
+   scene.add(new T.HemisphereLight(0xffffff,0x333842,.65));
+   keyLight=new T.DirectionalLight(0xffffff,2.0);keyLight.position.set(-9,17,12);keyLight.target.position.set(0,0,-20);scene.add(keyLight,keyLight.target);
    keyLight.castShadow=true;keyLight.shadow.mapSize.set(1024,1024);Object.assign(keyLight.shadow.camera,{left:-27,right:27,top:27,bottom:-27,near:1,far:95});keyLight.shadow.bias=-.0006;keyLight.shadow.normalBias=.035;
-   [2,-14,-30].forEach(z=>{const lamp=new T.PointLight(0xffffff,2.8,27,1.5);lamp.position.set(0,6,z);scene.add(lamp);});
+   [2,-14,-30].forEach(z=>{const lamp=new T.PointLight(0xffffff,1.5,27,1.5);lamp.position.set(0,6,z);scene.add(lamp);});
    // A physical product installation on a low concrete plinth.
    box(-4.6,.55,-3,4.4,1.1,3.2);
    designObjects=new T.Group();aiObjects=new T.Group();scene.add(designObjects,aiObjects);
@@ -191,7 +192,7 @@ export function createHeroGallery(state) {
  canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width-.5;pointer.y=.5-(e.clientY-r.top)/r.height;if(drag)lookOffset=clamp(drag.offset+(e.clientX-drag.x)*.012,-2.4,2.4);});
  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,offset:lookOffset};canvas.setPointerCapture(e.pointerId);});
  const release=()=>{drag=null;};canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
- document.querySelector('#turn-gallery').addEventListener('click',()=>{lookOffset=lookOffset>.4?-.7:.7;render();});
+ document.querySelector('#turn-gallery').addEventListener('click',()=>{lookOffset=lookOffset>.4?-1.7:1.7;render();});
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();hero.classList.remove('gallery-ready');hero.dataset.engine='fallback';});
  canvas.addEventListener('webglcontextrestored',()=>{hero.classList.add('gallery-ready');hero.dataset.engine='webgl';sync();});
  document.querySelectorAll('a[href="#hero"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:still()?'instant':'smooth'});history.replaceState({},'',location.pathname+location.search+'#hero');}));

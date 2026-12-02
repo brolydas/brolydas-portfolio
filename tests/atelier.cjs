@@ -42,6 +42,7 @@ const root=process.cwd(),out=path.join(root,'test-results/atelier');
   await page.setViewportSize({width:1440,height:900});
   await page.locator('[data-mode-button=intelligence]').click();
   await page.waitForFunction(()=>document.documentElement.dataset.mode==='intelligence'&&!document.querySelector('[data-mode-button=intelligence]').disabled);
+  console.log('WORLD_LIGHT:'+(await page.screenshot({type:'jpeg',quality:65})).toString('base64'));
   assert.equal(await page.locator('.project-sheet').count(),7);assert.match(await page.locator('[data-email]').getAttribute('href'),/tharunr8533/);
   for(const width of [320,390,768,1440]){
    await page.setViewportSize({width,height:900});
