@@ -34,6 +34,7 @@ const {chromium}=require('playwright');
   const phoneContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),phone=await phoneContext.newPage();phone.on('pageerror',e=>errors.push(e.message));
   await phone.goto('http://127.0.0.1:8799/?mode=intelligence');await phone.locator('.hero.is-done').waitFor({timeout:20000});await phone.evaluate(()=>document.fonts.ready);assert.equal(await phone.locator('.bigname').textContent(),'Tharun');
   assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'phone fit');assert.ok(await phone.locator('.bigname').evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();return b.left>=-3&&b.right<=innerWidth+3;}),'name fits');
+  assert.ok(await phone.locator('.copy').evaluate(e=>e.getBoundingClientRect().bottom<document.querySelector('.mode-dock').getBoundingClientRect().top-10),'phone actions clear the mode dock');
   console.log('PERSONAL_PHONE:'+(await phone.screenshot({type:'jpeg',quality:75})).toString('base64'));
   await phone.locator('[data-mode-button=design]').click();await phone.locator('.hero.is-done').waitFor({timeout:20000});console.log('PERSONAL_PHONE_DESIGN:'+(await phone.screenshot({type:'jpeg',quality:75})).toString('base64'));
   await phoneContext.close();

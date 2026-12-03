@@ -531,14 +531,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .crystal-layers{overflow:visible;pointer-events:none}
 @media(max-width:900px),(max-aspect-ratio:1/1){
  .hero{min-height:920px}
- .hero .portrait{height:58%;bottom:252px}
- .hero .copy{bottom:88px}
+ .hero .portrait{height:55%;bottom:296px}
+ .hero .copy{bottom:176px}
 }
 @media(max-width:600px){
- .hero .portrait{height:59%;bottom:256px}
+ .hero .portrait{height:55%;bottom:296px}
  .hero .copy{padding:15px}
 }
 @media(max-width:360px){
  .hero{min-height:950px}
- .hero .portrait{height:53%;bottom:290px}
+ .hero .portrait{height:52%;bottom:330px}
+ .hero .copy{bottom:210px}
+}
+
+@media(min-width:901px) and (min-aspect-ratio:1/1){
+ .hero[data-profile=intelligence] .portrait{height:80%}
+ .hero[data-profile=intelligence] .copy{width:24vw}
+ .hero[data-profile=intelligence] .line{font-size:clamp(32px,3vw,52px)}
+ .hero[data-profile=intelligence] .disciplines{gap:24px}
+ .hero[data-profile=intelligence] .disciplines b{font-size:clamp(34px,3vw,48px)}
 }
