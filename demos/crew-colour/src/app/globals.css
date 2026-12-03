@@ -555,7 +555,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(min-width:901px) and (max-width:1200px) and (min-aspect-ratio:1/1){
  .hero[data-profile=design] .portrait{height:min(86%,57vw)}
  .hero .copy{width:24vw}
- .hero .line{font-size:clamp(30px,3vw,38px)}
- .hero .disciplines{gap:18px}
- .hero .disciplines b{font-size:clamp(30px,2.9vw,38px)}
+ .hero[data-profile] .line{font-size:clamp(30px,3vw,38px)}
+ .hero[data-profile] .disciplines{gap:18px}
+ .hero[data-profile] .disciplines b{font-size:clamp(30px,2.9vw,38px)}
 }
