@@ -572,3 +572,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  .hero .n2{right:3vw}
  .hero .n3{right:5vw}
 }
+
+@media(min-width:901px) and (max-width:1200px){
+ .hero-playback{left:4vw;right:auto;gap:12px}
+ .hero-playback .replay,.hero-playback .motion-control,.hero-playback .skip-build{font-size:12px}
+}
