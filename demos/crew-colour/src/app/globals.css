@@ -566,3 +566,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(min-width:901px) and (max-width:1200px){
  .hero .side{display:none}
 }
+
+@media(min-width:901px) and (max-width:1200px) and (min-aspect-ratio:1/1){
+ .hero[data-profile] .portrait{height:min(82%,70vw);left:62%}
+ .hero .n2{right:3vw}
+ .hero .n3{right:5vw}
+}
