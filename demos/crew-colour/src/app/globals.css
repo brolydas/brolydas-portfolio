@@ -1,4 +1,4 @@
-/* CREW Colour — a designer portfolio built live by a crowd of coloured cursors. Bright colour on cool light grey. Plain CSS. */
+/* Personal portfolio: cool graphite, warm charcoal and the supplied typefaces. */
 :root {
   --bg:#121825;--paper:#202938;--ink:#f1f3f7;--dim:#b2bdce;--faint:#7f8ba0;--line:#e2eaf326;--c1:#94a8c7;--c2:#9ed7e9;--c3:#35465c;--c4:#becbdc;--c5:#bda68d;--c6:#b8cdd7;
   --display: var(--font-display), "Gloock", system-ui, sans-serif;
@@ -626,3 +626,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){
  .opposite-trail{display:none}
 }
+
+/* Register the opposite face to the current framing, rather than jumping in scale. */
+.hero-underlay[data-profile=intelligence] .underlay-portrait{transform:translateX(3%)}
+.hero-underlay[data-profile=design] .underlay-portrait{transform:translateX(-3%)}
+@media(min-width:901px) and (min-aspect-ratio:1/1){
+ .hero[data-profile=design] .underlay-portrait{height:86%}
+ .hero[data-profile=intelligence] .underlay-portrait{height:min(80%,50vw)}
+}
+@media(min-width:901px) and (max-width:1200px) and (min-aspect-ratio:1/1){
+ .hero[data-profile] .underlay-portrait{height:min(82%,70vw);left:62%}
+}
+.project-sheet a:focus-visible,.project-sheet button:focus-visible{outline-color:var(--ink)}

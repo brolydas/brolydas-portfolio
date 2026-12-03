@@ -57,10 +57,10 @@ export function OppositeTrail({done}:{done:boolean}){
  },[enabled,mode]);
  if(!enabled)return null;
  return <svg ref={root} className="opposite-trail" width="100%" height="100%" aria-hidden="true" focusable="false" data-reveal-mode={other} data-trail-active="false" data-trail-points="0">
-  <defs><mask id={id} maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" style={{maskType:"alpha"}}>
-   <circle ref={head} r="0" fill="white"/>
+  <defs><filter id={id+"-edge"} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter><mask id={id} maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" style={{maskType:"alpha"}}>
+   <g filter={"url(#"+id+"-edge)"}><circle ref={head} r="0" fill="white"/>
    {Array.from({length:COUNT},(_,i)=><circle ref={el=>{dots.current[i]=el;}} r="0" fill="white" key={i}/>)}
-  </mask></defs>
+  </g></mask></defs>
   <g mask={"url(#"+id+")"}><foreignObject width="100%" height="100%">
    <div className="hero-underlay" data-profile={other}>
     <p className="underlay-name">{PROFILES[other].first}</p>
