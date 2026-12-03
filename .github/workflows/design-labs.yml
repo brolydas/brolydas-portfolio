@@ -8,6 +8,7 @@ on:
       - 'motion/**'
       - 'demos/crew-colour/**'
       - 'tests/crew-colour.cjs'
+      - 'tests/atelier.cjs'
       - 'scripts/**'
       - 'package.json'
       - 'vercel.json'
