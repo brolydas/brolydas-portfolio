@@ -1,8 +1,6 @@
-/* CREW Colour — a designer portfolio built live by a crowd of coloured cursors. Bright colour on cool light grey. Plain CSS. */
+/* Personal portfolio: cool graphite, warm charcoal and the supplied typefaces. */
 :root {
-  --bg: #eef2ee; --paper: #ffffff; --ink: #142622; --dim: #52665e; --faint: #93a39b; --line: rgba(20, 38, 34, .14);
-  /* the six colours: the cursors, blocks, stickers and notes all come from these */
-  --c1: #315f4e; --c2: #285e4e; --c3: #d3e685; --c4: #749c8c; --c5: #be9a59; --c6: #286f73;
+  --bg:#121825;--paper:#202938;--ink:#f1f3f7;--dim:#b2bdce;--faint:#7f8ba0;--line:#e2eaf326;--c1:#94a8c7;--c2:#9ed7e9;--c3:#35465c;--c4:#becbdc;--c5:#bda68d;--c6:#b8cdd7;
   --display: var(--font-display), "Gloock", system-ui, sans-serif;
   --sans: var(--font-sans), "Onest", system-ui, sans-serif;
   --mono: var(--font-mono), "Spline Sans Mono", ui-monospace, monospace;
@@ -319,7 +317,7 @@ section.work > *, section.services > *, .process .sec-head { max-width: 1600px; 
 @media (prefers-reduced-motion: reduce) { .mq-track, .ct-time i { animation: none; } }
 
 /* Personal portfolio. Gloock, Onest and Spline Sans Mono remain the supplied fonts. */
-:root[data-mode=intelligence]{--bg:#edf1f7;--paper:#fff;--ink:#172131;--dim:#57667d;--faint:#98a6ba;--line:#17213124;--c1:#3c5fa7;--c2:#274c9a;--c3:#bbd3ed;--c4:#7893b5;--c5:#aa9681;--c6:#355f7c}
+:root[data-mode=intelligence]{--bg:#211b19;--paper:#302723;--ink:#f4efeb;--dim:#c9bdb5;--faint:#94847b;--line:#f5e8dd26;--c1:#ce9b7c;--c2:#efb783;--c3:#60412e;--c4:#cfb19a;--c5:#b99e8c;--c6:#e3bba1}
 html{scroll-padding-top:110px}
 body{transition:background-color .85s ease,color .85s ease}
 a,button,summary{-webkit-tap-highlight-color:transparent}
@@ -577,3 +575,66 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  .hero-playback{left:4vw;right:auto;gap:12px}
  .hero-playback .replay,.hero-playback .motion-control,.hero-playback .skip-build{font-size:12px}
 }
+
+/* Palette follows the cool crystal and warm molten core in the supplied artwork. */
+:root{color-scheme:dark}
+.talk,.btn,.pill-nav .pn-talk{background:var(--c2);color:var(--bg)}
+.talk:hover,.btn:hover,.pill-nav .pn-talk:hover{background:var(--c1);color:var(--bg)}
+.btn.ghost{background:color-mix(in srgb,var(--paper) 72%,transparent);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:var(--paper);color:var(--ink)}
+.blk{color:var(--bg)}
+.menu,.pill-nav{background:color-mix(in srgb,var(--paper) 84%,transparent);box-shadow:0 0 0 1px var(--line),0 12px 32px #0003}
+.menu a{color:var(--dim)}
+.menu.hot a:hover{color:var(--bg)}
+.pill-nav .menu{background:none;box-shadow:none}
+.note{color:var(--bg);box-shadow:0 10px 22px #0003}
+.note b{border-color:color-mix(in srgb,var(--bg) 25%,transparent)}
+.note svg{stroke:var(--bg)}
+.mode-dock{background:color-mix(in srgb,var(--paper) 82%,transparent);box-shadow:0 12px 32px #0004,inset 0 1px 0 #ffffff15}
+.mode-dock [aria-pressed=true]{background:var(--c2);color:var(--bg)}
+.brand-avatar{background:var(--c4)}
+.brand-avatar img{background:none}
+.mobile-navigation::backdrop,.project-dialog::backdrop{background:#07090cb3}
+@media(max-width:900px),(max-aspect-ratio:4/5){
+ .hero .copy{background:color-mix(in srgb,var(--paper) 92%,transparent);box-shadow:0 12px 30px #0003,inset 0 1px 0 #ffffff0f}
+}
+
+/* The opposite artwork uses the exact same registered name and portrait geometry. */
+.opposite-trail{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;contain:layout paint}
+.hero-underlay{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}
+.hero-underlay[data-profile=design]{--bg:#121825;--paper:#202938;--ink:#f1f3f7;--dim:#b2bdce;--faint:#7f8ba0;--line:#e2eaf326;--c1:#94a8c7;--c2:#9ed7e9;--c3:#35465c;--c4:#becbdc;--c5:#bda68d;--c6:#b8cdd7}
+.hero-underlay[data-profile=intelligence]{--bg:#211b19;--paper:#302723;--ink:#f4efeb;--dim:#c9bdb5;--faint:#94847b;--line:#f5e8dd26;--c1:#ce9b7c;--c2:#efb783;--c3:#60412e;--c4:#cfb19a;--c5:#b99e8c;--c6:#e3bba1}
+.underlay-name{position:absolute;left:0;right:0;top:7%;margin:0;text-align:center;font:400 min(34vw,59vh)/.8 var(--display);letter-spacing:-.02em;color:var(--c1);white-space:nowrap}
+.hero-underlay[data-profile=intelligence] .underlay-name{font-size:min(27.2vw,52vh)}
+.underlay-portrait{position:absolute;left:50%;bottom:0;translate:-50% 0;height:86%;aspect-ratio:1148/1371}
+.hero-underlay[data-profile=intelligence] .underlay-portrait{aspect-ratio:1182/1330}
+.underlay-portrait img{display:block;width:100%;height:100%;object-fit:contain}
+@media(min-width:901px) and (min-aspect-ratio:1/1){
+ .hero-underlay[data-profile=intelligence] .underlay-portrait{height:min(80%,50vw)}
+}
+@media(min-width:901px) and (max-width:1200px) and (min-aspect-ratio:1/1){
+ .hero-underlay[data-profile] .underlay-portrait{height:min(82%,70vw);left:62%}
+}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+ .underlay-name{top:76px;font-size:min(29vw,25vh)}
+ .hero-underlay[data-profile=intelligence] .underlay-name{font-size:min(23.4vw,22vh)}
+ .hero-underlay .underlay-portrait{height:55%;bottom:296px}
+}
+@media(max-width:360px){
+ .hero-underlay .underlay-portrait{height:52%;bottom:330px}
+}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){
+ .opposite-trail{display:none}
+}
+
+/* Register the opposite face to the current framing, rather than jumping in scale. */
+.hero-underlay[data-profile=intelligence] .underlay-portrait{transform:translateX(3%)}
+.hero-underlay[data-profile=design] .underlay-portrait{transform:translateX(-3%)}
+@media(min-width:901px) and (min-aspect-ratio:1/1){
+ .hero[data-profile=design] .underlay-portrait{height:86%}
+ .hero[data-profile=intelligence] .underlay-portrait{height:min(80%,50vw)}
+}
+@media(min-width:901px) and (max-width:1200px) and (min-aspect-ratio:1/1){
+ .hero[data-profile] .underlay-portrait{height:min(82%,70vw);left:62%}
+}
+.project-sheet a:focus-visible,.project-sheet button:focus-visible{outline-color:var(--ink)}
