@@ -613,7 +613,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  .hero-underlay[data-profile=intelligence] .underlay-portrait{height:min(80%,50vw)}
 }
 @media(min-width:901px) and (max-width:1200px) and (min-aspect-ratio:1/1){
- .hero-underlay .underlay-portrait{height:min(82%,70vw);left:62%}
+ .hero-underlay[data-profile] .underlay-portrait{height:min(82%,70vw);left:62%}
 }
 @media(max-width:900px),(max-aspect-ratio:1/1){
  .underlay-name{top:76px;font-size:min(29vw,25vh)}
