@@ -12,7 +12,7 @@ export function PortfolioProvider({children}:{children:React.ReactNode}){
   addEventListener("popstate",read);media.addEventListener("change",motion);
   return()=>{removeEventListener("popstate",read);media.removeEventListener("change",motion);};
  },[]);
- useEffect(()=>{document.documentElement.dataset.mode=mode;document.documentElement.classList.toggle("paused",paused);document.title=PROFILES[mode].name+" — "+(mode==="design"?"Design & creative development":"AI & machine learning");document.querySelector('meta[name="theme-color"]')?.setAttribute("content",mode==="design"?"#eef2ee":"#edf1f7");},[mode,paused]);
+ useEffect(()=>{document.documentElement.dataset.mode=mode;document.documentElement.classList.toggle("paused",paused);document.title=PROFILES[mode].name+" — "+(mode==="design"?"Design & creative development":"AI & machine learning");document.querySelector('meta[name="theme-color"]')?.setAttribute("content",mode==="design"?"#121825":"#211b19");},[mode,paused]);
  const setMode=(next:Mode)=>{if(next===mode)return;changeMode(next);const url=new URL(location.href);url.searchParams.set("mode",next);history.replaceState({},'',url);};
  return <Context.Provider value={{mode,profile:PROFILES[mode],ready,paused,reduced,setMode,toggleMotion:()=>{if(!reduced)setPaused(p=>!p);}}}>{children}</Context.Provider>;
 }
