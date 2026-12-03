@@ -19,7 +19,7 @@ export function CrystalPortrait({done}:{done:boolean}){
    gsap.to(".crystal-orbit",{rotation:5,svgOrigin:a.center,scaleX:.96,scaleY:1.08,duration:5.2,ease:"sine.inOut",repeat:-1,yoyo:true});
   },el);
   const animations=ctx.getTweens();let visible=true;
-  const sync=()=>animations.forEach(t=>t.paused(!visible||document.hidden));
+  const sync=()=>animations.forEach((t:gsap.core.Tween)=>t.paused(!visible||document.hidden));
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();},{threshold:.05});
   observer.observe(el);document.addEventListener("visibilitychange",sync);sync();
   return()=>{observer.disconnect();document.removeEventListener("visibilitychange",sync);ctx.revert();};
