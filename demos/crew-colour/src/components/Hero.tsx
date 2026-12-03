@@ -6,6 +6,7 @@ import {T} from "./T";
 import {Words} from "./Heading";
 import {Brand,Menu,MobileMenu} from "./Menu";
 import {usePortfolio} from "./PortfolioContext";
+import {CrystalPortrait} from "./CrystalPortrait";
 
 export function Hero(){
  const{mode}=usePortfolio();return <HeroScene key={mode}/>;
@@ -32,7 +33,7 @@ function HeroScene(){
  useEffect(()=>{const replay=()=>{setDone(false);setRun(r=>r+1);};document.addEventListener("portfolio:replay",replay);return()=>document.removeEventListener("portfolio:replay",replay);},[]);
  return <section id="hero" className={"hero"+(ready?"":" pre")+(done?" is-done":"")} ref={root} data-scene="" data-profile={mode} aria-label={profile.name+" portfolio"}>
   <p className="bigname" aria-hidden="true"><span data-o="1" data-b="type" data-label="Name"><T s={profile.first}/></span></p>
-  <div className="portrait" data-o="12" data-b="scan" data-label="Character"><img src="/hero-character.webp" alt="Original cyberpunk character illustration" width="1024" height="1536" fetchPriority="high"/></div>
+  <div className="portrait" data-o="12" data-b="scan" data-label="Character"><CrystalPortrait done={done}/></div>
   {profile.notes.map((n,k)=><span className={"note n"+(k+1)} key={n} data-o={14+k} data-b="pop" data-label="Discipline" style={{"--c":"var(--c"+[2,1,6][k%3]+")"} as React.CSSProperties}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 2.5l15 8.2-6.6 1.6-3.1 6.9z"/></svg><b>{(mode==="design"?["Design","Build","Motion"]:["Agents","Models","Vision"])[k]}</b>{n}</span>)}
   <header className="nav" inert={!done}><span className="nav-brand" data-o="30" data-b="fade" data-label="Identity"><Brand/></span><nav className="links" aria-label="Sections" data-o="31" data-b="fade" data-label="Navigation"><Menu/></nav><div className="nav-right" data-o="32" data-b="fade" data-label="Contact"><MobileMenu/><a className="talk" href="#contact">Say hello</a></div></header>
   <div className="copy"><p className="hello"><span data-o="2" data-b="type" data-label="Introduction"><T s={profile.hello}/></span></p><h1 className="line"><Words lines={profile.line} o={3}/></h1><p className="intro" data-o="20" data-b="fade" data-label="Practice">{profile.intro}</p><div className="ctas" inert={!done} data-o="21" data-b="fade" data-label="Explore"><a className="btn" href="#work">See my work</a><a className="btn ghost" href="#about">About me</a></div></div>
