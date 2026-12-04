@@ -1,0 +1,38 @@
+/* A single scroll-controlled WebGL stage; DOM content stays readable. */
+.lab-catalog #experience{height:330svh;position:relative;left:50%;width:100vw;max-width:none;margin:0 0 0 -50vw}
+.lab-catalog .cinematic-sticky{top:0;height:100svh;min-height:640px;border:0;border-radius:0;isolation:isolate;overflow:hidden;background:#182220}
+.lab-catalog #lab-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.lab-catalog .cinematic-vignette{display:none}
+.lab-catalog .cinematic-copy{top:clamp(155px,20vh,210px);left:6vw;width:44vw;max-width:none;z-index:3;transform:none}
+.lab-catalog .cinematic-copy h1{font-size:clamp(76px,7.2vw,112px);line-height:.85;letter-spacing:-.075em;margin-bottom:30px;color:#f2f5f3}
+.lab-catalog .cinematic-copy>p:not(.cinematic-kicker){max-width:28ch;color:#cbd6ce;font-size:18px}
+.lab-catalog .cinematic-copy .lab-actions{gap:24px}
+.lab-catalog .cinematic-meta{display:none}
+.lab-catalog .cinematic-bottom{left:6vw;right:6vw;bottom:28px;z-index:4;color:#e7eee9;gap:24px}
+.lab-catalog .cinematic-scroll{font-size:14px;letter-spacing:0}
+.lab-catalog .cinematic-scroll i{display:none}
+.lab-catalog .depth-ready .cinematic-stack{display:none}
+.lab-catalog .cinematic-pause{background:#182220a6;border:1px solid #b8c7bc;backdrop-filter:blur(12px);border-radius:2px;font-size:14px}
+.lab-catalog .lab-nav{position:fixed;left:var(--edge);right:var(--edge);width:auto;max-width:none;margin:0;top:14px;z-index:40}
+.lab-catalog #main{padding-top:0}
+.lab-catalog .cinematic-progress{flex:1}
+.portfolio-depth{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-scene.depth-ready .hero-scene-art,.hero-scene.depth-ready .scene-static{visibility:hidden}
+.hero-scene.depth-ready{pointer-events:auto}
+@media(max-width:760px){
+ .lab-catalog #experience{height:280svh}
+ .lab-catalog .cinematic-sticky{min-height:740px}
+ .lab-catalog .cinematic-copy{left:24px;right:24px;width:auto;max-width:none;top:160px}
+ .lab-catalog .cinematic-copy h1{font-size:clamp(60px,15vw,80px);max-width:10ch;margin-bottom:20px}
+ .lab-catalog .cinematic-copy>p:not(.cinematic-kicker){font-size:16px;max-width:29ch}
+ .lab-catalog .cinematic-bottom{left:24px;right:24px;bottom:24px;gap:16px;flex-wrap:wrap}
+ .lab-catalog .cinematic-scroll{font-size:14px}
+ .lab-catalog .cinematic-copy .lab-actions{gap:18px;margin-top:20px}
+ .lab-catalog .lab-nav{left:12px;right:12px;top:8px}
+}
+@media(prefers-reduced-motion:reduce){.lab-catalog #experience{height:110svh;min-height:740px}.lab-catalog .cinematic-copy{transform:none!important}}
+
+.world-hero #hero-title{z-index:5;color:#edf5f0;pointer-events:none}
+
+.world-hero .hero-meta{position:relative;z-index:5;color:#d3e3df}
+.world-hero .hero-note,.world-hero .gallery-caption{z-index:5;color:#d3e3df}

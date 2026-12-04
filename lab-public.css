@@ -12,7 +12,7 @@
 .workflow-steps button>span{font:500 24px 'Space Grotesk',sans-serif}.workflow-steps strong,.workflow-steps small{display:block}.workflow-steps small{font-size:12px;margin-top:4px}
 .workflow-steps .lab-main-cta{margin-top:10px;align-self:start}
 .workflow-display{background:#26362d;border:1px solid #52604b;border-radius:20px;padding:clamp(15px,3vw,32px);display:grid;align-content:center;gap:14px;color:#eff4e6;min-height:360px;overflow:hidden}
-.workflow-window{background:#f6f5ed;border-radius:12px;overflow:hidden;color:#23382b;box-shadow:0 20px 45px #0a130e66}
+.workflow-window{background:#ffffff;border-radius:12px;overflow:hidden;color:#23382b;box-shadow:0 20px 45px #0a130e66}
 .workflow-chrome{padding:12px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #c9d2c4}.workflow-chrome i{width:7px;height:7px;border-radius:50%;background:#93a89b}.workflow-chrome span{font-size:9px;margin-left:8px}
 .workflow-demo{padding:24px;min-height:228px;display:grid;align-content:center;gap:12px}.workflow-demo h3{font:500 clamp(23px,3vw,41px)/1.1 'Space Grotesk',sans-serif}.workflow-demo p{font-size:14px}.workflow-demo .wf-wire{height:15px;width:80%;background:#c4d3c5;border-radius:4px}.workflow-demo .wf-wire:nth-child(3){width:58%}.workflow-demo .wf-btn{border-radius:6px;background:#285e65;color:white;padding:12px;max-width:180px;font-size:13px}.workflow-demo .wf-flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.wf-flow span{background:#dae6d7;border:1px solid #a5baad;border-radius:5px;padding:10px;font-size:12px}.workflow-caption{font-size:12px;color:#c8d7c6}
 .tools-hero{padding:clamp(64px,9vw,130px) 0 68px;max-width:850px}.tools-hero h1{font-size:clamp(65px,11vw,145px)}.tools-hero>p:not(.public-kicker){font-size:19px;color:var(--lab-muted);max-width:45ch;margin-top:24px}
@@ -26,3 +26,10 @@
 @media(max-width:760px){.lab-experience .lab-nav nav a{padding-inline:4px;font-size:12px}.public-section-head{display:block}.public-section-head>p{margin-top:15px}.tool-section,.public-workflow{padding:38px 0 50px}.tool-controls{padding:16px}.workflow-display{min-height:310px}.workflow-demo{padding:17px}.tools-hero{padding:50px 0}.lab-experience .lab-nav nav{gap:1px}}
 @media(max-width:350px){.lab-experience .lab-nav nav a{font-size:11px;padding-inline:2px}}
 @media(prefers-reduced-motion:reduce){.workflow-display *{animation:none!important;transition:none!important}}
+
+.public-kicker { display: none; }
+.public-section-head h2 em, .tools-hero h1 em { font: inherit; }
+.workflow-steps button, .workflow-display, .workflow-window, .tool-workbench,
+.studio-steps button, .prototype-card, .prototype-card .proto-detail { border-radius: 2px; }
+.workflow-chrome i { display: none; }
+.workflow-chrome span, .workflow-caption, .workflow-steps small, .studio-steps button { font-size: 14px; letter-spacing: normal; }
