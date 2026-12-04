@@ -53,7 +53,8 @@ function sceneFor(kind){
  const particleMat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uBurst:{value:0},uTime:{value:0}},vertexShader:'attribute vec3 aSeed;uniform float uBurst;uniform float uTime;varying float vAlpha;void main(){vec3 p=position+aSeed*uBurst*8.;p.y-=uBurst*uBurst*3.;vAlpha=1.-uBurst;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=(2.+abs(aSeed.z)*2.)*(7./-mv.z);}',fragmentShader:'varying float vAlpha;void main(){if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(.84,.96,.46,vAlpha);}'});
  const dust=new T.Points(particleGeo,particleMat);dust.visible=false;stage.add(dust);
  const cursorRing=new T.Mesh(new T.TorusGeometry(.18,.012,5,36),lime);cursorRing.visible=ux;scene.add(cursorRing);
- let velocity=0,lastPointerX=0,kick=0;
+ let velocity=0,lastPointerX=0,kick=0,intro=motion.matches?0:1;
+ if(!motion.matches){G.to({v:1},{v:0,duration:1.15,ease:'power3.out',onUpdate:function(){intro=this.targets()[0].v;dirty=true;ensure();}});if(ux)G.fromTo(host.querySelector('.cinematic-copy h1'),{clipPath:'inset(0 0 100% 0)',y:24},{clipPath:'inset(0 0 0% 0)',y:0,duration:.8,ease:'power3.out'});}
  function pointer(e){const b=host.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*2-1;ty=(e.clientY-b.top)/b.height*2-1;velocity=clamp((e.clientX-lastPointerX)*.006,-.25,.25);lastPointerX=e.clientX;dirty=true;ensure();}
  function press(e){if(paused||motion.matches)return;if(e.target.closest('a,button,input,select'))return;kick=1;G.to({v:1},{v:0,duration:1.15,ease:'power3.out',onUpdate:function(){kick=this.targets()[0].v;dirty=true;ensure();}});}
  host.addEventListener('pointermove',pointer,{passive:true});host.addEventListener('pointerleave',()=>{tx=ty=0;dirty=true;ensure();});host.addEventListener('pointerdown',press);
@@ -62,11 +63,11 @@ function sceneFor(kind){
  function draw(dt){
   const mobile=host.clientWidth<760,a=1-Math.exp(-dt*6);progress=motion.matches?0:paused?progress:mix(progress,target,a);px=paused?0:mix(px,tx,a);py=paused?0:mix(py,ty,a);
   if(ux){
-   const assemble=smooth(.05,.34,progress),orbit=smooth(.32,.65,progress),burst=smooth(.72,.98,progress),scatter=1-assemble;
+   const assemble=smooth(.05,.34,progress),orbit=smooth(.32,.65,progress),burst=smooth(.72,.98,progress),scatter=1-assemble+intro*.4;
    stage.position.set(mix(mobile?0:6.5,0,orbit),mix(mobile?-4.5:-.3,0,orbit),mix(-2,-.8,orbit));
    stage.rotation.set(-.14+py*.06, mix(-.48,.16,orbit)+px*.07+velocity*.15,-.07*(1-orbit));
    for(let i=0;i<panels.length;i++){const o=panels[i],b=bases[i],n=(i-4);o.position.set(b.x+Math.sin(i*2.1)*scatter*1.1,b.y+Math.cos(i*1.9)*scatter*2,b.z+n*scatter*.8+Math.sin(time*.7+i)*.035);o.rotation.set(scatter*.22*n,scatter*.12*n,scatter*.08*n);o.scale.setScalar(mix(1,0,smooth(.71,.81,progress)));o.position.z+=kick*Math.cos(i)*.8;}
-   camera.position.set(mix(0,-1.9,orbit)+px*.12,mix(.8,.25,orbit),mix(mobile?20:13,8.2,orbit)-burst*2.5);camera.lookAt(mobile?0:1.25,0,-1);
+   camera.position.set(mix(0,-1.9,orbit)+px*.12,mix(.8,.25,orbit),mix(mobile?20:13,8.2,orbit)-burst*2.5+intro*2);camera.lookAt(mobile?0:1.25,0,-1);
    dust.visible=burst>0;particleMat.uniforms.uBurst.value=burst;particleMat.uniforms.uTime.value=time;
    cursorRing.position.set(px*(mobile?3:5),-py*3,2.5);cursorRing.scale.setScalar(1+kick*2);
    const copy=host.querySelector('.cinematic-copy');if(copy){copy.style.transform='translate3d(0,calc(-50% - '+(orbit*110)+'px),0)';}
