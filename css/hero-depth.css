@@ -33,3 +33,6 @@
 @media(prefers-reduced-motion:reduce){.lab-catalog #experience{height:110svh;min-height:740px}.lab-catalog .cinematic-copy{transform:none!important}}
 
 .world-hero #hero-title{z-index:5;color:#edf5f0;pointer-events:none}
+
+.world-hero .hero-meta{position:relative;z-index:5;color:#d3e3df}
+.world-hero .hero-note,.world-hero .gallery-caption{z-index:5;color:#d3e3df}
