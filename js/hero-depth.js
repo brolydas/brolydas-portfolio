@@ -8,10 +8,10 @@ function sceneFor(kind){
  const canvas=ux?host.querySelector('#lab-dust'):document.createElement('canvas');if(!canvas)return;
  if(!ux){canvas.className='portfolio-depth';canvas.setAttribute('aria-hidden','true');host.appendChild(canvas);}
  let renderer;try{renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:!ux,powerPreference:'high-performance'});}catch{return;}
- renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.25:1.6));renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.25:1.6));renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,100);camera.position.set(0,1.4,11);
  if(ux){scene.background=new T.Color('#182220');scene.fog=new T.Fog('#182220',15,38);}
- scene.add(new T.HemisphereLight(0xf5f9e8,0x1f3830,2.3));const key=new T.DirectionalLight(0xffffff,3.6);key.position.set(-5,9,6);scene.add(key);const rim=new T.DirectionalLight(0xe6f288,1.2);rim.position.set(6,2,-4);scene.add(rim);
+ scene.add(new T.HemisphereLight(0xf5f9e8,0x1f3830,.5));const key=new T.DirectionalLight(0xffffff,1.5);key.position.set(-5,9,6);scene.add(key);const rim=new T.DirectionalLight(0xe6f288,.45);rim.position.set(6,2,-4);scene.add(rim);
  const stage=new T.Group();scene.add(stage);let time=0,progress=0,target=0,px=0,py=0,tx=0,ty=0,frame=0,last=0,visible=true,paused=motion.matches,dirty=true,disposed=false;
  const mat=(color,metal=0,rough=.6)=>new T.MeshStandardMaterial({color,metalness:metal,roughness:rough});
  const bone=mat('#f2f5f3'),ink=mat('#172b22'),lime=mat('#d6f477',.05,.5),blue=mat('#7ba4b7',.25,.35),copper=mat('#d57342',.25,.45);
@@ -31,12 +31,12 @@ function sceneFor(kind){
    panels.push(panel);bases.push(panel.position.clone());
   }
   stage.position.set(2.5,0,-1.8);stage.rotation.set(-.12,-.45,-.08);
-  const railMat=mat('#537165',.5,.4);for(let i=0;i<5;i++)cube(15,.025,.025,railMat,stage,0,(i-2)*2.2,-.5);
+  
  }else{
   const waterGeo=new T.PlaneGeometry(34,28,100,80);
-  const waterMat=new T.ShaderMaterial({uniforms:{uTime:{value:0},uMode:{value:0}},vertexShader:'uniform float uTime;varying float vWave;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float a=sin(p.x*.7+uTime*.65)*.11+cos(p.y*.9-uTime*.5)*.07;p.z+=a;vWave=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',fragmentShader:'uniform float uMode;varying float vWave;varying vec2 vUv;void main(){vec3 base=mix(vec3(.08,.28,.32),vec3(.1,.17,.24),uMode);float line=smoothstep(.055,.07,vWave);vec3 c=base+line*vec3(.18,.25,.23);gl_FragColor=vec4(c,1.);}'});
+  const waterMat=new T.ShaderMaterial({uniforms:{uTime:{value:0},uMode:{value:0}},vertexShader:'uniform float uTime;varying float vWave;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float a=sin(p.x*.7+uTime*.65)*.11+cos(p.y*.9-uTime*.5)*.07;p.z+=a;vWave=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',fragmentShader:'uniform float uMode;uniform float uTime;varying float vWave;varying vec2 vUv;void main(){vec3 base=mix(vec3(.055,.2,.25),vec3(.07,.12,.18),uMode);float ripple=sin(vUv.x*190.+sin(vUv.y*80.)*1.4+uTime*.8);float line=smoothstep(.96,1.,ripple)*.08;vec3 c=base+line*vec3(.4,.6,.6)+vWave*.15;gl_FragColor=vec4(c,1.);}'});
   const water=new T.Mesh(waterGeo,waterMat);water.rotation.x=-Math.PI/2;water.position.y=-1.6;stage.add(water);
-  const ship=new T.Group();ship.position.set(1.9,-.9,1);stage.add(ship);
+  const ship=new T.Group();ship.scale.setScalar(.85);ship.position.set(1.9,-.9,1);stage.add(ship);
   const hullShape=new T.Shape();hullShape.moveTo(-1.5,.28);hullShape.lineTo(-1.1,-.24);hullShape.quadraticCurveTo(.2,-.5,1.65,.13);hullShape.lineTo(-1.5,.28);
   const hull=new T.Mesh(new T.ExtrudeGeometry(hullShape,{depth:.55,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:2,steps:1}),ink);hull.position.z=-.28;ship.add(hull);
   cube(.65,.3,.5,bone,ship,-.2,.4,0);cube(.035,3.9,.035,ink,ship,.05,2,0);
@@ -63,7 +63,7 @@ function sceneFor(kind){
   const mobile=host.clientWidth<760,a=1-Math.exp(-dt*6);progress=motion.matches?0:paused?progress:mix(progress,target,a);px=paused?0:mix(px,tx,a);py=paused?0:mix(py,ty,a);
   if(ux){
    const assemble=smooth(.05,.34,progress),orbit=smooth(.32,.65,progress),burst=smooth(.72,.98,progress),scatter=1-assemble;
-   stage.position.set(mix(mobile?0:6.5,0,orbit),mix(mobile?-3:-.3,0,orbit),mix(-2,-.8,orbit));
+   stage.position.set(mix(mobile?0:6.5,0,orbit),mix(mobile?-4.5:-.3,0,orbit),mix(-2,-.8,orbit));
    stage.rotation.set(-.14+py*.06, mix(-.48,.16,orbit)+px*.07+velocity*.15,-.07*(1-orbit));
    for(let i=0;i<panels.length;i++){const o=panels[i],b=bases[i],n=(i-4);o.position.set(b.x+Math.sin(i*2.1)*scatter*1.1,b.y+Math.cos(i*1.9)*scatter*2,b.z+n*scatter*.8+Math.sin(time*.7+i)*.035);o.rotation.set(scatter*.22*n,scatter*.12*n,scatter*.08*n);o.scale.setScalar(mix(1,0,smooth(.71,.81,progress)));o.position.z+=kick*Math.cos(i)*.8;}
    camera.position.set(mix(0,-1.9,orbit)+px*.12,mix(.8,.25,orbit),mix(mobile?20:13,8.2,orbit)-burst*2.5);camera.lookAt(mobile?0:1.25,0,-1);
