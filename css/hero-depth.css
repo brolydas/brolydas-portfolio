@@ -22,7 +22,7 @@
 @media(max-width:760px){
  .lab-catalog #experience{height:280svh}
  .lab-catalog .cinematic-sticky{min-height:740px}
- .lab-catalog .cinematic-copy{left:24px;right:24px;max-width:none;top:25%}
+ .lab-catalog .cinematic-copy{left:24px;right:24px;max-width:none;top:32%}
  .lab-catalog .cinematic-copy h1{font-size:clamp(72px,15vw,108px);max-width:10ch;margin-bottom:20px}
  .lab-catalog .cinematic-copy>p:not(.cinematic-kicker){font-size:16px;max-width:29ch}
  .lab-catalog .cinematic-bottom{left:24px;right:24px;bottom:24px;gap:16px;flex-wrap:wrap}

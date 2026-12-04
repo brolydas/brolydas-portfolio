@@ -63,10 +63,10 @@ function sceneFor(kind){
   const mobile=host.clientWidth<760,a=1-Math.exp(-dt*6);progress=motion.matches?0:paused?progress:mix(progress,target,a);px=paused?0:mix(px,tx,a);py=paused?0:mix(py,ty,a);
   if(ux){
    const assemble=smooth(.05,.34,progress),orbit=smooth(.32,.65,progress),burst=smooth(.72,.98,progress),scatter=1-assemble;
-   stage.position.set(mix(mobile?0:2.8,0,orbit),mix(-.3,0,orbit),mix(-2,-.8,orbit));
+   stage.position.set(mix(mobile?0:6.5,0,orbit),mix(mobile?-3:-.3,0,orbit),mix(-2,-.8,orbit));
    stage.rotation.set(-.14+py*.06, mix(-.48,.16,orbit)+px*.07+velocity*.15,-.07*(1-orbit));
-   for(let i=0;i<panels.length;i++){const o=panels[i],b=bases[i],n=(i-4);o.position.set(b.x+Math.sin(i*2.1)*scatter*3,b.y+Math.cos(i*1.9)*scatter*2,b.z+n*scatter*.8+Math.sin(time*.7+i)*.035);o.rotation.set(scatter*.22*n,scatter*.12*n,scatter*.08*n);o.scale.setScalar(mix(1,0,smooth(.71,.81,progress)));o.position.z+=kick*Math.cos(i)*.8;}
-   camera.position.set(mix(0,-1.9,orbit)+px*.12,mix(.8,.25,orbit),mix(mobile?18:13,8.2,orbit)-burst*2.5);camera.lookAt(mobile?0:1.25,0,-1);
+   for(let i=0;i<panels.length;i++){const o=panels[i],b=bases[i],n=(i-4);o.position.set(b.x+Math.sin(i*2.1)*scatter*1.1,b.y+Math.cos(i*1.9)*scatter*2,b.z+n*scatter*.8+Math.sin(time*.7+i)*.035);o.rotation.set(scatter*.22*n,scatter*.12*n,scatter*.08*n);o.scale.setScalar(mix(1,0,smooth(.71,.81,progress)));o.position.z+=kick*Math.cos(i)*.8;}
+   camera.position.set(mix(0,-1.9,orbit)+px*.12,mix(.8,.25,orbit),mix(mobile?20:13,8.2,orbit)-burst*2.5);camera.lookAt(mobile?0:1.25,0,-1);
    dust.visible=burst>0;particleMat.uniforms.uBurst.value=burst;particleMat.uniforms.uTime.value=time;
    cursorRing.position.set(px*(mobile?3:5),-py*3,2.5);cursorRing.scale.setScalar(1+kick*2);
    const copy=host.querySelector('.cinematic-copy');if(copy){copy.style.transform='translate3d(0,calc(-50% - '+(orbit*110)+'px),0)';}
