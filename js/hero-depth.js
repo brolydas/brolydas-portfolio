@@ -44,7 +44,14 @@ function sceneFor(kind){
   const sail=new T.Mesh(new T.ShapeGeometry(sailShape,24),new T.MeshStandardMaterial({color:'#dc623c',side:T.DoubleSide,roughness:.8}));ship.add(sail);
   const tech=new T.Group();stage.add(tech);tech.visible=false;tech.position.set(2,0,0);
   for(let i=0;i<7;i++){const o=new T.Mesh(new T.OctahedronGeometry(.3+i*.045,0),i%2?blue:bone);o.position.set(Math.sin(i*2)*1.45,Math.cos(i*2)*1.3,-i*.4);o.rotation.set(i*.2,i*.3,0);tech.add(o);}
-  stage.userData={waterMat,ship,tech,sail};stage.rotation.y=-.16;
+  const coast=new T.Group();stage.add(coast);coast.position.set(-4,-1.6,-6);
+  const landMat=mat('#214b43'),rockMat=mat('#284a50'),roofMat=mat('#b75a3d'),wallMat=mat('#adbcae');
+  for(let i=0;i<7;i++){const hill=new T.Mesh(new T.ConeGeometry(1.2+i%3*.3,1.3+(i%4)*.35,5,1),i%2?landMat:rockMat);hill.position.set((i-3)*1.2,.25-(i%2)*.3,Math.sin(i)*1.1);hill.rotation.y=i*.7;coast.add(hill);}
+  const village=new T.Group();coast.add(village);village.position.set(1,.65,1.2);
+  for(let i=0;i<6;i++){const house=new T.Group();house.position.set((i%3-1)*.9,0,Math.floor(i/3)*.8);village.add(house);cube(.55,.65,.5,wallMat,house,0,.2,0);const roof=new T.Mesh(new T.ConeGeometry(.46,.35,4,1),roofMat);roof.rotation.y=Math.PI/4;roof.position.y=.7;house.add(roof);cube(.12,.18,.025,ink,house,0,.25,.265);}
+  const quay=new T.Group();coast.add(quay);quay.position.set(2,.05,2);
+  for(let i=0;i<7;i++){cube(.75,.05,.16,copper,quay,0,0,i*.2);if(i%2===0){cube(.05,.65,.05,ink,quay,-.32,-.25,i*.2);cube(.05,.65,.05,ink,quay,.32,-.25,i*.2);}}
+  stage.userData={waterMat,ship,tech,sail,coast};stage.rotation.y=-.16;
  }
  const points=new Float32Array(particleCount*3),seeds=new Float32Array(particleCount*3);let seed=731;
  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
@@ -74,7 +81,7 @@ function sceneFor(kind){
    const bar=host.querySelector('.cinematic-progress i');if(bar)bar.style.transform='scaleX('+progress+')';
    host.dataset.scrollPhase=String(progress<.3?0:progress<.7?1:2);
   }else{
-   const d=stage.userData,intelligence=document.documentElement.dataset.mode==='intelligence';d.ship.visible=!intelligence;d.tech.visible=intelligence;d.waterMat.uniforms.uMode.value=intelligence?1:0;d.waterMat.uniforms.uTime.value=time;
+   const d=stage.userData,intelligence=document.documentElement.dataset.mode==='intelligence';d.ship.visible=!intelligence;d.tech.visible=intelligence;d.coast.visible=!intelligence;d.waterMat.uniforms.uMode.value=intelligence?1:0;d.waterMat.uniforms.uTime.value=time;
    d.ship.position.x=1.7-progress*2;d.ship.position.y=-.95+Math.sin(time*.7)*.05;d.ship.rotation.set(Math.sin(time*.5)*.025,progress*.9+px*.1,Math.sin(time*.55)*.035+kick*.06);d.sail.rotation.y=px*.06;
    d.tech.rotation.set(py*.16,time*.07+progress*2+px*.15,0);camera.position.set(mix(-.2,3,progress)+px*.2,mix(1.4,3.1,progress),mix(mobile?13:10,6.2,progress));camera.lookAt(1,.2,-.5);
   }
