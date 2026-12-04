@@ -55,6 +55,8 @@ jobs:
           fi
       - name: Install browser video encoder
         run: /tmp/lab-check/node_modules/.bin/playwright install ffmpeg
+      - name: Verify cinematic WebGL hero and native scroll
+        run: NODE_PATH=/tmp/lab-check/node_modules node tests/hero-depth.cjs
       - name: Verify supplied Crew Colour hero preview
         run: NODE_PATH=/tmp/lab-check/node_modules node tests/crew-colour.cjs
       - name: Verify Sakuga slider integration
