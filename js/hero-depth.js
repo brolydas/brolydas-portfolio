@@ -77,7 +77,7 @@ function sceneFor(kind){
    camera.position.set(mix(0,-1.9,orbit)+px*.12,mix(.8,.25,orbit),mix(mobile?20:13,8.2,orbit)-burst*2.5+intro*2);camera.lookAt(mobile?0:1.25,0,-1);
    dust.visible=burst>0;particleMat.uniforms.uBurst.value=burst;particleMat.uniforms.uTime.value=time;
    cursorRing.position.set(px*(mobile?3:5),-py*3,2.5);cursorRing.scale.setScalar(1+kick*2);
-   const copy=host.querySelector('.cinematic-copy');if(copy){copy.style.transform='translate3d(0,calc(-50% - '+(orbit*110)+'px),0)';}
+   const copy=host.querySelector('.cinematic-copy');if(copy){copy.style.transform='translate3d(0,'+(-orbit*110)+'px,0)';}
    const bar=host.querySelector('.cinematic-progress i');if(bar)bar.style.transform='scaleX('+progress+')';
    host.dataset.scrollPhase=String(progress<.3?0:progress<.7?1:2);
   }else{

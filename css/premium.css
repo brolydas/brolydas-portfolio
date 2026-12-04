@@ -57,7 +57,7 @@ h1,h2,h3{text-wrap:balance}
 html[data-lab-theme=light] .lab-cinematic{--dust-surface:#fff;--dust-text:#16191e;--dust-muted:#515b68;--dust-accent:#334d36}
 .cinematic-sticky{border:0;border-radius:0;background:var(--dust-surface)}
 .cinematic-copy{left:0;top:16%;transform:none;max-width:100%;width:100%;z-index:2}
-.cinematic-copy h1{font:700 clamp(76px,11.5vw,195px)/.86 var(--studio-font)!important;letter-spacing:-.08em;margin-bottom:40px}
+.cinematic-copy h1{font:700 clamp(76px,11.5vw,195px)/.86 var(--studio-font);letter-spacing:-.08em;margin-bottom:40px}
 .cinematic-copy>p{max-width:29ch!important;margin-left:0}
 .cinematic-copy .lab-actions{max-width:42%;align-items:start;flex-direction:column}
 .cinematic-stack{right:-3%;top:65%;width:55%;height:47%;z-index:3}
