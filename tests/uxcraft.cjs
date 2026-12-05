@@ -7,7 +7,7 @@ const {chromium}=require('playwright');
  try{
  browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const context=await browser.newContext({viewport:{width:1440,height:1000}});
- const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('UC_PAGE_ERROR:'+e.stack);});
  await page.goto('http://127.0.0.1:4387/uxcraft');await page.locator('.ref-card').first().waitFor();
  await page.waitForFunction(()=>document.querySelector('.uc-hero-art').dataset.webgl==='ready');
  assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.uc-example').count(),12);
@@ -39,7 +39,7 @@ const {chromium}=require('playwright');
  assert.equal(offscreen,0,'Offscreen scenes pause');console.log('UC_PERFORMANCE:'+JSON.stringify({offscreenRunningCount:offscreen,heroRafActive:false}));
  await page.evaluate(()=>scrollTo(0,0));await page.waitForFunction(()=>document.querySelector('#uc-hero-canvas').dataset.animationActive==='true');
  await page.locator('.lab-theme-toggle').click();await page.waitForFunction(()=>document.documentElement.dataset.labTheme==='light');await page.waitForTimeout(150);await page.screenshot({path:path.join(out,'light-mode.png')});console.log('UC_LIGHT_VIEW:'+(await page.screenshot({type:'jpeg',quality:68})).toString('base64'));await page.locator('.lab-theme-toggle').click();await page.waitForFunction(()=>document.documentElement.dataset.labTheme==='dark');
- await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelector('.uc-pause').textContent==='Reduced motion');assert.equal(await page.locator('.uc-pause').textContent(),'Reduced motion');assert.equal(await page.locator('#uc-hero-canvas').isVisible(),false);
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelector('.uc-pause').textContent==='Reduced motion').catch(async e=>{console.log('UC_MEDIA_DIAGNOSTIC:'+JSON.stringify(await page.evaluate(()=>({matches:matchMedia('(prefers-reduced-motion: reduce)').matches,text:document.querySelector('.uc-pause').textContent,paused:document.body.dataset.ucPaused,active:document.querySelector('#uc-hero-canvas').dataset.animationActive,hidden:document.hidden}))),errors);throw e;});assert.equal(await page.locator('.uc-pause').textContent(),'Reduced motion');assert.equal(await page.locator('#uc-hero-canvas').isVisible(),false);
  const animated=await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length);assert.equal(animated,0,'Reduced motion stops all automatic animation');
  await page.keyboard.press('Tab');const focus=await page.evaluate(()=>({style:getComputedStyle(document.activeElement).outlineStyle,width:getComputedStyle(document.activeElement).outlineWidth}));assert.notEqual(focus.style,'none','Keyboard focus is visible');
  assert.deepEqual(errors,[],'No uncaught page errors');await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(out,'reduced-motion.png')});

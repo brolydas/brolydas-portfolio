@@ -7,7 +7,7 @@ const seconds=name=>parseFloat(styles.getPropertyValue(name));
 const timing={enter:seconds('--uc-enter'),stagger:seconds('--uc-stagger'),cycle:seconds('--uc-cycle'),ease:[.16,1,.3,1]};
 const pause=$('.uc-pause'),menu=$('.uc-menu-toggle'),nav=$('#uc-navigation'),hero=$('.uc-hero'),canvas=$('#uc-hero-canvas');
 let paused=false,destroyed=false,focused=true;
-const lifecycle=new AbortController(),signal=lifecycle.signal;
+
 const visible=new Set();
 function syncPreviews(){for(const scene of document.querySelectorAll('[data-uc-scene]'))scene.dataset.running=String(!paused&&!reduce.matches&&!document.hidden&&focused&&visible.has(scene));}
 const previews=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);}syncPreviews();},{threshold:0.08});
@@ -98,11 +98,15 @@ hero?.addEventListener('pointermove',e=>{
  pointer={x:((e.clientX-r.left)/r.width-.5)*worldHeight*(r.width/r.height)/1.2,y:(.5-(e.clientY-r.top)/r.height)*worldHeight/1.2};schedule();
 },{passive:true});
 hero?.addEventListener('pointerleave',()=>{pointer={x:99,y:99};});
-addEventListener('scroll',scroll,{passive:true,signal});
-addEventListener('blur',()=>{focused=false;stop();syncPreviews();},{signal});
-addEventListener('focus',()=>{focused=true;schedule();syncPreviews();},{signal});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else schedule();syncPreviews();},{signal});
-reduce.addEventListener('change',()=>{if(!reduce.matches&&!renderer)createScene();updatePause();},{signal});
+function blurred(){focused=false;stop();syncPreviews();}
+function focusedAgain(){focused=true;schedule();syncPreviews();}
+function visibilityChanged(){if(document.hidden)stop();else schedule();syncPreviews();}
+function reducedChanged(){if(!reduce.matches&&!renderer)createScene();updatePause();}
+addEventListener('scroll',scroll,{passive:true});
+addEventListener('blur',blurred);
+addEventListener('focus',focusedAgain);
+document.addEventListener('visibilitychange',visibilityChanged);
+reduce.addEventListener('change',reducedChanged);
 createScene();updatePause();
-addEventListener('pagehide',e=>{if(e.persisted)return;destroyed=true;stop();lifecycle.abort();previews.disconnect();heroObserver?.disconnect();resizeObserver?.disconnect();themeObserver?.disconnect();geometry?.dispose();tileMat?.dispose();copperMat?.dispose();renderer?.dispose();});
+addEventListener('pagehide',e=>{if(e.persisted)return;destroyed=true;stop();removeEventListener('scroll',scroll);removeEventListener('blur',blurred);removeEventListener('focus',focusedAgain);document.removeEventListener('visibilitychange',visibilityChanged);reduce.removeEventListener('change',reducedChanged);previews.disconnect();heroObserver?.disconnect();resizeObserver?.disconnect();themeObserver?.disconnect();geometry?.dispose();tileMat?.dispose();copperMat?.dispose();renderer?.dispose();});
 })();
