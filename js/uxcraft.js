@@ -1,12 +1,12 @@
 /* Original UXCraft scenes. Local Motion and Three.js runtimes; no added dependencies. */
 (()=>{'use strict';
 const $=s=>document.querySelector(s),root=document.documentElement,body=document.body;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:600px)');
+const reduce=matchMedia('(prefers-reduced-motion)'),mobile=matchMedia('(max-width:600px)');
 const styles=getComputedStyle(root);
 const seconds=name=>parseFloat(styles.getPropertyValue(name));
 const timing={enter:seconds('--uc-enter'),stagger:seconds('--uc-stagger'),cycle:seconds('--uc-cycle'),ease:[.16,1,.3,1]};
 const pause=$('.uc-pause'),menu=$('.uc-menu-toggle'),nav=$('#uc-navigation'),hero=$('.uc-hero'),canvas=$('#uc-hero-canvas');
-let paused=false,destroyed=false,focused=true;
+let paused=false,destroyed=false,focused=true,lastReduced=reduce.matches;
 
 const visible=new Set();
 function syncPreviews(){for(const scene of document.querySelectorAll('[data-uc-scene]'))scene.dataset.running=String(!paused&&!reduce.matches&&!document.hidden&&focused&&visible.has(scene));}
@@ -16,7 +16,7 @@ function menuClose(restore=false){nav?.removeAttribute('data-open');menu?.setAtt
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.dataset.open=String(open);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){e.preventDefault();menuClose(true);}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.lab-nav'))menuClose();});
-nav?.addEventListener('click',e=>{if(e.target.closest('a'))menuClose();});
+addEventListener('hashchange',()=>menuClose());
 mobile.addEventListener('change',()=>menuClose());
 const filters=[...document.querySelectorAll('[data-uc-filter]')],cards=[...document.querySelectorAll('.uc-example')];
 for(const button of filters)button.addEventListener('click',()=>{
@@ -52,7 +52,7 @@ function render(){
 }
 function runnable(){return renderer&&!destroyed&&heroVisible&&!document.hidden&&!reduce.matches&&!paused&&focused;}
 function tick(now){
- frame=0;if(!runnable()){canvas.dataset.animationActive='false';return;}
+ frame=0;if(lastReduced!==reduce.matches)reducedChanged();if(!runnable()){canvas.dataset.animationActive='false';return;}
  const dt=last?Math.min(.05,(now-last)/1000):0;last=now;clock+=dt;render();frame=requestAnimationFrame(tick);
 }
 function schedule(){if(runnable()&&!frame){last=0;canvas.dataset.animationActive='true';frame=requestAnimationFrame(tick);}}
@@ -101,12 +101,13 @@ hero?.addEventListener('pointerleave',()=>{pointer={x:99,y:99};});
 function blurred(){focused=false;stop();syncPreviews();}
 function focusedAgain(){focused=true;schedule();syncPreviews();}
 function visibilityChanged(){if(document.hidden)stop();else schedule();syncPreviews();}
-function reducedChanged(){if(!reduce.matches&&!renderer)createScene();updatePause();}
+function reducedChanged(){lastReduced=reduce.matches;if(!reduce.matches&&!renderer)createScene();updatePause();}
 addEventListener('scroll',scroll,{passive:true});
 addEventListener('blur',blurred);
 addEventListener('focus',focusedAgain);
 document.addEventListener('visibilitychange',visibilityChanged);
 reduce.addEventListener('change',reducedChanged);
+reduce.addListener(reducedChanged);
 createScene();updatePause();
-addEventListener('pagehide',e=>{if(e.persisted)return;destroyed=true;stop();removeEventListener('scroll',scroll);removeEventListener('blur',blurred);removeEventListener('focus',focusedAgain);document.removeEventListener('visibilitychange',visibilityChanged);reduce.removeEventListener('change',reducedChanged);previews.disconnect();heroObserver?.disconnect();resizeObserver?.disconnect();themeObserver?.disconnect();geometry?.dispose();tileMat?.dispose();copperMat?.dispose();renderer?.dispose();});
+addEventListener('pagehide',e=>{if(e.persisted)return;destroyed=true;stop();removeEventListener('scroll',scroll);removeEventListener('blur',blurred);removeEventListener('focus',focusedAgain);document.removeEventListener('visibilitychange',visibilityChanged);reduce.removeEventListener('change',reducedChanged);reduce.removeListener(reducedChanged);previews.disconnect();heroObserver?.disconnect();resizeObserver?.disconnect();themeObserver?.disconnect();geometry?.dispose();tileMat?.dispose();copperMat?.dispose();renderer?.dispose();});
 })();
