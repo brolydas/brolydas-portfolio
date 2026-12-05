@@ -15,7 +15,7 @@ assert.equal(await read('pepper-club.html'),await read('Pepper Club - Hot sauce,
 const manifest=JSON.parse(await read('lab-data/manifest.json'));for(const [category,count]of Object.entries(manifest.counts)){assert.equal(JSON.parse(await read('lab-data/'+category+'.json')).length,count);}
 for(const file of ['js/projects.js']){const src=await read(file);assert.match(src,/url:'\/ui-ux-lab\.html', linkLabel:'Open the lab'/,file+' portfolio lab CTA opens homepage');assert.ok(!src.includes("url:'/scroll-lab-play.html', linkLabel:'Open the lab'"),file+' no old CTA');}
 for(const file of ['js/projects.js']){const src=await read(file);assert.ok(src.includes("id:'scroll', title:'UXCraft'"));assert.ok(src.includes("id:'zoo', title:'UXCraft Templates'"));assert.ok(!/title:'Scroll (?:Physics )?Lab'/.test(src));}
-record('Portfolio Open the lab links target the cinematic homepage');
+record('Portfolio Open the lab links target the UXCraft homepage');
 for(const name of ['ui-ux-lab.html','ui-zoo.html','scroll-lab.html','scroll-lab-play.html','motion-lab.html','lab-tools.html','lab-resources.html','ui-ux-experiments.html']){const html=await read(name);assert.match(html,/aria-label="UXCraft home"/,name+' UXCraft branding');assert.ok(!html.includes('UI/UX Lab'),name+' no old brand');}
 assert.ok(JSON.parse(await read('vercel.json')).rewrites.some(r=>r.source==='/uxcraft'&&r.destination==='/ui-ux-lab.html'));
 record('UXCraft brand, preserved aliases and new canonical entry alias');
@@ -56,18 +56,12 @@ await open('ui-ux-lab.html');await page.locator('[data-menu-trigger="playground"
 await page.locator('#lab-playground-menu a[href="/motion-lab"]').hover();
 await page.waitForFunction(()=>!!document.querySelector('link[rel="prefetch"][href="/motion-lab"]'));
 await page.keyboard.press('Escape');record('Playground intent prefetch hints');
-await open('ui-ux-lab.html');await page.locator('#lab-dust').waitFor();assert.ok(await page.locator('#lab-dust').evaluate(e=>e.width>0&&e.height>0));
-console.log('VISUAL_UXCRAFT:'+(await page.screenshot({type:'jpeg',quality:40})).toString('base64'));
-await page.locator('.cinematic-pause').click();assert.equal(await page.locator('.cinematic-pause').getAttribute('aria-pressed'),'true');
-await page.locator('.cinematic-pause').click();assert.equal(await page.locator('.cinematic-pause').getAttribute('aria-pressed'),'false');
-await page.evaluate(()=>scrollTo(0,document.querySelector('.lab-cinematic').offsetTop+innerHeight));await page.waitForFunction(()=>Number(document.querySelector('[data-cinematic]').dataset.scrollPhase)>0);
-await page.evaluate(()=>{const el=document.querySelector('.lab-cinematic'),stage=el.querySelector('.cinematic-sticky');scrollTo(0,el.offsetTop+el.offsetHeight-stage.offsetHeight-94);});
-await page.waitForFunction(()=>[...document.querySelectorAll('.cinematic-card')].every(e=>+getComputedStyle(e).opacity>.999));
-await page.waitForFunction(()=>+document.querySelector('.cinematic-card').style.getPropertyValue('--fan')>.98);
-const cardBounds=await page.locator('.cinematic-card').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right}}).sort((a,b)=>a.left-b.left));
-assert.ok(cardBounds[0].right<=cardBounds[1].left+8&&cardBounds[1].right<=cardBounds[2].left+8,'Final cards have minimal overlap: '+JSON.stringify(cardBounds));
-await page.screenshot({path:path.join(output,'cinematic-solid-cards.png')});
-await page.locator('.gateway-card[href="/motion-lab"]').click();await page.waitForURL(u=>u.pathname.endsWith('/motion-lab'));record('Particle homepage, pause, scroll chapters and gateway navigation');
+await open('ui-ux-lab.html');await page.locator('.uc-gallery .uc-example').first().waitFor();
+await page.locator('.uc-pause').click();assert.equal(await page.locator('.uc-pause').getAttribute('aria-pressed'),'true');
+await page.locator('.uc-pause').click();assert.equal(await page.locator('.uc-pause').getAttribute('aria-pressed'),'false');
+await page.locator('[data-uc-filter="3D"]').click();assert.equal(await page.locator('.uc-example:visible').count(),2);
+await page.locator('[data-uc-filter="All"]').click();assert.equal(await page.locator('.uc-example:visible').count(),12);
+record('UXCraft visual gallery, pause and category filtering');
 record('Shared Playground and Resources menus, all 17 resource links, keyboard dismissal and mobile layout');
 await open('lab-tools.html');
 assert.equal(await page.locator('header .lab-portfolio').count(),0);

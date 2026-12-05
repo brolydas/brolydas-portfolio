@@ -18,7 +18,7 @@ let themeAnimation;
 themeButton?.addEventListener('click',()=>{
  const next=theme==='dark'?'light':'dark';
  applyTheme(next);
- if(window.Motion?.animate&&!reduce.matches){
+ if(window.Motion?.animate&&!reduce.matches&&!body.classList.contains('uc-home')){
   themeAnimation?.cancel?.();
   const metal=themeButton.querySelector('.theme-metal');
   // Animate the sheen, not the position (the CSS capsule owns translation).
