@@ -6,7 +6,7 @@ const {chromium}=require('playwright');
  await new Promise(r=>server.listen(4387,'127.0.0.1',r));let browser;
  try{
  browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- const context=await browser.newContext({viewport:{width:1440,height:1000},recordVideo:{dir:path.join(out,'video'),size:{width:1440,height:1000}}});
+ const context=await browser.newContext({viewport:{width:1440,height:1000}});
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:4387/uxcraft');await page.locator('.ref-card').first().waitFor();
  await page.waitForFunction(()=>document.querySelector('.uc-hero-art').dataset.webgl==='ready');
@@ -33,10 +33,16 @@ const {chromium}=require('playwright');
  await page.locator('[data-uc-key="fold"] a').hover();await page.waitForTimeout(350);
  await page.screenshot({path:path.join(out,'gallery-hover.png')});
  await page.locator('#library').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'library.png')});
- await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.locator('.uc-pause').textContent(),'Reduced motion');assert.equal(await page.locator('#uc-hero-canvas').isVisible(),false);
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelector('.uc-pause').textContent==='Reduced motion');assert.equal(await page.locator('.uc-pause').textContent(),'Reduced motion');assert.equal(await page.locator('#uc-hero-canvas').isVisible(),false);
  const animated=await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length);assert.equal(animated,0,'Reduced motion stops all automatic animation');
  assert.deepEqual(errors,[],'No uncaught page errors');await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(out,'reduced-motion.png')});
- const video=page.video();await context.close();console.log('UC_VIDEO:'+(await fs.readFile(await video.path())).toString('base64'));
+ await context.close();
+ const recording=await browser.newContext({viewport:{width:1440,height:900},recordVideo:{dir:path.join(out,'video'),size:{width:960,height:600}}});
+ const demo=await recording.newPage();await demo.goto('http://127.0.0.1:4387/uxcraft');await demo.waitForFunction(()=>document.querySelector('.uc-hero-art').dataset.webgl==='ready');
+ await demo.mouse.move(240,220);await demo.waitForTimeout(1100);await demo.mouse.move(1100,300);await demo.waitForTimeout(900);
+ await demo.mouse.wheel(0,420);await demo.waitForTimeout(1000);await demo.locator('[data-uc-key="fold"] a').hover();await demo.waitForTimeout(1000);
+ await demo.locator('[data-uc-filter="Motion"]').click();await demo.waitForTimeout(900);await demo.locator('[data-uc-filter="All"]').click();await demo.waitForTimeout(600);
+ const video=demo.video();await recording.close();console.log('UC_VIDEO:'+(await fs.readFile(await video.path())).toString('base64'));
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const staticPage=await nojs.newPage();await staticPage.goto('http://127.0.0.1:4387/uxcraft');assert.ok(await staticPage.locator('h1').isVisible());assert.equal(await staticPage.locator('.uc-example-link').count(),12);await nojs.close();
  await fs.writeFile(path.join(out,'report.json'),JSON.stringify({passed:true,widths:[1440,768,390,360,320],webgl:true,scroll:true,hover:true,pause:true,reducedMotion:true,noJsNavigation:true,noPageErrors:true},null,2));console.log('PASS UXCraft reference-led responsive, motion, navigation and accessibility checks');
  }finally{await browser?.close();server.close();}

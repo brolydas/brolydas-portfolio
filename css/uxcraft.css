@@ -70,7 +70,7 @@
 .uc-fan i{position:absolute;left:46%;top:0;width:17%;height:80%;transform-origin:50% 94%;transform:rotate(calc(var(--i)*20deg)) rotateY(35deg);background:var(--uc-copper);border:1px solid var(--uc-copper-dark);box-shadow:var(--uc-art-shadow)}
 .uc-kinetic{background:var(--uc-red)}
 .uc-type-reel{position:absolute;top:20%;left:7%;width:86%;animation:uc-reel var(--uc-cycle) var(--uc-ease) infinite}
-.uc-type-reel b{display:block;font:700 25cqw/.87 var(--studio-font);letter-spacing:-.07em;padding-bottom:30%}
+.uc-type-reel b{display:block;font:700 20cqw/.87 var(--studio-font);letter-spacing:-.07em;padding-bottom:30%}
 .uc-archive{background:var(--uc-grey);color:var(--uc-art-ink)}
 .uc-screen-stack{position:absolute;left:18%;top:28%;width:66%;height:56%;transform-style:preserve-3d;animation:uc-archive var(--uc-cycle) ease-in-out infinite}
 .uc-screen-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:1px solid var(--uc-art-ink);box-shadow:var(--uc-art-shadow)}
@@ -125,7 +125,7 @@
 .uc-home .lab-heading h2{font-size:clamp(32px,3vw,44px)}
 .uc-home .lab-heading p{font-size:var(--uc-text-sm)}
 .uc-home .catalog-layout{display:flex;flex-direction:column;gap:var(--uc-space-6)}
-.uc-home .catalog-nav{position:static;flex-direction:row;width:100%;gap:var(--uc-space-1);overflow:auto;padding-bottom:var(--uc-space-2)}
+.uc-home .catalog-nav{display:flex;position:static;flex-direction:row;width:100%;gap:var(--uc-space-1);overflow:auto;padding-bottom:var(--uc-space-2)}
 .uc-home .catalog-nav button{flex-shrink:0;border:0!important;border-radius:var(--uc-control-radius);min-height:44px;font-size:var(--uc-text-sm);white-space:nowrap;padding:var(--uc-space-2) var(--uc-space-3)}
 .uc-home .mobile-category{display:none}
 .uc-home .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--uc-space-6) var(--uc-gap)}
@@ -202,3 +202,6 @@
 html[data-lab-theme=light] .uc-home .theme-dark{color:var(--lab-muted)}
 html[data-lab-theme=light] .uc-home .theme-light{color:var(--lab-ink)}
 .uc-home[data-uc-paused=true] *{animation-play-state:paused!important}
+
+.uc-screen-stack img{filter:grayscale(1)}
+@media(max-width:600px){.uc-example-link>p,.uc-home .ref-meta p{font-size:var(--uc-text-sm)}}

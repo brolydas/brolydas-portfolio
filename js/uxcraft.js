@@ -75,8 +75,8 @@ function createScene(){
   scene=new T.Scene();camera=new T.PerspectiveCamera(45,1,.1,60);camera.position.set(0,0,12.5);
   const light=new T.DirectionalLight(0xffffff,1.1);light.position.set(-6,8,12);scene.add(light,new T.AmbientLight(0xffffff,.65));
   group=new T.Group();scene.add(group);geometry=new T.BoxGeometry(1.16,1.16,.07);
-  tileMat=new T.MeshStandardMaterial({color:color('--uc-tile'),roughness:.85,metalness:.15});
-  copperMat=new T.MeshStandardMaterial({color:color('--uc-copper'),roughness:.55,metalness:.2});
+  tileMat=new T.MeshStandardMaterial({color:new T.Color(color('--uc-tile')).convertSRGBToLinear(),roughness:.85,metalness:.15});
+  copperMat=new T.MeshStandardMaterial({color:new T.Color(color('--uc-copper')).convertSRGBToLinear(),roughness:.55,metalness:.2});
   for(let y=-5;y<=5;y++)for(let x=-12;x<=12;x++){
    const mesh=new T.Mesh(geometry,[tileMat,tileMat,tileMat,tileMat,tileMat,copperMat]);
    mesh.position.set(x*1.2,y*1.2,0);mesh.userData={x,y};group.add(mesh);tiles.push(mesh);
