@@ -16,6 +16,7 @@ const {chromium}=require('playwright');
   const result=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,heroFont:getComputedStyle(document.querySelector('h1')).fontSize,columns:getComputedStyle(document.querySelector('.uc-gallery')).columnCount}));
   assert.ok(result.overflow<=1,'No overflow '+width+': '+JSON.stringify(result));assert.equal(+result.columns,width>1100?4:width>800?3:2);
   await page.screenshot({path:path.join(out,'uxcraft-'+width+'.png'),fullPage:true});
+  if(width===1440)console.log('UC_DESKTOP_VIEW:'+(await page.screenshot({type:'jpeg',quality:76})).toString('base64'));
   if([1440,768,390].includes(width))console.log('UC_IMPL_'+width+':'+(await page.screenshot({type:'jpeg',quality:60,fullPage:true})).toString('base64'));
   await page.locator('.uc-hero').screenshot({path:path.join(out,'hero-'+width+'.png')});
   if(width<600){await page.locator('.uc-menu-toggle').click();assert.equal(await page.locator('.uc-menu-toggle').getAttribute('aria-expanded'),'true');await page.locator('[data-menu-trigger="resources"]').click();assert.equal(await page.locator('#lab-resources-menu .mega-link').count(),17);assert.ok(await page.locator('#lab-resources-menu').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('.uc-menu-toggle').getAttribute('aria-expanded'),'false');}
@@ -39,6 +40,7 @@ const {chromium}=require('playwright');
  await page.evaluate(()=>scrollTo(0,0));await page.waitForFunction(()=>document.querySelector('#uc-hero-canvas').dataset.animationActive==='true');
  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelector('.uc-pause').textContent==='Reduced motion');assert.equal(await page.locator('.uc-pause').textContent(),'Reduced motion');assert.equal(await page.locator('#uc-hero-canvas').isVisible(),false);
  const animated=await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length);assert.equal(animated,0,'Reduced motion stops all automatic animation');
+ await page.keyboard.press('Tab');const focus=await page.evaluate(()=>({style:getComputedStyle(document.activeElement).outlineStyle,width:getComputedStyle(document.activeElement).outlineWidth}));assert.notEqual(focus.style,'none','Keyboard focus is visible');
  assert.deepEqual(errors,[],'No uncaught page errors');await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(out,'reduced-motion.png')});
  await context.close();
  const recording=await browser.newContext({viewport:{width:1440,height:900},recordVideo:{dir:path.join(out,'video'),size:{width:960,height:600}}});

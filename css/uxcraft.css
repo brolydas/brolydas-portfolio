@@ -207,3 +207,5 @@ html[data-lab-theme=light] .uc-home .theme-light{color:var(--lab-ink)}
 @media(max-width:600px){.uc-example-link>p,.uc-home .ref-meta p{font-size:var(--uc-text-sm)}}
 
 @media(max-width:359px){.uc-hero-actions{flex-direction:column}.uc-hero-actions .lab-button{width:100%}}
+
+.uc-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
