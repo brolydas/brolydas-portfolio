@@ -29,7 +29,7 @@ const titleSpans=[...document.querySelectorAll('#uc-title>span')];
 if(window.Motion?.animate&&!reduce.matches){
  Motion.animate(titleSpans,{opacity:[0,1],y:[28,0]},{duration:timing.enter,delay:Motion.stagger(timing.stagger),ease:timing.ease});
 }
-let renderer,scene,camera,group,geometry,tileMat,copperMat,resizeObserver,heroObserver,frame=0,clock=0,last=0,heroVisible=true;
+let renderer,scene,camera,group,geometry,tileMat,copperMat,resizeObserver,heroObserver,themeObserver,frame=0,clock=0,last=0,heroVisible=true;
 let pointer={x:99,y:99},scrollPhase=0,tiles=[];
 function color(name){return getComputedStyle(root).getPropertyValue(name).trim();}
 function size(){
@@ -76,13 +76,15 @@ function createScene(){
   scene=new T.Scene();camera=new T.PerspectiveCamera(45,1,.1,60);camera.position.set(0,0,12.5);
   const light=new T.DirectionalLight(0xffffff,1.1);light.position.set(-6,8,12);scene.add(light,new T.AmbientLight(0xffffff,.65));
   group=new T.Group();scene.add(group);geometry=new T.BoxGeometry(1.16,1.16,.07);
-  tileMat=new T.MeshStandardMaterial({color:new T.Color(color('--uc-tile')).convertSRGBToLinear(),roughness:.85,metalness:.15});
+  tileMat=new T.MeshStandardMaterial({color:new T.Color(color(root.dataset.labTheme==='light'?'--lab-panel':'--uc-tile')).convertSRGBToLinear(),roughness:.85,metalness:.15});
   copperMat=new T.MeshStandardMaterial({color:new T.Color(color('--uc-copper')).convertSRGBToLinear(),roughness:.55,metalness:.2});
   for(let y=-5;y<=5;y++)for(let x=-12;x<=12;x++){
    const mesh=new T.Mesh(geometry,[tileMat,tileMat,tileMat,tileMat,tileMat,copperMat]);
    mesh.position.set(x*1.2,y*1.2,0);mesh.userData={x,y};group.add(mesh);tiles.push(mesh);
   }
   canvas.parentElement.dataset.webgl='ready';
+  themeObserver=new MutationObserver(()=>{tileMat.color.set(color(root.dataset.labTheme==='light'?'--lab-panel':'--uc-tile')).convertSRGBToLinear();if(heroVisible)render();});
+  themeObserver.observe(root,{attributes:true,attributeFilter:['data-lab-theme']});
   resizeObserver=new ResizeObserver(size);resizeObserver.observe(hero);
   heroObserver=new IntersectionObserver(entries=>{heroVisible=entries.some(e=>e.isIntersecting);if(heroVisible)schedule();else stop();});heroObserver.observe(hero);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();canvas.parentElement.dataset.webgl='unavailable';});
@@ -102,5 +104,5 @@ addEventListener('focus',()=>{focused=true;schedule();syncPreviews();},{signal})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else schedule();syncPreviews();},{signal});
 reduce.addEventListener('change',()=>{if(!reduce.matches&&!renderer)createScene();updatePause();},{signal});
 createScene();updatePause();
-addEventListener('pagehide',e=>{if(e.persisted)return;destroyed=true;stop();lifecycle.abort();previews.disconnect();heroObserver?.disconnect();resizeObserver?.disconnect();geometry?.dispose();tileMat?.dispose();copperMat?.dispose();renderer?.dispose();});
+addEventListener('pagehide',e=>{if(e.persisted)return;destroyed=true;stop();lifecycle.abort();previews.disconnect();heroObserver?.disconnect();resizeObserver?.disconnect();themeObserver?.disconnect();geometry?.dispose();tileMat?.dispose();copperMat?.dispose();renderer?.dispose();});
 })();
