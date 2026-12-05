@@ -35,7 +35,7 @@
 .uc-grid-fallback{position:absolute;inset:0;background-image:linear-gradient(var(--lab-line) 1px,transparent 1px),linear-gradient(90deg,var(--lab-line) 1px,transparent 1px);background-size:68px 68px;opacity:.2;transform:perspective(900px) rotateX(16deg) scale(1.1)}
 #uc-hero-canvas{width:100%;height:100%;display:block;opacity:.8}
 .uc-hero-art[data-webgl=ready] .uc-grid-fallback{opacity:0}
-.uc-home .uc-hero h1{font:700 clamp(var(--uc-title-mobile),5vw,var(--uc-title))/var(--uc-title-leading) var(--studio-font);letter-spacing:var(--uc-title-tracking);color:var(--lab-ink);text-transform:uppercase;max-width:none}
+.uc-home .uc-hero h1{font:700 var(--uc-title)/var(--uc-title-leading) var(--studio-font);letter-spacing:var(--uc-title-tracking);color:var(--lab-ink);text-transform:uppercase;max-width:none}
 .uc-hero h1 span{display:block}
 .uc-hero-copy{position:relative;max-width:900px;margin:0 auto}
 .uc-hero-copy>p{font-size:var(--uc-text);line-height:1.5;color:var(--lab-muted);margin:var(--uc-space-4) auto 0;max-width:42ch}
@@ -212,3 +212,5 @@ html[data-lab-theme=light] .uc-home .theme-light{color:var(--lab-ink)}
 
 .uc-home.lab-catalog .lab-theme-toggle{background:var(--lab-panel);box-shadow:none}
 .uc-home.lab-catalog .theme-metal{background:var(--lab-hover);box-shadow:none;border-color:var(--lab-line)}
+
+.uc-home .theme-metal{transition:transform var(--uc-hover) var(--uc-ease)}
