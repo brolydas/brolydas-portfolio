@@ -71,3 +71,7 @@ No replacement placeholder photography is required. The small illustrative trave
 ## Verification
 
 Reference study: Actions run 47478723771 succeeded. Implementation browser checks capture each hero, full home page, hover gallery and library at matching widths, and check mobile menu, filters, native destinations, WebGL updates, scroll linkage, pause, reduced motion, no-JS links, no overflow at 320/360/390/768/1440, and uncaught errors. The existing full design-labs suite continues to cover catalog saving/copy, source exports and the other tools.
+
+## Additional guide review
+
+Matched the newly supplied skill-folder names against public MengTo/Skills source guides for background WebGL, authored websites, animation performance and design quality. Used the background contrast and motion/cleanup checks. Retained the project's Motion runtime and native scrolling as the user requested, rather than introducing GSAP or a smooth-scroll dependency solely to satisfy a generic recipe. The image-first grid guide explicitly describes an immersive photo stage rather than a gallery, so it was not imposed on this page. Local installed revisions could not be read in this session; the public guidance was reviewed instead.

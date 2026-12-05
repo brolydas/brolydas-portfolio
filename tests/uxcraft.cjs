@@ -32,7 +32,11 @@ const {chromium}=require('playwright');
  for(const href of await page.locator('.uc-example-link').evaluateAll(es=>es.map(e=>e.getAttribute('href')))){const response=await page.request.get('http://127.0.0.1:4387'+href);assert.equal(response.status(),200,href+' resolves');}
  await page.locator('[data-uc-key="fold"] a').hover();await page.waitForTimeout(350);
  await page.screenshot({path:path.join(out,'gallery-hover.png')});
- await page.locator('#library').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'library.png')});
+ await page.locator('#library').scrollIntoViewIfNeeded();await page.waitForTimeout(250);await page.screenshot({path:path.join(out,'library.png')});
+ await page.waitForFunction(()=>document.querySelector('#uc-hero-canvas').dataset.animationActive==='false');
+ const offscreen=await page.evaluate(()=>[...document.querySelectorAll('[data-uc-scene]')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom<0||r.top>innerHeight}).filter(e=>e.dataset.running==='true').length);
+ assert.equal(offscreen,0,'Offscreen scenes pause');console.log('UC_PERFORMANCE:'+JSON.stringify({offscreenRunningCount:offscreen,heroRafActive:false}));
+ await page.evaluate(()=>scrollTo(0,0));await page.waitForFunction(()=>document.querySelector('#uc-hero-canvas').dataset.animationActive==='true');
  await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelector('.uc-pause').textContent==='Reduced motion');assert.equal(await page.locator('.uc-pause').textContent(),'Reduced motion');assert.equal(await page.locator('#uc-hero-canvas').isVisible(),false);
  const animated=await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length);assert.equal(animated,0,'Reduced motion stops all automatic animation');
  assert.deepEqual(errors,[],'No uncaught page errors');await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(out,'reduced-motion.png')});

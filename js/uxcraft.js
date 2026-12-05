@@ -6,9 +6,10 @@ const styles=getComputedStyle(root);
 const seconds=name=>parseFloat(styles.getPropertyValue(name));
 const timing={enter:seconds('--uc-enter'),stagger:seconds('--uc-stagger'),cycle:seconds('--uc-cycle'),ease:[.16,1,.3,1]};
 const pause=$('.uc-pause'),menu=$('.uc-menu-toggle'),nav=$('#uc-navigation'),hero=$('.uc-hero'),canvas=$('#uc-hero-canvas');
-let paused=false,destroyed=false;
+let paused=false,destroyed=false,focused=true;
+const lifecycle=new AbortController(),signal=lifecycle.signal;
 const visible=new Set();
-function syncPreviews(){for(const scene of document.querySelectorAll('[data-uc-scene]'))scene.dataset.running=String(!paused&&!reduce.matches&&!document.hidden&&visible.has(scene));}
+function syncPreviews(){for(const scene of document.querySelectorAll('[data-uc-scene]'))scene.dataset.running=String(!paused&&!reduce.matches&&!document.hidden&&focused&&visible.has(scene));}
 const previews=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);}syncPreviews();},{threshold:0.08});
 document.querySelectorAll('[data-uc-scene]').forEach(scene=>previews.observe(scene));
 function menuClose(restore=false){nav?.removeAttribute('data-open');menu?.setAttribute('aria-expanded','false');if(restore)menu?.focus();}
@@ -49,16 +50,16 @@ function render(){
  renderer.render(scene,camera);
  hero.dataset.scrollPhase=scrollPhase.toFixed(3);
 }
-function runnable(){return renderer&&!destroyed&&heroVisible&&!document.hidden&&!reduce.matches&&!paused;}
+function runnable(){return renderer&&!destroyed&&heroVisible&&!document.hidden&&!reduce.matches&&!paused&&focused;}
 function tick(now){
- frame=0;if(!runnable())return;
+ frame=0;if(!runnable()){canvas.dataset.animationActive='false';return;}
  const dt=last?Math.min(.05,(now-last)/1000):0;last=now;clock+=dt;render();frame=requestAnimationFrame(tick);
 }
-function schedule(){if(runnable()&&!frame){last=0;frame=requestAnimationFrame(tick);}}
-function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
+function schedule(){if(runnable()&&!frame){last=0;canvas.dataset.animationActive='true';frame=requestAnimationFrame(tick);}}
+function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;if(canvas)canvas.dataset.animationActive='false';}
 function scroll(){
  const r=hero.getBoundingClientRect();scrollPhase=Math.max(0,Math.min(1,-r.top/r.height));
- if(!runnable())render();else schedule();
+ if(heroVisible&&!document.hidden){if(!runnable())render();else schedule();}
 }
 function updatePause(){
  const stopped=paused||reduce.matches;body.dataset.ucPaused=String(stopped);
@@ -95,9 +96,11 @@ hero?.addEventListener('pointermove',e=>{
  pointer={x:((e.clientX-r.left)/r.width-.5)*worldHeight*(r.width/r.height)/1.2,y:(.5-(e.clientY-r.top)/r.height)*worldHeight/1.2};schedule();
 },{passive:true});
 hero?.addEventListener('pointerleave',()=>{pointer={x:99,y:99};});
-addEventListener('scroll',scroll,{passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else schedule();syncPreviews();});
-reduce.addEventListener('change',()=>{if(!reduce.matches&&!renderer)createScene();updatePause();});
+addEventListener('scroll',scroll,{passive:true,signal});
+addEventListener('blur',()=>{focused=false;stop();syncPreviews();},{signal});
+addEventListener('focus',()=>{focused=true;schedule();syncPreviews();},{signal});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else schedule();syncPreviews();},{signal});
+reduce.addEventListener('change',()=>{if(!reduce.matches&&!renderer)createScene();updatePause();},{signal});
 createScene();updatePause();
-addEventListener('pagehide',e=>{if(e.persisted)return;destroyed=true;stop();previews.disconnect();heroObserver?.disconnect();resizeObserver?.disconnect();geometry?.dispose();tileMat?.dispose();copperMat?.dispose();renderer?.dispose();});
+addEventListener('pagehide',e=>{if(e.persisted)return;destroyed=true;stop();lifecycle.abort();previews.disconnect();heroObserver?.disconnect();resizeObserver?.disconnect();geometry?.dispose();tileMat?.dispose();copperMat?.dispose();renderer?.dispose();});
 })();
