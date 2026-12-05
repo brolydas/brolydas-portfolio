@@ -197,7 +197,7 @@
 }
 
 /* Override the shared labs' two-row mobile header only on this homepage. */
-@media(max-width:760px){.uc-home.lab-experience .lab-nav{display:flex;padding:var(--uc-space-3) var(--uc-edge)!important}.uc-home.lab-experience .lab-nav nav{grid-column:auto;grid-row:auto}}
+@media(max-width:760px){.uc-home.lab-experience .lab-nav{display:flex;padding:var(--uc-space-3) var(--uc-edge)!important}.uc-home.lab-experience .lab-nav nav{width:auto;grid-column:auto;grid-row:auto}}
 .uc-home .theme-choice{color:var(--lab-muted)}.uc-home .theme-dark{color:var(--lab-ink)}
 html[data-lab-theme=light] .uc-home .theme-dark{color:var(--lab-muted)}
 html[data-lab-theme=light] .uc-home .theme-light{color:var(--lab-ink)}
