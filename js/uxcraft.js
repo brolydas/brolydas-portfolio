@@ -29,7 +29,7 @@ const titleSpans=[...document.querySelectorAll('#uc-title>span')];
 if(window.Motion?.animate&&!reduce.matches){
  Motion.animate(titleSpans,{opacity:[0,1],y:[28,0]},{duration:timing.enter,delay:Motion.stagger(timing.stagger),ease:timing.ease});
 }
-let renderer,scene,camera,group,geometry,tileMat,copperMat,resizeObserver,heroObserver,themeObserver,frame=0,clock=0,last=0,heroVisible=true;
+let renderer,scene,camera,group,geometry,tileMat,copperMat,resizeObserver,heroObserver,themeObserver,preferenceTimer=0,frame=0,clock=0,last=0,heroVisible=true;
 let pointer={x:99,y:99},scrollPhase=0,tiles=[];
 function color(name){return getComputedStyle(root).getPropertyValue(name).trim();}
 function size(){
@@ -86,7 +86,6 @@ function createScene(){
   themeObserver=new MutationObserver(()=>{tileMat.color.set(color(root.dataset.labTheme==='light'?'--lab-panel':'--uc-tile')).convertSRGBToLinear();if(heroVisible)render();});
   themeObserver.observe(root,{attributes:true,attributeFilter:['data-lab-theme']});
   resizeObserver=new ResizeObserver(size);resizeObserver.observe(hero);
-  heroObserver=new IntersectionObserver(entries=>{heroVisible=entries.some(e=>e.isIntersecting);if(heroVisible)schedule();else stop();});heroObserver.observe(hero);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();canvas.parentElement.dataset.webgl='unavailable';});
   canvas.addEventListener('webglcontextrestored',()=>{canvas.parentElement.dataset.webgl='ready';size();schedule();});
   size();scroll();schedule();
@@ -98,16 +97,29 @@ hero?.addEventListener('pointermove',e=>{
  pointer={x:((e.clientX-r.left)/r.width-.5)*worldHeight*(r.width/r.height)/1.2,y:(.5-(e.clientY-r.top)/r.height)*worldHeight/1.2};schedule();
 },{passive:true});
 hero?.addEventListener('pointerleave',()=>{pointer={x:99,y:99};});
-function blurred(){focused=false;stop();syncPreviews();}
-function focusedAgain(){focused=true;schedule();syncPreviews();}
-function visibilityChanged(){if(document.hidden)stop();else schedule();syncPreviews();}
-function reducedChanged(){lastReduced=reduce.matches;if(!reduce.matches&&!renderer)createScene();updatePause();}
+function blurred(){focused=false;stop();clearTimeout(preferenceTimer);preferenceTimer=0;syncPreviews();}
+function focusedAgain(){focused=true;watchPreference();schedule();syncPreviews();}
+function visibilityChanged(){if(document.hidden){stop();clearTimeout(preferenceTimer);preferenceTimer=0;}else{watchPreference();schedule();}syncPreviews();}
+function reducedChanged(){
+ lastReduced=reduce.matches;
+ if(reduce.matches)for(const owner of [$('#uc-title'),$('.lab-theme-toggle')])for(const animation of owner?.getAnimations({subtree:true})||[]){try{animation.finish();}catch{animation.cancel();}}
+ if(!reduce.matches&&!renderer)createScene();
+ updatePause();
+}
+// Some browser media-emulation paths update matches before dispatching change.
+// This visible-only check also restores the state when motion is re-enabled.
+function watchPreference(){
+ clearTimeout(preferenceTimer);preferenceTimer=0;
+ if(lastReduced!==reduce.matches)reducedChanged();
+ if(!destroyed&&heroVisible&&!document.hidden&&focused)preferenceTimer=setTimeout(watchPreference,seconds('--uc-hover')*1000);
+}
 addEventListener('scroll',scroll,{passive:true});
 addEventListener('blur',blurred);
 addEventListener('focus',focusedAgain);
 document.addEventListener('visibilitychange',visibilityChanged);
 reduce.addEventListener('change',reducedChanged);
-reduce.addListener(reducedChanged);
-createScene();updatePause();
-addEventListener('pagehide',e=>{if(e.persisted)return;destroyed=true;stop();removeEventListener('scroll',scroll);removeEventListener('blur',blurred);removeEventListener('focus',focusedAgain);document.removeEventListener('visibilitychange',visibilityChanged);reduce.removeEventListener('change',reducedChanged);reduce.removeListener(reducedChanged);previews.disconnect();heroObserver?.disconnect();resizeObserver?.disconnect();themeObserver?.disconnect();geometry?.dispose();tileMat?.dispose();copperMat?.dispose();renderer?.dispose();});
+
+heroObserver=new IntersectionObserver(entries=>{heroVisible=entries.some(e=>e.isIntersecting);watchPreference();if(heroVisible)schedule();else stop();});heroObserver.observe(hero);
+createScene();updatePause();watchPreference();
+addEventListener('pagehide',e=>{if(e.persisted)return;destroyed=true;stop();clearTimeout(preferenceTimer);removeEventListener('scroll',scroll);removeEventListener('blur',blurred);removeEventListener('focus',focusedAgain);document.removeEventListener('visibilitychange',visibilityChanged);reduce.removeEventListener('change',reducedChanged);previews.disconnect();heroObserver?.disconnect();resizeObserver?.disconnect();themeObserver?.disconnect();geometry?.dispose();tileMat?.dispose();copperMat?.dispose();renderer?.dispose();});
 })();
