@@ -1,0 +1,81 @@
+.practice-dial {
+  color: #eee6d3;
+  background: #121517;
+  position: relative;
+  scroll-margin-top: 0;
+}
+.dial-stage {
+  min-height: min(790px, 96svh);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 26% 45%, #282b29 0%, transparent 54%), #121517;
+}
+.dial-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .075;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.85' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
+}
+.dial-live {height: 280svh;}
+.dial-live .dial-stage {position: sticky; top: 0; height: 100svh;}
+.dial-composition {
+  position: relative;
+  width: min(100%, 1680px, 169svh);
+  aspect-ratio: 1.8;
+  margin: auto;
+}
+.dial-heading {position:absolute; left:58%; top:3%;}
+.dial-heading h2 {font-size:clamp(52px,min(7.5vw,13svh),124px); line-height:.87;}
+.dial-heading em {color:#d5c6a6;}
+.dial-instrument {position:absolute; width:45%; left:2.5%; top:46%; transform:translateY(-50%); z-index:2; pointer-events:none;}
+.dial-art {display:block;width:100%;height:auto;color:#dad3bd;}
+.dial-triangle {transform:rotate(var(--turn));}
+.dial-counter-ring {transform:rotate(var(--counter));}
+.dial-triangle,.dial-counter-ring,.dial-eye-opening {transform-origin:0 0;}
+.dial-gaze {transform:translateX(var(--gaze));}
+.dial-live .dial-eye-opening {animation:dial-blink 5.7s linear infinite;}
+@keyframes dial-blink {0%,43%,47%,100% {transform:scaleY(1);}45% {transform:scaleY(.055);}}
+.dial-menu {position:absolute; left:48%; right:0; top:50%; height:15%; transform:translateY(-50%); isolation:isolate;}
+.dial-ribbon {
+  position:absolute; inset:0;
+  clip-path:polygon(0 31%,100% 0,100% 100%,0 69%);
+  background-color:var(--sector);
+  background-image:repeating-linear-gradient(112deg,transparent 0 5px,#ffffff09 5px 6px);
+}
+.dial-menu button {
+  position:absolute; inset:0; width:100%; padding:0 4%;
+  color:#c5bfb0; font:clamp(19px,min(2.65vw,5svh),45px)/1 var(--font-title);
+  transform-origin:-44% 50%;
+  transform:rotate(var(--lane-angle)); opacity:var(--visibility);
+}
+.dial-menu button::before {
+  content:""; position:absolute;inset:0; background:#bfb49b80;
+  clip-path:polygon(0 30%,100% 0,100% 1.2%,0 31.2%);
+}
+.dial-menu button::after {content:"";position:absolute;left:0;top:29%;width:5px;height:5px;background:currentColor;transform:rotate(45deg);}
+.dial-menu button[aria-pressed=true]{color:#fff4dc;}
+.dial-menu button[aria-pressed=true] span::before,.dial-menu button[aria-pressed=true] span::after {content:"◆";font: .26em Georgia;vertical-align:middle;margin:0 1.5em;}
+.dial-menu button:focus-visible {outline:2px dashed #fff4dc;outline-offset:-4px;}
+.dial-reading {position:absolute;left:4.5%;bottom:1%;width:44%;border-top:1px solid #a19d8655;padding-top:.55em;}
+.dial-reading p {font-size:clamp(13px,1.04vw,18px); line-height:1.48; color:#dfdacb;max-width:50ch;}
+.dial-hint {display:block;font:11px/1.4 var(--font-label);margin-top:6px;color:#baae94;}
+.practice-dial noscript p {padding:1em 4vw;}
+@media (max-width:700px) and (orientation:portrait) {
+  .dial-live {height:246svh;}
+  .dial-composition {aspect-ratio:auto;height:min(760px,94svh);}
+  .dial-heading {left:7%;top:5%;}
+  .dial-heading h2 {font-size:clamp(52px,15vw,100px);}
+  .dial-instrument {width:56%;left:-3%;top:48%;}
+  .dial-menu {left:51%;top:48%;height:clamp(43px,8.5vw,65px);}
+  .dial-menu button {font-size:clamp(18px,4.8vw,27px);transform:rotate(calc(var(--lane-angle)*1.28));}
+  .dial-menu button[aria-pressed=true] span::before,.dial-menu button[aria-pressed=true] span::after {margin:0 .6em;}
+  .dial-reading {width:85%;left:7%;bottom:7%;padding-top:14px;}
+  .dial-reading p {font-size:15px;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .dial-live .dial-reading p {animation:dial-read .38s ease-out both;}
+  @keyframes dial-read {from {opacity:.25;transform:translateY(5px);}to {opacity:1;transform:none;}}
+}

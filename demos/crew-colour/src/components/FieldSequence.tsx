@@ -55,10 +55,6 @@ export function animateFieldSections(root: HTMLElement) {
     y: 65, rotate: -3, transformOrigin: "left bottom", ease: "none",
     scrollTrigger: scrub(".dossier-layout")
   });
-  gsap.from(".practice-details details", {
-    x: 54, stagger: 0.17, ease: "power2.out",
-    scrollTrigger: scrub(".practice-details", "top 95%", "bottom 72%")
-  });
   gsap.fromTo(".board-scan", { left: "1%" }, {
     left: "99%", ease: "none", scrollTrigger: scrub(".chamber-board", "top 90%", "bottom 20%")
   });

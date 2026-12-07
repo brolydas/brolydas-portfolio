@@ -19,11 +19,13 @@ The user's two video references inform pacing, layered storytelling and selectio
 - No Three.js: layered raster artwork and SVG interface geometry are sufficient for this version.
 - Native dialog provides Escape dismissal and focus management for project details.
 
+The Way I Work uses an engraved eye inside a rotating triangle. Scrolling moves three practice buttons through a colored sector. Each button also accepts click, tap and keyboard selection. The triangle turns and the eye glances independently. Reduced motion presents the selector in place.
+
 ## Content and evidence
 
 Tiny Games and UXCraft use existing repo content and screenshots. Abaca Vision links to the user's quality-detection repository. Its illustration is labelled concept art. There are no invented clients, testing engagements, scores or performance metrics. The agent observatory is explicitly a deterministic UI demonstration, not model inference. Dedicated game-testing reports and game-AI case studies remain future content.
 
-Contact currently links to the confirmed GitHub profile. No email from the previous two-person portfolio is attributed to Saketh.
+Contact currently links to the confirmed GitHub profile.
 
 ## Asset provenance
 
