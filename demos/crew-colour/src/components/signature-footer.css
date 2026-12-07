@@ -1,9 +1,9 @@
 .signature-footer {
   display:block;
-  margin:0;
+  grid-column:1 / -1;
+  margin:0 -6vw;
   padding:0;
   border:0;
-  background:#171717;
   color:#f5ecda;
   overflow:hidden;
 }
@@ -12,7 +12,7 @@
   align-items:baseline;
   justify-content:space-between;
   gap:14px;
-  padding:clamp(28px,4vw,72px) 3vw 0;
+  padding:0 6vw;
   font:clamp(10px,.85vw,14px)/1.45 var(--font-label);
   letter-spacing:0;
 }
@@ -35,7 +35,7 @@
 .signature-moving canvas {visibility:visible;}
 .signature-name:focus-visible {outline:2px dashed currentColor;outline-offset:-5px;}
 @media(max-width:540px) {
-  .signature-links {display:grid; grid-template-columns:1fr auto;row-gap:12px;padding:30px 4vw 5px;}
+  .signature-links {display:grid; grid-template-columns:1fr auto;row-gap:12px;}
   .signature-links span {grid-column:1/-1;}
 }
 @media(prefers-reduced-motion:reduce) {
