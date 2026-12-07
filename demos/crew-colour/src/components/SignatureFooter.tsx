@@ -15,8 +15,10 @@ const glyphs = [
   [735, "M97 4V42H49Q41 42 41 48Q41 53 51 55L68 59Q100 67 100 96Q100 140 51 140H2V101H53Q61 101 61 95Q61 90 51 88L32 83Q0 75 0 45Q0 4 46 4Z"],
 ] as const;
 const WIDTH = 844;
-const HEIGHT = 197;
-const TOP = 57;
+const TOP = 6;
+const GLYPH_HEIGHT = 140;
+// The SVG, particle canvas and pointer map share this bottom-edge crop.
+const HEIGHT = TOP + GLYPH_HEIGHT * 0.75;
 const INK = "#f5ecda";
 const tile = 4;
 
@@ -34,7 +36,7 @@ export function SignatureFooter({ paused }: { paused: boolean }) {
     const artwork = new Path2D();
     for (const [x, d] of glyphs) artwork.addPath(new Path2D(d), new DOMMatrix().translate(x + 4, TOP));
     const dots = [];
-    for (let y = TOP; y < HEIGHT; y += tile) {
+    for (let y = TOP; y < TOP + GLYPH_HEIGHT; y += tile) {
       for (let x = 4; x < WIDTH; x += tile) {
         // Include boundary tiles so curved edges break away with the rest of the letter.
         if (![0, 2, 4].some(dx => [0, 2, 4].some(dy => ctx.isPointInPath(artwork, x + dx, y + dy, "evenodd")))) continue;

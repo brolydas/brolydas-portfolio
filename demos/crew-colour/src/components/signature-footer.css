@@ -35,7 +35,7 @@
 .signature-moving canvas {visibility:visible;}
 .signature-name:focus-visible {outline:2px dashed currentColor;outline-offset:-5px;}
 @media(max-width:540px) {
-  .signature-links {display:grid; grid-template-columns:1fr auto;row-gap:12px;}
+  .signature-links {display:grid; grid-template-columns:1fr auto;row-gap:6px;}
   .signature-links span {grid-column:1/-1;}
 }
 @media(prefers-reduced-motion:reduce) {
