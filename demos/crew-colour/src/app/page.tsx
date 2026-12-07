@@ -1,5 +1,2 @@
-import {Hero} from "@/components/Hero";
-import {Smooth,FixedNav} from "@/components/Smooth";
-import {Portfolio} from "@/components/Portfolio";
-import {PortfolioProvider,ModeDock} from "@/components/PortfolioContext";
-export default function Page(){return <PortfolioProvider><a className="skip-link" href="#work">Skip to work</a><Smooth/><FixedNav/><main id="main"><Hero/><Portfolio/></main><ModeDock/></PortfolioProvider>;}
+import {Archive} from "@/components/Archive";
+export default function Page(){return <Archive/>;}

@@ -1,7 +1,7 @@
 import {spawnSync} from 'node:child_process';
 import {existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,cp} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 const app=new URL('../demos/crew-colour/',import.meta.url),npm=process.platform==='win32'?'npm.cmd':'npm';
 const env={...process.env,NEXT_TELEMETRY_DISABLED:'1'};
@@ -9,6 +9,8 @@ function run(args){const r=spawnSync(npm,args,{cwd:app,stdio:'inherit',env,shell
 run([existsSync(new URL('package-lock.json',app))?'ci':'install','--no-audit','--no-fund']);
 const require=createRequire(new URL('package.json',app)),sharp=require('sharp');
 await mkdir(new URL('public/',app),{recursive:true});
+await cp(new URL('../assets/archive/',import.meta.url),new URL('public/assets/archive/',app),{recursive:true});
+await cp(new URL('../project_assets/',import.meta.url),new URL('public/project_assets/',app),{recursive:true});
 for(const [mode,file] of [['intelligence','Cyberpunk Guardian and Molten Core.png'],['design','Arcane-Style Crystal Levitation.png']]){
  const image=fileURLToPath(new URL('../assets/hero/'+file,import.meta.url));
  const {data,info}=await sharp(image).ensureAlpha().raw().toBuffer({resolveWithObject:true});let clear=0;
