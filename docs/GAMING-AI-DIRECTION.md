@@ -1,6 +1,6 @@
-# Games & Machine Intelligence
+# Games, Design & Machine Intelligence
 
-The homepage now introduces Saketh Godavarthi and focuses on games, testing and AI exploration. The existing internal project pages remain available.
+The homepage now introduces Broly Das and focuses on games, testing and AI exploration. The existing internal project pages remain available.
 
 ## Direction
 

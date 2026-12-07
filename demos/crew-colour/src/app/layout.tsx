@@ -7,7 +7,7 @@ const display = Gloock({ subsets: ["latin"], weight: "400", variable: "--font-di
 const sans = Onest({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = Spline_Sans_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-export const metadata: Metadata = { title: "Saketh Godavarthi — Games & Machine Intelligence", description: "An illustrated field archive of interactive games, computer vision and experiments by Saketh Godavarthi. Exploring game testing and AI integration." };
+export const metadata: Metadata = { title: "Broly Das — Games, Design & Machine Intelligence", description: "An illustrated field archive of game testing, interface design and computer vision by Broly Das. Exploring game testing and AI integration." };
 export const viewport: Viewport = { themeColor: "#e8dfca" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

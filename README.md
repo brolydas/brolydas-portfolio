@@ -1,4 +1,4 @@
-# Saketh Godavarthi — Games & Machine Intelligence
+# Broly Das — Games, Design & Machine Intelligence
 
 An illustrated portfolio for games, AI exploration and interactive systems. The homepage combines an original engraved observatory, a scroll-driven architectural threshold, selectable project dossiers and a small deterministic agent demonstration.
 

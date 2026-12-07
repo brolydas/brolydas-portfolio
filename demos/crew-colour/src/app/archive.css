@@ -9,3 +9,81 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.passage-wing{display:none}.passage-orbit{opacity:.12}.agent{left:25%;top:30%}}
 
 .static-projects{display:flex;flex-wrap:wrap;gap:25px;margin-bottom:30px}
+
+.field-sequence {
+  margin: 0 -6vw 3rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.sequence-window {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  isolation: isolate;
+}
+.sequence-panel {
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  background: var(--ink);
+}
+.sequence-panel img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+  object-position: center;
+}
+.sequence-panel figcaption {
+  position: absolute;
+  inset: auto auto 0 0;
+  display: grid;
+  gap: .4rem;
+  padding: 1rem 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.sequence-panel strong {
+  font: normal clamp(32px, 5vw, 82px)/1 var(--font-title);
+  letter-spacing: -.045em;
+}
+.sequence-panel figcaption span {font-size: 11px;}
+.is-scrubbed {height: 230svh;}
+.is-scrubbed .sequence-window {position: sticky; top: 0; height: 100svh; display: block;}
+.is-scrubbed .sequence-panel {position: absolute; inset: 0;}
+.is-scrubbed .sequence-panel figcaption {left: 6vw; bottom: 8%; padding: 1rem 2rem;}
+.sequence-progress {display: none;}
+.is-scrubbed .sequence-progress {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--red);
+  transform-origin: left;
+}
+.board-scan {display: none;}
+@media (prefers-reduced-motion: no-preference) {
+  .archive:not(.motion-paused) .board-scan {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    top: 0;
+    bottom: 0;
+    border-left: 2px solid var(--red);
+    opacity: .55;
+  }
+  .archive:not(.motion-paused) .dossier-preview figure {animation: open-print .45s ease-out both;}
+}
+@keyframes open-print {
+  from {clip-path: inset(0 0 90% 0);}
+  to {clip-path: inset(0);}
+}
+@media(max-width:800px) {
+  .sequence-window {grid-template-columns: 1fr;}
+  .sequence-panel {min-height: 170px;}
+  .is-scrubbed {height: 148svh;}
+  .is-scrubbed .sequence-window {height: 68svh; top: 12svh;}
+  .is-scrubbed .sequence-panel figcaption {padding: .8rem 1rem;}
+}
