@@ -46,7 +46,7 @@ export function Archive(){
  // Native fragment navigation runs before the pinned scenes above Contact gain their height.
  useEffect(() => {
    const hash = window.location.hash;
-   if (hash !== "#contact" && hash !== "#footer") return;
+   if (!["#practice", "#contact", "#footer"].includes(hash)) return;
    const controller = new AbortController();
    const { signal } = controller;
    const cancel = () => controller.abort();
