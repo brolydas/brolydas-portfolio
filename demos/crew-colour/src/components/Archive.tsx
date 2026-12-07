@@ -43,6 +43,29 @@ export function Archive(){
    return()=>{ctx.revert();root.current?.querySelector(".field-sequence")?.classList.remove("is-scrubbed");if(tick)gsap.ticker.remove(tick);lenis?.destroy();window.removeEventListener("load",refresh);};
   });return()=>mm.revert();
  },[paused]);
+ // Native fragment navigation runs before the pinned scenes above Contact gain their height.
+ useEffect(() => {
+   const hash = window.location.hash;
+   if (hash !== "#contact" && hash !== "#footer") return;
+   const controller = new AbortController();
+   const { signal } = controller;
+   const cancel = () => controller.abort();
+   for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+     window.addEventListener(event, cancel, { passive: true, signal });
+   }
+   const align = async () => {
+     await document.fonts.ready;
+     requestAnimationFrame(() => {
+       if (signal.aborted || location.hash !== hash) return;
+       ScrollTrigger.refresh();
+       document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+       controller.abort();
+     });
+   };
+   if (document.readyState === "complete") void align();
+   else window.addEventListener("load", align, { once: true, signal });
+   return cancel;
+ }, []);
  useEffect(()=>{if(detail)dialog.current?.showModal();},[detail]);
  useEffect(()=>{ScrollTrigger.refresh();},[filter,selected]);
  const nav=["Work","Practice","Contact"];

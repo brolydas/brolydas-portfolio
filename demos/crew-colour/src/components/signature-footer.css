@@ -29,7 +29,7 @@
   background:transparent;
   isolation:isolate;
 }
-.signature-name svg {display:block;width:100%;height:auto;fill:currentColor;}
+.signature-name svg {display:block;width:100%;height:auto;max-height:27svh;fill:currentColor;}
 .signature-name canvas {position:absolute;inset:0;width:100%;height:100%;visibility:hidden;pointer-events:none;}
 .signature-moving svg {opacity:0;}
 .signature-moving canvas {visibility:visible;}

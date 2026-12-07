@@ -134,7 +134,7 @@ export function SignatureFooter({ paused }: { paused: boolean }) {
       <a href="#top">Back to the beginning ↑</a>
     </div>
     <button ref={buttonRef} className="signature-name" type="button" aria-label="Broly Das — replay particle effect" title="Broly Das">
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
+      <svg preserveAspectRatio="none" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
         {glyphs.map(([x,d]) => <path key={x} transform={`translate(${x + 4} ${TOP})`} d={d} fillRule="evenodd"/>)}
       </svg>
       <canvas ref={canvasRef} aria-hidden="true"/>
