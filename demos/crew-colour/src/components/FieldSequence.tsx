@@ -62,8 +62,8 @@ export function animateFieldSections(root: HTMLElement) {
     rotate: -5, y: 45, transformOrigin: "left bottom",
     scrollTrigger: scrub(".chamber-board")
   });
-  gsap.from(".radial-nav a", {
-    x: 50, rotation: 9, transformOrigin: "left center", stagger: 0.16,
+  gsap.fromTo(".radial-nav a", { "--nav-entry-x": "26px" }, {
+    "--nav-entry-x": "0px", stagger: 0.16,
     scrollTrigger: scrub(".radial-nav", "top 95%", "center 65%")
   });
   gsap.from(".contact-content h2", {
