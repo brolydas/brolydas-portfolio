@@ -43,7 +43,7 @@
 .dial-menu {position:absolute;inset:0 0 0 calc(var(--dial-left) + var(--dial-size) / 2);}
 .dial-fan {display:block;width:100%;height:100%;overflow:hidden;}
 .dial-option {cursor:pointer;}
-.dial-option text {font:clamp(18px,min(2.65vw,5svh),45px) var(--font-title);fill:#c5bfb0;pointer-events:none;}
+.dial-option text {font:clamp(18px,min(2.65vw,5svh),45px) var(--font-title);fill:#a6a194;pointer-events:none;}
 .dial-option[aria-pressed=true] text {fill:#fff4dc;}
 .dial-option:focus-visible {outline:none;}
 .dial-option:focus-visible .dial-hit {stroke:#fff4dc;stroke-width:2;stroke-dasharray:6 4;}
