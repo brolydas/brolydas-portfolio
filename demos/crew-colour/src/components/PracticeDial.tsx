@@ -157,7 +157,7 @@ export function PracticeDial({paused}: {paused: boolean}) {
   return <section ref={section} id="practice" className="practice-dial" aria-labelledby="practice-title">
     <div className="dial-stage" style={{"--turn":`${-position*120}deg`,"--counter":`${position*17}deg`,"--gaze":`${gaze}px`,"--sector":mode.color} as React.CSSProperties}>
       <div className="dial-composition">
-        <div className="dial-heading"><h2 id="practice-title">The way<br/><em>I work.</em></h2></div>
+        <div className="dial-heading"><h2 id="practice-title">The way<br/>I work</h2></div>
         <div className="dial-instrument"><DialArt/></div>
         <PracticeFan position={position} active={active} select={select}/>
         <div className="dial-reading"><p key={mode.name}>{mode.text}</p><span className="dial-hint">Scroll or choose a practice</span></div>

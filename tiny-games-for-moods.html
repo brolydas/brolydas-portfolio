@@ -88,10 +88,10 @@ transform:rotate(var(--rot));transition:transform .2s cubic-bezier(.3,1.6,.5,1),
 
 <a class="skip" href="#games">Skip to games</a><main class="wrap" id="games">
   <div class="top"><a class="folio-link" href="/work?mode=design">Back to portfolio</a><span class="arcade-name">Tiny Games for Moods</span><button class="pill" id="sndb">Sound: off</button><button class="pill" id="sur">Surprise me</button></div>
-  <header class="arcade-intro"><h1 id="ttl"></h1><div class="intro-note"><p>Pick a game that fits<br>the mood you’re in.</p><a href="#benchmark">Try a brain test </a></div></header>
+  <header class="arcade-intro"><h1 id="ttl">Tiny Games</h1><div class="intro-note"><p>Choose a mood to start a short browser game.</p><a href="#benchmark">Try a timing test </a></div></header>
   <p class="sub">Six small games for the mood you’re in. Choose one to start.</p>
   <div class="grid" id="grid"></div>
-  <h2 class="sec" id="benchmark">Put your brain to work.</h2>
+  <h2 class="sec" id="benchmark">Timing and memory tests</h2>
   <p class="sub">Eight short tests of timing, attention and memory. Your scores stay on this device.</p>
   <div class="grid bgrid" id="bgrid"></div>
   <p class="foot">Tiny Games for Moods / A playable project by Broly Das. Scores are for play, not assessment.</p>
@@ -239,7 +239,7 @@ function face(k){var F='#ffffff',E=function(x,r,p){return '<circle cx="'+x+'" cy
  return '<svg viewBox="0 0 100 104" aria-hidden="true"><circle cx="50" cy="54" r="42" fill="'+F+'" stroke="'+INK+'" stroke-width="4"/><g fill="none" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'+b[k]+'</g></svg>'}
 
 // ---- home ----
-$('#ttl').innerHTML='A little play.<br>A different <span>headspace.</span>';
+
 function cards(){var h=['',''];GAMES.forEach(function(g,i){var b=best[i]!=null?'<u>Best '+best[i]+(g.unit||'')+'</u>':'',st='style="--col:'+g.col+';--n:'+(g.bench?i-6:i)+';--rot:'+(i%2?1.5:-1.5)+'deg"';
  h[g.bench?1:0]+=g.bench?'<button class="card bc" data-i="'+i+'" '+st+'>'+b+'<span class="ic">'+icon(g.ico)+'</span><b>'+g.name+'</b>'+g.desc+'</button>':'<button class="card" data-i="'+i+'" '+st+'>'+b+face(g.face)+'<b>'+g.mood+'</b>'+g.name+'<span class="game-note">'+g.hint+'</span><span class="play-link">Play a round </span></button>'});$('#grid').innerHTML=h[0];$('#bgrid').innerHTML=h[1]}
 cards();

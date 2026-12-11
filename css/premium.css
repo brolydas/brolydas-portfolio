@@ -90,7 +90,7 @@ body:has(.tasting-stage) .tasting-stage{margin-top:95px;transform:rotate(4deg);b
 body:has(.tasting-stage) .products article{background:transparent;border-radius:0;border:0;border-top:1px solid #ccc}
 body:has(.tasting-stage) h2{font-family:var(--studio-font);font-style:normal}
 .arcade-intro h1{font-family:var(--studio-font)!important;font-weight:700!important}
-.arcade-intro .intro-note{border-left:0}
+.arcade-intro .intro-note{display:block;max-width:27ch;border-left:0}
 #grid .card,#bgrid .card{border-radius:0;border:0;border-top:1px solid #8e939c;background:transparent;box-shadow:none}
 #grid .card:hover,#bgrid .card:hover{box-shadow:none;transform:translateY(-3px)}
 .shape{box-shadow:none}
@@ -152,3 +152,39 @@ html[data-mode=intelligence] .home-page .hero-system{background:#fff;color:#1619
 .home-page .hero-art-main{transform:translate3d(var(--hero-x,0px),var(--hero-y,0px),0) rotate(-7deg);transition:transform .25s ease-out}.home-page .hero-art-detail{transform:translate3d(calc(var(--hero-x,0px) * -1.5),calc(var(--hero-y,0px) * -1.5),0) rotate(9deg);transition:transform .25s ease-out}.home-page .hero h1{text-wrap:balance}.lab-catalog .lab-hero h2{font:600 clamp(44px,6.7vw,110px)/.98 var(--studio-font);letter-spacing:-.065em}.lab-catalog .lab-hero{grid-template-columns:7fr 5fr;padding-block:120px;gap:7vw}.lab-catalog .lab-hero>div:first-child{max-width:none}@media(max-width:600px){.lab-catalog .lab-hero{grid-template-columns:1fr;padding-block:70px;gap:35px}}
 
 body:has(.services-main-title){--bg-dark:#111317;--accent-gold:#ffffff;--text-main:#f5f6f7;--text-muted:#aab2bf;background:#111317;color:#f5f6f7}
+/* Portfolio project pages share Nohemi and control geometry.
+   The editors keep their own specimen typography and adjustable materials. */
+@font-face {font-family:'Studio Nohemi';src:url('/fonts/nohemi.ttf') format('truetype');font-weight:100 900;font-display:swap}
+:root {--studio-font:'Studio Nohemi',Arial,sans-serif;--display:var(--studio-font);}
+.lab-experience .lab-nav,.site-header {border-radius:3px;}
+.lab-menu-nav .lab-menu-trigger,.lab-menu-nav>a {min-height:44px;align-content:center;}
+.cinematic-gateway {padding:0;}
+.gateway-cards .gateway-card p {grid-column:auto;}
+.lab-catalog .type-stage,.lab-experience .tool-panel,.lab-experience .resource-item {border-radius:0;}
+.lab-experience .lab-hero-lede,.lab-experience .lab-intro {max-width:48ch;}
+.lab-experience :is(.lab-scene-caption,.lab-scene-meta,.lab-scene-top,.hero-counter,.hero-index) {letter-spacing:0;text-transform:none;}
+.lab-experience .lab-hero-text h1,.lab-experience .tools-hero h1,.lab-experience .motion-intro h1 {font-family:var(--studio-font);font-weight:735;letter-spacing:-.07em;}
+body:has(.tasting-stage) .hero {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;min-height:min(730px,86svh);padding-block:clamp(36px,5vw,88px);isolation:isolate;}
+body:has(.tasting-stage) .hero h1 {z-index:0;font:780 clamp(64px,15.8vw,250px)/.87 var(--studio-font);letter-spacing:-.045em;width:max-content;margin:0 0 35px;white-space:nowrap;}
+body:has(.tasting-stage) .hero .intro {max-width:34ch;}
+body:has(.tasting-stage) .tasting-stage {position:relative;z-index:1;margin:clamp(72px,8vw,130px) 4% 0 -3%;box-shadow:7px 11px 0 -5px #41231836,12px 21px 27px #30180126;transform:rotate(3deg);}
+body:has(.tasting-stage) .stage-word {font-family:var(--studio-font);}
+body:has(.tasting-stage) .notes {background:#e8ece6;}
+body:has(.arcade-intro) .arcade-intro h1 {font:780 clamp(76px,14vw,220px)/.9 var(--studio-font)!important;letter-spacing:-.078em;}
+body:has(.arcade-intro) .card {text-align:left;border-radius:2px;}
+body:has(#home .studio-cover-poster) #home {position:relative;isolation:isolate;}
+.studio-cover-poster {position:absolute;width:min(30vw,400px);height:auto;max-height:63%;object-fit:contain;right:8%;top:17%;z-index:2;transform:rotate(5deg);box-shadow:7px 13px 0 -5px #17191840,12px 22px 24px #17191830;pointer-events:none;}
+body:has(.services-main-title) :is(.nav-pill-container,.nav-pill-link,.jump-pill-btn,.service-project-pill,.contact-pill){border-radius:2px;}
+body:has(.services-main-title) .service-body-desc,body:has(.services-main-title) .services-main-subtitle{max-width:54ch;}
+body:has(.services-main-title) :is(.service-heading,.contact-headline){text-transform:none;}
+body:has(.services-main-title) .services-sidebar-tracker a {letter-spacing:0;text-transform:none;}
+.archive-browser .archive-heading h1{font-weight:750;font-size:clamp(64px,13.5vw,200px);}
+@media(max-width:700px){
+  body:has(.tasting-stage) .hero{display:flex;flex-direction:column;gap:12px;}
+  body:has(.tasting-stage) .hero h1{font-size:16vw;margin:0 0 .25em;}
+  body:has(.tasting-stage) .tasting-stage{width:90%;margin:12px auto 0;}
+  .studio-cover-poster{right:6%;width:35%;top:42%;max-height:34%;}
+  .lab-experience .lab-hero-text h1,.lab-experience .tools-hero h1 {overflow-wrap:normal;}
+}
+
+body:has(.services-main-title) :is(.nav-pill-link,.jump-pill-btn,.jump-label,.tracker-item,.service-project-pill) {font-size:14px;letter-spacing:0;text-transform:none;}
