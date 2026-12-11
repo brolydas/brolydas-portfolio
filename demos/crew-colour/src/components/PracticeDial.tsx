@@ -58,6 +58,70 @@ const DialArt = memo(function DialArt() {
   </svg>;
 });
 
+// The fan shares its pivot and inner radius with the visible outer ring of DialArt.
+function PracticeFan({position, active, select}: {
+  position: number; active: number; select: (index: number) => void;
+}) {
+  const menu = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({width: 750, height: 600, radius: 200});
+  useEffect(() => {
+    const el = menu.current;
+    const dial = el?.parentElement?.querySelector<SVGSVGElement>(".dial-art");
+    if (!el || !dial) return;
+    const measure = () => setSize({
+      width: el.clientWidth, height: el.clientHeight, radius: dial.clientWidth * 199 / 420
+    });
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    observer.observe(dial);
+    measure();
+    return () => observer.disconnect();
+  }, []);
+  const {width, height, radius} = size;
+  const center = height / 2;
+  const half = Math.atan2(Math.max(31, Math.min(height * .09, width * .115)), width);
+  const point = (angle: number) => [radius * Math.cos(angle), center + radius * Math.sin(angle)];
+  function sector(lane: number) {
+    const top = (2 * lane - 1) * half;
+    const bottom = (2 * lane + 1) * half;
+    return `M${point(top)} L${width},${center + width * Math.tan(top)}
+      L${width},${center + width * Math.tan(bottom)} L${point(bottom)}
+      A${radius},${radius} 0 0 0 ${point(top)} Z`;
+  }
+  const labelX = radius + (width - radius) * .52;
+  return <div ref={menu} className="dial-menu" role="group" aria-label="Choose a practice">
+    <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="dial-fan">
+      <defs><pattern id="fan-hatching" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+        <path d="M0 0V7" stroke="#fff4dc" strokeOpacity=".11"/>
+      </pattern></defs>
+      <g aria-hidden="true" pointerEvents="none">
+        <path className="dial-ribbon" d={sector(0)} fill="var(--sector)"/>
+        <path d={sector(0)} fill="url(#fan-hatching)"/>
+        {[-3,-1,1,3].map(edge => {
+          const angle = edge * half;
+          const [x,y] = point(angle);
+          return <g key={edge}><path d={`M${x},${y} L${width},${center + width * Math.tan(angle)}`} stroke="#d4c9af" opacity=".48"/>
+            <circle cx={x} cy={y} r="2.4" fill="#e0d8c6"/></g>;
+        })}
+      </g>
+      {practices.map((practice, i) => {
+        const lane = ((i - position + 4.5) % 3) - 1.5;
+        const degrees = 2 * half * lane * 180 / Math.PI;
+        const opacity = Math.min(1, (1.5 - Math.abs(lane)) * 4);
+        return <g key={practice.name} role="button" tabIndex={0} aria-label={practice.name}
+          aria-pressed={active === i} className="dial-option" opacity={opacity}
+          onClick={() => select(i)} onKeyDown={event => {
+            if (event.key === "Enter" || event.key === " ") {event.preventDefault(); select(i);}
+          }}>
+          <path className="dial-hit" d={sector(lane)} fill="transparent"/>
+          <text transform={`rotate(${degrees} 0 ${center})`} x={labelX} y={center}
+            textAnchor="middle" dominantBaseline="central">{practice.name}</text>
+        </g>;
+      })}
+    </svg>
+  </div>;
+}
+
 export function PracticeDial({paused}: {paused: boolean}) {
   const section = useRef<HTMLElement>(null);
   const trigger = useRef<ScrollTrigger|null>(null);
@@ -82,7 +146,6 @@ export function PracticeDial({paused}: {paused: boolean}) {
   const position = dialPosition(frame);
   const active = Math.round(position)%3;
   const mode = practices[active];
-  const ribbon = practices[turns.filter(([start]) => frame >= start).length % 3];
   const turn = position % 1;
   const gaze = gazeStops[Math.floor(position)] * (1 - turn) + gazeStops[Math.ceil(position)] * turn;
   const select = (i:number)=>{
@@ -92,20 +155,11 @@ export function PracticeDial({paused}: {paused: boolean}) {
     else setFrame(stops[i]*78);
   };
   return <section ref={section} id="practice" className="practice-dial" aria-labelledby="practice-title">
-    <div className="dial-stage" style={{"--turn":`${-position*120}deg`,"--counter":`${position*17}deg`,"--gaze":`${gaze}px`,"--sector":ribbon.color} as React.CSSProperties}>
+    <div className="dial-stage" style={{"--turn":`${-position*120}deg`,"--counter":`${position*17}deg`,"--gaze":`${gaze}px`,"--sector":mode.color} as React.CSSProperties}>
       <div className="dial-composition">
-        <div className="dial-heading"><h2 id="practice-title">The way<br/><em>I work.</em></h2></div>
+        <div className="dial-heading"><h2 id="practice-title">The way<br/>I work</h2></div>
         <div className="dial-instrument"><DialArt/></div>
-        <div className="dial-menu" role="group" aria-label="Choose a practice">
-          <div className="dial-ribbon" aria-hidden="true"/>
-          {practices.map((practice,i)=>{
-            let lane=(i-position+3)%3;
-            if(lane>2.5) lane-=3;
-            const visibility=Math.min(1,Math.max(0,(lane+.5)*4),Math.max(0,(2.5-lane)*4));
-            return <button type="button" key={practice.name} aria-pressed={active===i} onClick={()=>select(i)}
-              style={{"--lane-angle":`${lane*12}deg`,"--visibility":visibility} as React.CSSProperties}><span>{practice.name}</span></button>;
-          })}
-        </div>
+        <PracticeFan position={position} active={active} select={select}/>
         <div className="dial-reading"><p key={mode.name}>{mode.text}</p><span className="dial-hint">Scroll or choose a practice</span></div>
       </div>
     </div>

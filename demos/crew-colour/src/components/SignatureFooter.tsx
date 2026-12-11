@@ -132,8 +132,8 @@ export function SignatureFooter({ paused }: { paused: boolean }) {
   return <footer id="footer" className="signature-footer">
     <div className="signature-links">
       <span>Game testing / Design / AI</span>
-      <a href="https://github.com/brolydas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href="#top">Back to the beginning ↑</a>
+      <a href="https://github.com/brolydas" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#top">Back to top</a>
     </div>
     <button ref={buttonRef} className="signature-name" type="button" aria-label="Broly Das — replay particle effect" title="Broly Das">
       <svg preserveAspectRatio="none" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
